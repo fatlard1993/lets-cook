@@ -11,11 +11,19 @@
         }
       }
     },
-    "minecraft:sugar",
+    {
+      "fabric:type": "fabric:components",
+      "base": "minecraft:potion",
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:water"
+        }
+      }
+    },
     "minecraft:honey_bottle"
   ],
   "result": {
     "id": "lets-cook-justfatlard:mead_starter",
-    "count": 1
+    "count": 2
   }
 }
