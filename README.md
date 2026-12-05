@@ -14,7 +14,9 @@ Server-side; Pandorical carries the client's half. Nothing here needs a new stat
 
 ## Smoking Is Not A Faster Furnace
 
-**A smoker burns wood, and only wood.** Smoke is the whole mechanism, so what goes in the firebox matters. Anything in the log tag counts, so another mod's wood works without being listed; coal, planks and every other fuel are refused.
+**A smoker burns wood, and only wood.** Smoke is the whole mechanism, so what goes in the firebox matters. Coal, charcoal and every other fuel are refused. Any wooden thing burns, not only a log: planks, stairs, slabs, signs, doors, boats, and another mod's wooden blocks too, anything that sounds like wood underfoot. Spruce is the exception. It is resinous, and resin smoke lays soot on the food, so the firebox will not take it.
+
+**The tree decides how long it burns.** Mangrove goes furthest, then cherry and acacia, dark oak, oak, jungle, pale oak and birch, with bamboo and the nether stems last; cherry outranks denser woods because fruitwood smoke is worth having. A log or wood block is a whole piece; anything cut from planks burns a quarter as long, and a slab an eighth.
 
 **Smoking makes something else of meat.** The seven vanilla smoking recipes for meat and fish now produce a smoked version instead of the cooked one. Smoked meat carries two more points of nutrition than cooked, and because smoking is how you keep meat rather than how you serve it, it can be eaten when you are already full. That second part is the point: a bigger number only shifts which food everyone carries, and being edible when full is a different thing to reach for.
 
@@ -220,6 +222,7 @@ The whole menu in one place. Everything in the grid is shapeless, so the ingredi
 | Raw Glow Berry Pie | bucket, glow berries, sugar, egg, wheat |
 | Meat Sandwich | bread, any cooked or smoked meat, kelp |
 | Sushi | dried kelp, raw cod or salmon |
+| Pretzel | two wheat, dried kelp |
 | Caramel Apple | apple, sugar, stick |
 | Beer Starter | water bottle, sugar, wheat |
 | Apple Wine Starter | water bottle, sugar, apple |
