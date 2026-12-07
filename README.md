@@ -1,6 +1,6 @@
 # Let's Cook
 
-A Fabric mod that rounds out vanilla cooking: smoking as a craft of its own, cheese, pies, stews, drinks, and a reason to eat something other than whichever food has the biggest number.
+A Fabric mod for cooking: smoking as a craft of its own, cheese, pies, stews, drinks, and a reason to eat something other than whichever food has the biggest number.
 
 ## Screenshots
 
