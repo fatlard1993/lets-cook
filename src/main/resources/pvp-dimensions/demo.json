@@ -1,5 +1,6 @@
 {
   "demo": {
+    "guide": { "name": "Cook", "disguise": "minecraft:villager" },
     "name": "Let's Cook",
     "icon": "lets-cook-justfatlard:meat_stew",
     "about": [
