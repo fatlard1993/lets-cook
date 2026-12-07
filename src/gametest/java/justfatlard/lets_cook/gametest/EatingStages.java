@@ -20,6 +20,9 @@ import net.minecraft.world.item.ItemStack;
  * <p>The stages are a condition in the item's definition, so an edible thing whose definition lost
  * it still looks fine in the hand and only stops animating - nothing would say so. The frames are
  * for looking at: build/run/clientGameTest/screenshots.
+ *
+ * <p>Smoked cod and salmon are drawn as fillets where Minedew Fishing is installed, and a fillet is
+ * not bitten: their stages are vanilla's whole fish.
  */
 public final class EatingStages implements FabricClientGameTest {
 
@@ -33,7 +36,7 @@ public final class EatingStages implements FabricClientGameTest {
 				var id = BuiltInRegistries.ITEM.getKey(item);
 				if (!id.getNamespace().equals(Main.MOD_ID)) return;
 				ItemStack stack = item.getDefaultInstance();
-				boolean edible = stack.has(DataComponents.CONSUMABLE);
+				boolean edible = stack.has(DataComponents.CONSUMABLE) && !filleted(id.getPath());
 				boolean animated = client.getModelManager().getItemModel(stack.get(DataComponents.ITEM_MODEL))
 					instanceof ConditionalItemModel;
 				if (edible != animated) found.add(id.getPath() + (edible ? " is not animated" : " is animated"));
@@ -73,5 +76,10 @@ public final class EatingStages implements FabricClientGameTest {
 				context.waitTicks(10);
 			}
 		}
+	}
+
+	private static boolean filleted(String path) {
+		return (path.equals("smoked_cod") || path.equals("smoked_salmon"))
+			&& net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("minedew-fishing");
 	}
 }
