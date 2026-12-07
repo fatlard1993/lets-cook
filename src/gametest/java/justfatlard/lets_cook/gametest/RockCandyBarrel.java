@@ -46,9 +46,13 @@ public final class RockCandyBarrel implements FabricClientGameTest {
 				Component name = candy.get(DataComponents.CUSTOM_NAME);
 				if (name == null || !name.getString().toLowerCase().contains("aged")) return "not aged: " + name;
 				if (!candy.getOrDefault(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, false)) return "no glint";
-				if (barrel.get(5).getCount() != 64) return "existing bottles not topped up: " + barrel.get(5);
+				// 60 bottles and the 12 given back: a stack's worth tops up the 60, the rest spill. A stack as
+				// this server sizes it, which Stackz uncaps.
+				int topped = Math.min(72, new ItemStack(Items.GLASS_BOTTLE).getMaxStackSize());
+				if (barrel.get(5).getCount() != topped) return "existing bottles not topped up: " + barrel.get(5);
 				ItemStack spill = barrel.get(1);
-				if (!spill.is(Items.GLASS_BOTTLE) || spill.getCount() != 8) return "the rest of the bottles: " + spill;
+				if (topped < 72 && (!spill.is(Items.GLASS_BOTTLE) || spill.getCount() != 72 - topped)) return "the rest of the bottles: " + spill;
+				if (topped == 72 && !spill.isEmpty()) return "bottles spilled with room to spare: " + spill;
 				return null;
 			});
 			if (wrong != null) throw new AssertionError("rock candy: " + wrong);
