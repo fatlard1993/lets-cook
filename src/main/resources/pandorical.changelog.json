@@ -4,6 +4,9 @@
     "Nothing here needs a new station. The smoker, the furnace, the campfire, the barrel and the crafting grid do all of it."
   ],
   "versions": {
+    "1.7.7": [
+      "The demo's guide is Cook as a villager, where npcd is installed."
+    ],
     "1.7.6": [
       "Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
     ],
