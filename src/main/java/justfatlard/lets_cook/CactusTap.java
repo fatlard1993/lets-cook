@@ -66,7 +66,7 @@ public final class CactusTap {
 				serving.sendSystemMessage(
 					Component.translatable("message.lets-cook-justfatlard.cactus_dry"), true);
 			}
-			level.playSound(null, pos, SoundEvents.WOOL_HIT, SoundSource.BLOCKS, 0.5F, 1.4F);
+			level.playSound(null, pos, SoundEvents.WOOL.hitSound().orElseThrow().value(), SoundSource.BLOCKS, 0.5F, 1.4F);
 			return InteractionResult.SUCCESS;
 		}
 

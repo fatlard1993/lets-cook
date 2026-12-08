@@ -6,6 +6,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 /**
  * What a smoker will burn, for how long, and why.
  *
@@ -53,12 +54,12 @@ public final class SmokeWood {
 	}
 
 	/** The sounds a wooden block makes. A mod that builds in wood picks one of these. */
-	private static final java.util.Set<net.minecraft.world.level.block.SoundType> WOODEN_SOUNDS =
-		java.util.Set.of(net.minecraft.world.level.block.SoundType.WOOD,
-			net.minecraft.world.level.block.SoundType.BAMBOO_WOOD,
-			net.minecraft.world.level.block.SoundType.CHERRY_WOOD,
-			net.minecraft.world.level.block.SoundType.NETHER_WOOD,
-			net.minecraft.world.level.block.SoundType.LADDER);
+	private static final java.util.Set<net.minecraft.resources.ResourceKey<net.minecraft.world.level.block.sounds.BlockSoundSet>> WOODEN_SOUNDS =
+		java.util.Set.of(BlockSoundSets.WOOD,
+			BlockSoundSets.BAMBOO_WOOD,
+			BlockSoundSets.CHERRY_WOOD,
+			BlockSoundSets.NETHER_WOOD,
+			BlockSoundSets.LADDER);
 
 	/** Whether a smoker will hold this at all. */
 	public static boolean burns(ItemStack fuel) {
@@ -81,7 +82,7 @@ public final class SmokeWood {
 			if (fuel.is(tag)) return true;
 		}
 		if (fuel.getItem() instanceof net.minecraft.world.item.BlockItem block) {
-			return WOODEN_SOUNDS.contains(block.getBlock().defaultBlockState().getSoundType());
+			return block.getBlock().defaultBlockState().getSounds().map(WOODEN_SOUNDS::contains).orElse(false);
 		}
 		return false;
 	}
