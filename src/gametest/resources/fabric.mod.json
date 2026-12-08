@@ -12,7 +12,8 @@
 			"justfatlard.lets_cook.gametest.CookiesWhenFull",
 			"justfatlard.lets_cook.gametest.EatingStages",
 			"justfatlard.lets_cook.gametest.RockCandyBarrel",
-			"justfatlard.lets_cook.gametest.SmokeWoods"
+			"justfatlard.lets_cook.gametest.SmokeWoods",
+			"justfatlard.lets_cook.gametest.CreativeTabPlacing"
 		]
 	},
 	"depends": {
