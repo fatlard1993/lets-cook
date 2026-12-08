@@ -4,6 +4,11 @@
     "Nothing here needs a new station. The smoker, the furnace, the campfire, the barrel and the crafting grid do all of it."
   ],
   "versions": {
+    "1.7.8": [
+      "The short description names drinks and that no new station is needed.",
+      "The overview opens on the food itself.",
+      "The foods, drinks and cheese buckets are in the creative Food and Drinks tab, each after the vanilla food it is made like, and the cheese buckets after the milk bucket in Tools and Utilities too."
+    ],
     "1.7.7": [
       "The demo's guide is Cook as a villager, where npcd is installed."
     ],
