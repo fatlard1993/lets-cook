@@ -3,8 +3,17 @@ package justfatlard.lets_cook;
 import justfatlard.pandorical.api.BlockRegistration;
 import justfatlard.pandorical.api.ItemRegistration;
 import justfatlard.pandorical.api.PandoricalApi;
+import java.util.ArrayList;
+import java.util.List;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -33,6 +42,33 @@ public class Main implements ModInitializer {
 		Pies.register();
 		Drinks.register();
 		RockCandy.register();
+
+		// Each beside what it is made like: a smoked meat after the cooked one, the bowls after
+		// vanilla's stews, the breads after bread, the pies after its pie, the drinks after the
+		// honey bottle. The cheese buckets follow the milk bucket in both tabs that list it.
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(output -> {
+			output.insertAfter(Items.ENCHANTED_GOLDEN_APPLE, ours("caramel_apple"));
+			output.insertAfter(Items.COOKED_BEEF, ours("smoked_beef"));
+			output.insertAfter(Items.COOKED_PORKCHOP, ours("smoked_porkchop"));
+			output.insertAfter(Items.COOKED_MUTTON, ours("smoked_mutton"));
+			output.insertAfter(Items.COOKED_CHICKEN, ours("smoked_chicken", "hardboiled_egg"));
+			output.insertAfter(Items.COOKED_RABBIT, ours("smoked_rabbit"));
+			output.insertAfter(Items.COOKED_COD, ours("smoked_cod"));
+			output.insertAfter(Items.COOKED_SALMON, ours("smoked_salmon", "sushi"));
+			output.insertAfter(Items.BREAD, ours("pretzel", "meat_sandwich", Dishes.LOAF));
+			output.insertAfter(Items.COOKIE, ours("rock_candy_starter", "rock_candy"));
+			output.insertAfter(Items.CAKE, ours("chocolate_cake"));
+			output.insertAfter(Items.PUMPKIN_PIE, Pies.items().values().stream()
+				.filter(item -> item != Pies.items().get("chocolate_cake")).map(ItemStack::new).toList());
+			output.insertAfter(Items.RABBIT_STEW, Dishes.items().values().stream()
+				.filter(item -> item != Dishes.items().get(Dishes.LOAF)).map(ItemStack::new).toList());
+			output.insertAfter(Items.MILK_BUCKET, ours("cheese_bucket", "smoked_cheese_bucket"));
+			List<ItemStack> drinks = new ArrayList<>(ours("cactus_juice"));
+			Drinks.items().values().forEach(item -> drinks.add(new ItemStack(item)));
+			output.insertAfter(Items.HONEY_BOTTLE, drinks);
+		});
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(output ->
+			output.insertAfter(Items.MILK_BUCKET, ours("cheese_bucket", "smoked_cheese_bucket")));
 
 		// Each smoked food wears its cooked counterpart's look: it is the same meat, kept
 		// differently, and drawing it as something else would be a lie about what it is.
@@ -122,6 +158,17 @@ public class Main implements ModInitializer {
 			return MOD_ID + ":item/" + name + "_fillet";
 		}
 		return "minecraft:item/" + Foods.appearanceOf(name);
+	}
+
+	/** This mod's items by name, as creative entries. Only called once the tabs are filled. */
+	private static List<ItemStack> ours(String... names) {
+		List<ItemStack> stacks = new ArrayList<>();
+		for (String name : names) {
+			Item item = BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(MOD_ID, name));
+			if (item == Items.AIR) throw new IllegalStateException("No item " + MOD_ID + ":" + name);
+			stacks.add(new ItemStack(item));
+		}
+		return stacks;
 	}
 
 	private static void share(String name, int stack, String model) {
