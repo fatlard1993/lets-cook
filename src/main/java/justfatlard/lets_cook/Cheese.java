@@ -10,9 +10,9 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 /**
  * Milk left in a dark barrel until it is cheese.
  *
@@ -40,7 +40,7 @@ public final class Cheese {
 	private static CheeseWheelBlock wheel(String name, int nutrition, float saturation) {
 		return new CheeseWheelBlock(BlockBehaviour.Properties.of()
 			.strength(0.5F)
-			.sound(SoundType.WOOL)
+			.sound(BlockSoundSets.WOOL)
 			.noOcclusion()
 			.setId(ResourceKey.create(Registries.BLOCK,
 				Identifier.fromNamespaceAndPath(Main.MOD_ID, name))),

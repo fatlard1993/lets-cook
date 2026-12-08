@@ -12,9 +12,9 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 /**
  * Pies, and a cake the game forgot to make chocolate.
  *
@@ -67,7 +67,7 @@ public final class Pies {
 	private static Block block(String name, int light) {
 		BlockBehaviour.Properties settings = BlockBehaviour.Properties.of()
 			.strength(0.5F)
-			.sound(SoundType.WOOL)
+			.sound(BlockSoundSets.WOOL)
 			.noOcclusion()
 			.setId(ResourceKey.create(Registries.BLOCK,
 				Identifier.fromNamespaceAndPath(Main.MOD_ID, name)));
