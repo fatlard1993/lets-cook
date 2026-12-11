@@ -285,6 +285,12 @@ The rest of the menu comes up as work. A villager asks you to make something for
 
 Each trade asks for what it would know: soup and pumpkin pie from farmers, chowder and sushi from fishermen, ice cream and potato chowder from clerics, a glow berry pie from librarians, beer from the smiths once they trust you, a chocolate cake from leatherworkers once they trust you more. Any one of the dish will do, and none of them repeat a butcher's lesson.
 
+## A smokehouse in the village
+
+With [village-builder](https://github.com/fatlard1993/village-builder) installed, a growing village short of work may build a smokehouse, one at most. It is a stone-floored shed in the village's own style (plains, taiga, snowy, savanna or desert) with the butcher's smoker against the back wall, firewood stacked either side of it, a chimney up through the roof with a campfire smoking on top, and a chest of the butcher's stores: smoked meats and fish, and logs for the firebox.
+
+The smoker is a butcher's job site, so the village gets a butcher to teach you. The firewood keeps the smoker's rule: the taiga and snowy sheds are spruce like everything else in those villages, and stack birch for the fire, because spruce will not burn in a smoker.
+
 ## Development
 
 Installing and the art pipeline are in [DEVELOPMENT.md](DEVELOPMENT.md).

@@ -32,7 +32,8 @@
     "block-tip": "*",
     "village-quests-justfatlard": "*",
     "knick-knacks-justfatlard": "*",
-    "minedew-fishing": "*"
+    "minedew-fishing": "*",
+    "village-builder": "*"
   },
   "custom": {
     "modmenu": {

@@ -127,6 +127,8 @@ public class Main implements ModInitializer {
 		if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("block-tip")) {
 			justfatlard.lets_cook.integration.BarrelTips.register();
 		}
+		// Checks for village-builder itself, and reaches it only by reflection.
+		justfatlard.lets_cook.integration.Smokehouse.register();
 	}
 
 	/**
