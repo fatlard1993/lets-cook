@@ -4,6 +4,9 @@
     "Nothing here needs a new station. The smoker, the furnace, the campfire, the barrel and the crafting grid do all of it."
   ],
   "versions": {
+    "1.7.10": [
+      "Villages with village-builder may build a smokehouse, one each, with the butcher's smoker, firewood stacked beside it, a chimney smoking on the roof and a chest of smoked stores."
+    ],
     "1.7.9": [
       "Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
     ],
