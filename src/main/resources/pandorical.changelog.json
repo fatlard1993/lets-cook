@@ -9,7 +9,7 @@
       "Villages with village-builder may build a smokehouse, one each, with the butcher's smoker, firewood stacked beside it, a chimney smoking on the roof and a chest of smoked stores."
     ],
     "1.7.9": [
-      "Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
+      "Runs on Minecraft 26.4."
     ],
     "1.7.8": [
       "The short description names drinks and that no new station is needed.",
@@ -19,24 +19,15 @@
     "1.7.7": [
       "The demo's guide is Cook as a villager, where npcd is installed."
     ],
-    "1.7.6": [
-      "Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
-    ],
     "1.7.5": [
       "Names Minedew Fishing as an optional companion, whose fillets its smoked fish match, so launchers and download pages know they go together.",
       "A mod menu icon: a lit smoker with campfire smoke curling up off it and half a wheel of its smoked cheese beside it, cut face out."
-    ],
-    "1.7.4": [
-      "Describes itself in one short line of what it adds."
     ],
     "1.7.3": [
       "A hopper moving things through a barrel with nothing to ferment in it no longer reads the light around the barrel every time."
     ],
     "1.7.2": [
       "A demo to play in PvP Dimensions' onboarding."
-    ],
-    "1.7.1": [
-      "Drop changelog notes for changes nothing in the game shows."
     ],
     "1.7.0": [
       "Set down with Knick Knacks, food shows the bites taken from it on the table, and the bottled drinks stand upright."
