@@ -144,7 +144,7 @@ A starter is not a drink and does not pretend to be. It has no food value at all
 
 **Beetroot vodka is the long one.** Three days in the dark, which is twice any wine, and the barrel says `(Distilling)` rather than fermenting while it works. It is the only drink here you set out to make rather than one that happened to a fruit, and the only one that carries Fire Resistance - which, given what it is, it ought to.
 
-**A wine, mead or vodka left three times its minimum comes out Aged**, and its effect lasts twice as long. The same drink, and what you waited for is having to drink fewer of them.
+**A beer, wine, mead or vodka left three times its minimum comes out Aged**, and its effect lasts twice as long. The same drink, and what you waited for is having to drink fewer of them.
 
 ## Rock Candy
 
