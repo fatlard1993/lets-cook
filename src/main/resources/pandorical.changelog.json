@@ -12,7 +12,6 @@
       "Runs on Minecraft 26.4."
     ],
     "1.7.8": [
-      "The short description names drinks and that no new station is needed.",
       "The overview opens on the food itself.",
       "The foods, drinks and cheese buckets are in the creative Food and Drinks tab, each after the vanilla food it is made like, and the cheese buckets after the milk bucket in Tools and Utilities too."
     ],
@@ -20,8 +19,7 @@
       "The demo's guide is Cook as a villager, where npcd is installed."
     ],
     "1.7.5": [
-      "Names Minedew Fishing as an optional companion, whose fillets its smoked fish match, so launchers and download pages know they go together.",
-      "A mod menu icon: a lit smoker with campfire smoke curling up off it and half a wheel of its smoked cheese beside it, cut face out."
+      "Names Minedew Fishing as an optional companion, whose fillets its smoked fish match, so launchers and download pages know they go together."
     ],
     "1.7.3": [
       "A hopper moving things through a barrel with nothing to ferment in it no longer reads the light around the barrel every time."
