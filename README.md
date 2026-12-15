@@ -72,11 +72,11 @@ Beef is the fatty one because its picture is: the marbling is right there on the
 
 **Lean is the default for anything that runs.** Horse, camel, goat, llama and wolf are all lean meats in life, and a polar bear is lean with fat laid over it. The two that go the other way are the ones that spend their lives eating: a cow and a panda are mostly fat, with some lean on them.
 
-**The small ones are small game.** Foxes, armadillos, cats and ocelots give raw rabbit, which this mod smokes into Smoked Small Game - a name that was already in the game for a whole class of animal and, until now, only ever came off a rabbit.
+**The small ones are small game.** Foxes, armadillos, cats and ocelots give raw rabbit, which this mod smokes into Smoked Small Game: a name that was already in the game for a whole class of animal and, until now, only ever came off a rabbit.
 
 **The squid are whitefish.** Squid, glow squid and nautilus give raw cod, which smokes into Smoked Whitefish. A nautilus is worth killing for the first time: its shell is a one-in-twenty drop and only to a player, so until now most of them were worth nothing at all.
 
-Looting adds up to one more per level, the way it does on a cow, and that goes for second cuts as well. Every drop here comes out cooked if the animal died on fire - and for the polar bear that goes for its fish too. Nothing an animal dropped before was taken away; the meat is added beside it. Chicken, pig, rabbit and hoglin drop what they always did, and are listed for completeness: pork is simply called white meat here.
+Looting adds up to one more per level, the way it does on a cow, and that goes for second cuts as well. Every drop here comes out cooked if the animal died on fire, and for the polar bear that goes for its fish too. Nothing an animal dropped before was taken away; the meat is added beside it. Chicken, pig, rabbit and hoglin drop what they always did, and are listed for completeness: pork is simply called white meat here.
 
 Wolves, cats and ocelots are in that table, tame ones included. If you keep companions, that is worth knowing before you swing at one.
 
@@ -142,7 +142,7 @@ A starter is not a drink and does not pretend to be. It has no food value at all
 | Mead | two water bottles, honey bottle (makes two) | a day and a half | Resistance, 45s |
 | Beetroot Vodka | water bottle, sugar, beetroot | three days | Fire Resistance, 45s |
 
-**Beetroot vodka is the long one.** Three days in the dark, which is twice any wine, and the barrel says `(Distilling)` rather than fermenting while it works. It is the only drink here you set out to make rather than one that happened to a fruit, and the only one that carries Fire Resistance - which, given what it is, it ought to.
+**Beetroot vodka is the long one.** Three days in the dark, which is twice any wine, and the barrel says `(Distilling)` rather than fermenting while it works. It is the only drink here you set out to make rather than one that happened to a fruit, and the only one that carries Fire Resistance, which, given what it is, it ought to.
 
 **A beer, wine, mead or vodka left three times its minimum comes out Aged**, and its effect lasts twice as long. The same drink, and what you waited for is having to drink fewer of them.
 
@@ -172,7 +172,7 @@ One rule for cheese, beer, wine, mead and rock candy, so they are one mechanic w
 
 Pumpkin, sweet berry and glow berry. The glow berry pie gives off light, because the berries did.
 
-**Vanilla's pumpkin pie is now the Pumpkin Tart.** It is unchanged in every other way - same recipe, same food, still a thing you hold in one hand. The rename is so the two can sit next to each other and say which is which: a tart is the single serving you carry, and a pie is the block on the table that seven people cut a slice from.
+**Vanilla's pumpkin pie is now the Pumpkin Tart.** It is unchanged in every other way: same recipe, same food, still a thing you hold in one hand. The rename is so the two can sit next to each other and say which is which: a tart is the single serving you carry, and a pie is the block on the table that seven people cut a slice from.
 
 **Chocolate Cake** is a cake and cocoa beans, and is its own block with its own seven slices.
 
@@ -185,7 +185,7 @@ Food you carry, that is not meat and does not come in a bowl.
 - **Hardboiled Egg**: an egg through the furnace, the smoker or over a campfire. Vanilla has no way to eat the most obvious food an animal makes, and being food at all is the point. The smoker boils it rather than smoking it: an egg in its shell takes no smoke.
 - **Meat Sandwich**: bread, any cooked or smoked meat, and kelp. A packed lunch with no effect. The effects live on the bowl dishes, which cost a station and a bowl.
 - **Sushi**: dried kelp and raw cod or salmon. No wheat: the kelp is the wrap and the fish is the rest of it.
-- **Pretzel**: two wheat and dried kelp. Dough and salt, twisted and baked - the kelp is the salt, because the sea is where the game keeps it. A snack, and the reason one exists at all is that Hemp Craft's rope icon spent a while being mistaken for one.
+- **Pretzel**: two wheat and dried kelp. Dough and salt, twisted and baked: the kelp is the salt, because the sea is where the game keeps it. A snack, and the reason one exists at all is that Hemp Craft's rope icon spent a while being mistaken for one.
 - **Caramel Apple**: apple, sugar and a stick. A pudding, so there is always room for one.
 - **Cookie**: vanilla's, under the same rule: it can be eaten when you are full.
 - **Cactus Juice**: crouch and right-click a cactus with an empty glass bottle. A cactus is a plant full of water standing in the one biome with none. It must have grown a little first, and tapping it sets its growth back to nothing, which is a price you can see in your farm rather than a hidden timer. Always drinkable, bottle back, stacks to sixteen.
@@ -234,7 +234,7 @@ The whole menu in one place. Everything in the grid is shapeless, so the ingredi
 | Beetroot Vodka Starter | water bottle, sugar, beetroot |
 | Rock Candy Starter | water bottle, two sugar, stick |
 
-"Any cooked or smoked meat" is fatty red meat, lean red meat, white meat, poultry or rabbit, cooked or smoked - remembering that the smoked ones are Smoked Small Game rather than Smoked Rabbit. "Any cooked or smoked fish" is cooked cod or salmon, or Smoked Whitefish or Smoked Oily Fish.
+"Any cooked or smoked meat" is fatty red meat, lean red meat, white meat, poultry or rabbit, cooked or smoked, remembering that the smoked ones are Smoked Small Game rather than Smoked Rabbit. "Any cooked or smoked fish" is cooked cod or salmon, or Smoked Whitefish or Smoked Oily Fish.
 
 **In the furnace or the smoker**
 
