@@ -8,7 +8,8 @@
     "justfatlard"
   ],
   "contact": {
-    "sources": "https://github.com/fatlard1993/lets-cook"
+    "sources": "https://github.com/fatlard1993/lets-cook",
+    "issues": "https://github.com/fatlard1993/lets-cook/issues"
   },
   "license": "MIT",
   "icon": "assets/lets-cook-justfatlard/icon.png",
