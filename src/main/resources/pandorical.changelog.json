@@ -5,6 +5,9 @@
   ],
   "group": "Food and farming",
   "versions": {
+    "1.7.11": [
+      "A starter is named wherever the game names an item without its stack, such as the statistics screen, instead of showing its raw key."
+    ],
     "1.7.10": [
       "Villages with village-builder may build a smokehouse, one each, with the butcher's smoker, firewood stacked beside it, a chimney smoking on the roof and a chest of smoked stores."
     ],
