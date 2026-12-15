@@ -61,5 +61,14 @@
 	"item.lets-cook-justfatlard.rock_candy": "Rock Candy",
 	"label.lets-cook-justfatlard.suffixed": "%s (%s)",
 	"vintage.lets-cook-justfatlard.aged": "Aged",
-	"item.lets-cook-justfatlard.pretzel": "Pretzel"
+	"item.lets-cook-justfatlard.pretzel": "Pretzel",
+	"item.lets-cook-justfatlard.beer_starter": "Beer (Starter)",
+	"item.lets-cook-justfatlard.apple_wine_starter": "Apple Wine (Starter)",
+	"item.lets-cook-justfatlard.berry_wine_starter": "Berry Wine (Starter)",
+	"item.lets-cook-justfatlard.glow_berry_wine_starter": "Glow Berry Wine (Starter)",
+	"item.lets-cook-justfatlard.melon_wine_starter": "Melon Wine (Starter)",
+	"item.lets-cook-justfatlard.chorus_wine_starter": "Chorus Wine (Starter)",
+	"item.lets-cook-justfatlard.beetroot_vodka_starter": "Beetroot Vodka (Starter)",
+	"item.lets-cook-justfatlard.mead_starter": "Mead (Starter)",
+	"item.lets-cook-justfatlard.rock_candy_starter": "Rock Candy (Starter)"
 }
