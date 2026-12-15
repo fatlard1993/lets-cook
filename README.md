@@ -1,6 +1,6 @@
 # Let's Cook
 
-A Fabric mod for cooking: smoking as a craft of its own, cheese, pies, stews, drinks, and a reason to eat something other than whichever food has the biggest number.
+Smoking as a craft of its own, cheese aged in a cellar, pies, stews and drinks, and a reason to eat something other than whichever food has the biggest number.
 
 ## Screenshots
 
@@ -10,7 +10,7 @@ A Fabric mod for cooking: smoking as a craft of its own, cheese, pies, stews, dr
 
 Vanilla's kitchen converges on one meat, and most of its stations are the same station at different speeds. This gives foods reasons to exist that are not the size of the bar they restore: a smoked meat you can eat when full, a stew that carries an effect its ingredients would have told you about, a cheese that gets sharper the longer you forget about it.
 
-Server-side; Pandorical carries the client's half. Nothing here needs a new station. The smoker, the furnace, the campfire, the barrel and the crafting grid do all of it.
+Nothing here needs a new station. The smoker, the furnace, the campfire, the barrel and the crafting grid do all of it.
 
 ## Smoking Is Not A Faster Furnace
 
@@ -154,7 +154,7 @@ What comes out has come out of the glass: a crust of iridescent crystal on the s
 
 ## How A Barrel Works
 
-One rule for cheese, beer, wine, mead and rock candy, so they are one mechanic with different tables rather than three that drift.
+One rule for cheese, beer, wine, mead and rock candy, so they are one mechanic with different tables rather than five that drift.
 
 **Underground and dark.** Sky light must be zero and block light seven or less. Both are read in the room beside the barrel, the brightest of its six sides, not at the barrel itself: the light inside a solid block is always nought, so reading it there would make a barrel in a sunny field a cellar. Sky light rather than the combined brightness, because the combined figure falls at dusk: a barrel in a field would qualify every night and stop at dawn, and the rule would look random to anyone who found it by accident.
 
@@ -164,7 +164,7 @@ One rule for cheese, beer, wine, mead and rock candy, so they are one mechanic w
 
 **Nothing has to stay loaded.** Time is counted from a stamp on the stack rather than by ticking the barrel. Come back in a week and it finished a week ago. The barrel is checked when it is opened, closed or filled (a hopper counts), and when somebody looks at it with block-tip, which between them cover every moment anything goes in or anyone could care, and a barrel with nothing fermenting in it costs nothing at all. A hopper hands a barrel one item at a time; starters of one kind that arrive within half a minute of each other are one batch, and stack as one.
 
-**Nothing collects it for you**, which is why the wait past the minimum is real and worth paying for. Whole stacks finish together: they all went in together and they all had the same week.
+**Nothing collects it for you**, which is why the wait past the minimum is real and worth paying for. Whole stacks finish together: they all went in together and they all had the same week. A hopper under the barrel is the exception: it pulls out whatever is in it, ready or not, so a barrel left to age has no hopper drawing from it.
 
 ## Pies, And A Cake
 
@@ -194,7 +194,7 @@ Food you carry, that is not meat and does not come in a bowl.
 
 Everything here that you eat or drink goes down in stages while you hold it to your mouth, in the hand, in the hotbar and in other players' hands. Food is bitten from the end you hold to your mouth, a bowl empties from the edges in, and a bottle is uncorked and drains. The smoked meats get bitten too, though they wear vanilla's cooked look.
 
-It is all client-side model work that Pandorical delivers, so nobody installs anything extra. Where Minedew Fishing turns cod and salmon into fillets, the smoked fillets are not bitten: the bites are drawn from the whole fish.
+Where Minedew Fishing turns cod and salmon into fillets, the smoked fillets are not bitten: the bites are drawn from the whole fish.
 
 ## Every Recipe
 
@@ -261,40 +261,42 @@ Remember the smoker only burns wood. The pies and the loaf come out of a smoker 
 | Beetroot Vodka | beetroot vodka starter | three days |
 | Rock Candy | rock candy starter | a day and a half |
 
-Left three times as long, cheese comes out Aged and a wine, mead or rock candy comes out a vintage.
+Left three times as long, cheese, beer, wine, mead, vodka and rock candy come out Aged.
 
 **With no station at all**
 
 Cactus Juice: crouch and right-click a grown cactus with an empty glass bottle.
 
-## Pandorical
-
-Pandorical is required on the server; the mod will not load without it. Let's Cook registers every item and block through Pandorical's content sync, with its model and its stack size, so Pandorical clients draw the food and agree with the server about how deep it stacks. The cheese wheels and pies are registered as interactive, so a client does not predict a block placement when a right-click is really a bite.
-
-**The Pandorical mod must be installed client-side** to see any of this. Without it the server still cooks, ages and pours everything, but a connecting client has no models for the new food and draws it as the missing-texture placeholder.
-
-## The butcher will teach you
+## The Butcher Will Teach You
 
 With [village-quests](https://github.com/fatlard1993/village-quests) installed, a butcher takes apprentices, and the six lessons are the six things this mod changed that the game will never mention: that the smoker has stopped taking coal, that smoked meat goes down on a full stomach, that a bowl carries the effect its ingredients implied, that there is always room for pudding, that a barrel in a dark cellar is a cheese press, and that the one dish which poisons you is meant to be cooked twice.
 
 They are lessons rather than recipes. The apprenticeship is spaced by days, the butcher hands over a barrel when the cheese lesson comes due, and finishing it gets you a smoker of your own.
 
-## And the village will ask you to cook
+## And The Village Will Ask You To Cook
 
 The rest of the menu comes up as work. A villager asks you to make something for a neighbour, and says the recipe as they ask: the farmer wants a vegetable soup taken to whoever keeps walking into things on the late watch, the fisherman a fish chowder for the one who dives off the jetty after dropped hooks. You cook it, hand it over, and the neighbour tells you what it did to them, which is the effect or the twist the dish carries, said by somebody it just happened to. Then the asker wants to hear how it went.
 
 Each trade asks for what it would know: soup and pumpkin pie from farmers, chowder and sushi from fishermen, ice cream and potato chowder from clerics, a glow berry pie from librarians, beer from the smiths once they trust you, a chocolate cake from leatherworkers once they trust you more. Any one of the dish will do, and none of them repeat a butcher's lesson.
 
-## A smokehouse in the village
+## A Smokehouse In The Village
 
 With [village-builder](https://github.com/fatlard1993/village-builder) installed, a growing village short of work may build a smokehouse, one at most. It is a stone-floored shed in the village's own style (plains, taiga, snowy, savanna or desert) with the butcher's smoker against the back wall, firewood stacked either side of it, a chimney up through the roof with a campfire smoking on top, and a chest of the butcher's stores: smoked meats and fish, and logs for the firebox.
 
 The smoker is a butcher's job site, so the village gets a butcher to teach you. The firewood keeps the smoker's rule: the taiga and snowy sheds are spruce like everything else in those villages, and stack birch for the fire, because spruce will not burn in a smoker.
 
-## Development
+## For server owners
+
+### Pandorical
+
+Pandorical is required on the server; the mod will not load without it. Let's Cook registers every item and block through Pandorical's content sync, with its model and its stack size, so Pandorical clients draw the food and agree with the server about how deep it stacks. The cheese wheels and pies are registered as interactive, so a client does not predict a block placement when a right-click is really a bite.
+
+**The Pandorical mod must be installed client-side** to see any of this. Without it the server still cooks, ages and pours everything, but a connecting client has no models for the new food and draws it as the missing-texture placeholder.
+
+### Development
 
 Installing and the art pipeline are in [DEVELOPMENT.md](DEVELOPMENT.md).
 
-## License
+### License
 
 MIT, see [LICENSE](LICENSE).

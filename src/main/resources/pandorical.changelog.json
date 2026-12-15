@@ -3,6 +3,7 @@
     "Smoking as a craft of its own, cheese, pies, stews and drinks, and reasons to eat something other than whichever food has the biggest number.",
     "Nothing here needs a new station. The smoker, the furnace, the campfire, the barrel and the crafting grid do all of it."
   ],
+  "group": "Food and farming",
   "versions": {
     "1.7.10": [
       "Villages with village-builder may build a smokehouse, one each, with the butcher's smoker, firewood stacked beside it, a chimney smoking on the roof and a chest of smoked stores."
