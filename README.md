@@ -4,29 +4,25 @@
 
 Smoking as a craft of its own, cheese aged in a cellar, pies, stews and drinks, and a reason to eat something other than whichever food has the biggest number.
 
-## Screenshots
-
-![The seven drinks: beer, five wines and mead, each its own colour](drinks.png)
-
-## What This Mod Does
+## What this mod does
 
 Vanilla's kitchen converges on one meat, and most of its stations are the same station at different speeds. This gives foods reasons to exist that are not the size of the bar they restore: a smoked meat you can eat when full, a stew that carries an effect its ingredients would have told you about, a cheese that gets sharper the longer you forget about it.
 
 Nothing here needs a new station. The smoker, the furnace, the campfire, the barrel and the crafting grid do all of it.
 
-## Smoking Is Not A Faster Furnace
+## Smoking is not a faster furnace
 
 **A smoker burns wood, and only wood.** Smoke is the whole mechanism, so what goes in the firebox matters. Coal, charcoal and every other fuel are refused. Any wooden thing burns, not only a log: planks, stairs, slabs, signs, doors, boats, and another mod's wooden blocks too, anything that sounds like wood underfoot. Spruce is the exception. It is resinous, and resin smoke lays soot on the food, so the firebox will not take it.
 
 **The tree decides how long it burns.** Mangrove goes furthest, then cherry and acacia, dark oak, oak, jungle, pale oak and birch, with bamboo and the nether stems last; cherry outranks denser woods because fruitwood smoke is worth having. A log or wood block is a whole piece; anything cut from planks burns a quarter as long, and a slab an eighth.
 
-**Smoking makes something else of meat.** The seven vanilla smoking recipes for meat and fish now produce a smoked version instead of the cooked one. Smoked meat carries two more points of nutrition than cooked, and because smoking is how you keep meat rather than how you serve it, it can be eaten when you are already full. That second part is the point: a bigger number only shifts which food everyone carries, and being edible when full is a different thing to reach for.
+**Smoking makes something else of meat.** The seven vanilla smoking recipes for meat and fish now produce a smoked version instead of the cooked one. Smoked meat carries two more points of nutrition than cooked, and because smoking is how you keep meat rather than how you serve it, it can be eaten when you are already full.
 
 Smoked foods wear their cooked counterpart's look. It is the same meat, kept differently.
 
 **Only ingredients smoke.** A stew or a pie put in a smoker comes out exactly as the furnace would have made it. Smoking is something you do to an ingredient, not to a dish.
 
-## Meat Is Named For What It Is
+## Meat is named for what it is
 
 Four vanilla meats are renamed, and every animal that plausibly has meat on it drops some.
 
@@ -74,7 +70,7 @@ Beef is the fatty one because its picture is: the marbling is right there on the
 
 **Lean is the default for anything that runs.** Horse, camel, goat, llama and wolf are all lean meats in life, and a polar bear is lean with fat laid over it. The two that go the other way are the ones that spend their lives eating: a cow and a panda are mostly fat, with some lean on them.
 
-**The small ones are small game.** Foxes, armadillos, cats and ocelots give raw rabbit, which this mod smokes into Smoked Small Game: a name that was already in the game for a whole class of animal and, until now, only ever came off a rabbit.
+**The small ones are small game.** Foxes, armadillos, cats and ocelots give raw rabbit, which this mod smokes into Smoked Small Game.
 
 **The squid are whitefish.** Squid, glow squid and nautilus give raw cod, which smokes into Smoked Whitefish. A nautilus is worth killing for the first time: its shell is a one-in-twenty drop and only to a player, so until now most of them were worth nothing at all.
 
@@ -123,9 +119,11 @@ Sugar also smelts from beetroot, two at a time, so a sugar farm is a beetroot fa
 
 Beer, a wine for every fruit worth pressing, mead, and one spirit. Each is made twice.
 
+![Seven of the drinks, beer, five wines and mead, each its own colour](drinks.png)
+
 **Crafting gets you a starter.** A water bottle, sugar and the source: wheat for beer, or an apple, sweet berries, glow berries, a melon slice or chorus fruit for the wines.
 
-**Mead is the one that takes no sugar.** Two water bottles and a honey bottle, and nothing else. Every other starter needs something for the yeast to work on that the fruit alone will not give it; honey already is that, so asking for sugar beside it was asking twice for the same thing.
+**Mead is the one that takes no sugar.** Two water bottles and a honey bottle, and nothing else: honey is already what the sugar is for in every other starter.
 
 **And mead is the one that makes two.** Honey is thick enough to let down, so the three bottles come out as two of mash and the honey's empty glass, which is the same three bottles you put in. Every other starter is one bottle in and one out.
 
@@ -148,27 +146,27 @@ A starter is not a drink and does not pretend to be. It has no food value at all
 
 **A beer, wine, mead or vodka left three times its minimum comes out Aged**, and its effect lasts twice as long. The same drink, and what you waited for is having to drink fewer of them.
 
-## Rock Candy
+## Rock candy
 
 **A stick stood in sugared water grows crystal.** A water bottle, two sugar and a stick make a Rock Candy starter: the stick goes in where the cork would be. Leave it in a cellar barrel for a day and a half and the barrel says `(Crystallising)` while the sugar comes out of the water onto the stick.
 
 What comes out has come out of the glass: a crust of iridescent crystal on the stick that shimmers like something enchanted, with the empty bottle left beside it in the barrel (or on top of the barrel, if the barrel is full). It is always edible on a full stomach, stacks to sixty-four like the caramel apple, and grants Haste for 45 seconds, because it is pure sugar. Left three times its minimum it comes out Aged, and the Haste lasts twice as long.
 
-## How A Barrel Works
+## How a barrel works
 
-One rule for cheese, beer, wine, mead and rock candy, so they are one mechanic with different tables rather than five that drift.
+One rule for cheese, beer, wine, mead, vodka and rock candy.
 
-**Underground and dark.** Sky light must be zero and block light seven or less. Both are read in the room beside the barrel, the brightest of its six sides, not at the barrel itself: the light inside a solid block is always nought, so reading it there would make a barrel in a sunny field a cellar. Sky light rather than the combined brightness, because the combined figure falls at dusk: a barrel in a field would qualify every night and stop at dawn, and the rule would look random to anyone who found it by accident.
+**Underground and dark.** Sky light must be zero and block light seven or less. Both are read in the room beside the barrel, the brightest of its six sides, not at the barrel itself. It is sky light that counts, not how dark it is, so a barrel in a field does not start at dusk and stop at dawn.
 
 **The name tells you where it is.** A barrel is opaque, and milk that is working looks exactly like milk that is not. So the stack says so: a starter reads `(Starter)` in your pack, `(Brewing)` or `(Fermenting)` once a barrel has it, and milk reads `(Ageing)`. The moment the barrel stops qualifying the suffix goes and the clock resets, so a mistake is visible the next time you look.
 
-**With [block-tip](https://github.com/fatlard1993/block-tip) installed, a closed barrel can be read.** Looking at one names the first thing fermenting in it and what it is becoming, and how it is getting on: `Ageing 40%` (or `Brewing`, `Fermenting`) while it works, `Ready: open it` once the minimum has passed, and `Too bright to age` when the room will not do. Anything in a dark barrel is working from the moment it goes in, so there is always a percentage to read.
+**With [Block Tip](https://github.com/fatlard1993/block-tip) installed, a closed barrel can be read.** Looking at one names the first thing fermenting in it and what it is becoming, and how it is getting on: `Ageing 40%` (or `Brewing`, `Fermenting`) while it works, `Ready: open it` once the minimum has passed, and `Too bright to age` when the room will not do. Anything in a dark barrel is working from the moment it goes in, so there is always a percentage to read.
 
-**Nothing has to stay loaded.** Time is counted from a stamp on the stack rather than by ticking the barrel. Come back in a week and it finished a week ago. The barrel is checked when it is opened, closed or filled (a hopper counts), and when somebody looks at it with block-tip, which between them cover every moment anything goes in or anyone could care, and a barrel with nothing fermenting in it costs nothing at all. A hopper hands a barrel one item at a time; starters of one kind that arrive within half a minute of each other are one batch, and stack as one.
+**Nothing has to stay loaded.** Time is counted from a stamp on the stack rather than by ticking the barrel. Come back in a week and it finished a week ago. The barrel is checked when it is opened, closed or filled (a hopper counts), and when somebody looks at it with Block Tip. A hopper hands a barrel one item at a time; starters of one kind that arrive within half a minute of each other are one batch, and stack as one.
 
 **Nothing collects it for you**, which is why the wait past the minimum is real and worth paying for. Whole stacks finish together: they all went in together and they all had the same week. A hopper under the barrel is the exception: it pulls out whatever is in it, ready or not, so a barrel left to age has no hopper drawing from it.
 
-## Pies, And A Cake
+## Pies, and a cake
 
 **A pie is made in its tin.** A bucket, the fruit, sugar, an egg and wheat make a raw pie, which is not food: it is a bucket of wet filling, and the oven is the point of it. Smelt it for a whole pie. Put that down and it is a block you cut slices from, seven to a pie, three points of hunger each, and the bucket comes back.
 
@@ -186,19 +184,21 @@ Food you carry, that is not meat and does not come in a bowl.
 
 - **Hardboiled Egg**: an egg through the furnace, the smoker or over a campfire. Vanilla has no way to eat the most obvious food an animal makes, and being food at all is the point. The smoker boils it rather than smoking it: an egg in its shell takes no smoke.
 - **Meat Sandwich**: bread, any cooked or smoked meat, and kelp. A packed lunch with no effect. The effects live on the bowl dishes, which cost a station and a bowl.
-- **Sushi**: dried kelp and raw cod or salmon. No wheat: the kelp is the wrap and the fish is the rest of it.
+- **Sushi**: dried kelp and a raw cod, salmon or tropical fish. No wheat: the kelp is the wrap and the fish is the rest of it.
 - **Pretzel**: two wheat and dried kelp. Dough and salt, twisted and baked: the kelp is the salt, because the sea is where the game keeps it. A snack, and the reason one exists at all is that Hemp Craft's rope icon spent a while being mistaken for one.
 - **Caramel Apple**: apple, sugar and a stick. A pudding, so there is always room for one.
 - **Cookie**: vanilla's, under the same rule: it can be eaten when you are full.
 - **Cactus Juice**: crouch and right-click a cactus with an empty glass bottle. A cactus is a plant full of water standing in the one biome with none. It must have grown a little first, and tapping it sets its growth back to nothing, which is a price you can see in your farm rather than a hidden timer. Always drinkable, bottle back, stacks to sixteen.
 
-## Eaten A Bite At A Time
+## Eaten a bite at a time
 
 Everything here that you eat or drink goes down in stages while you hold it to your mouth, in the hand, in the hotbar and in other players' hands. Food is bitten from the end you hold to your mouth, a bowl empties from the edges in, and a bottle is uncorked and drains. The smoked meats get bitten too, though they wear vanilla's cooked look.
 
-Where Minedew Fishing turns cod and salmon into fillets, the smoked fillets are not bitten: the bites are drawn from the whole fish.
+Where [Minedew Fishing](https://github.com/fatlard1993/minedew-fishing) turns cod and salmon into fillets, the smoked fillets are not bitten: the bites are drawn from the whole fish.
 
-## Every Recipe
+Set down with [Knick Knacks](https://github.com/fatlard1993/knick-knacks), food shows the bites taken from it, and the bottled drinks stand upright.
+
+## Every recipe
 
 The whole menu in one place. Everything in the grid is shapeless, so the ingredients go anywhere in it. Where a recipe says "any", it means a tag, and another mod's item in that tag works too.
 
@@ -223,7 +223,7 @@ The whole menu in one place. Everything in the grid is shapeless, so the ingredi
 | Raw Sweet Berry Pie | bucket, sweet berries, sugar, egg, wheat |
 | Raw Glow Berry Pie | bucket, glow berries, sugar, egg, wheat |
 | Meat Sandwich | bread, any cooked or smoked meat, kelp |
-| Sushi | dried kelp, raw cod or salmon |
+| Sushi | dried kelp, raw cod, salmon or tropical fish |
 | Pretzel | two wheat, dried kelp |
 | Caramel Apple | apple, sugar, stick |
 | Beer Starter | water bottle, sugar, wheat |
@@ -269,21 +269,21 @@ Left three times as long, cheese, beer, wine, mead, vodka and rock candy come ou
 
 Cactus Juice: crouch and right-click a grown cactus with an empty glass bottle.
 
-## The Butcher Will Teach You
+## The butcher will teach you
 
-With [village-quests](https://github.com/fatlard1993/village-quests) installed, a butcher takes apprentices, and the six lessons are the six things this mod changed that the game will never mention: that the smoker has stopped taking coal, that smoked meat goes down on a full stomach, that a bowl carries the effect its ingredients implied, that there is always room for pudding, that a barrel in a dark cellar is a cheese press, and that the one dish which poisons you is meant to be cooked twice.
+With [Village Quests](https://github.com/fatlard1993/village-quests) installed, a butcher takes apprentices, and the six lessons are the six things this mod changed that the game will never mention: that the smoker has stopped taking coal, that smoked meat goes down on a full stomach, that a bowl carries the effect its ingredients implied, that there is always room for pudding, that a barrel in a dark cellar is a cheese press, and that the one dish which poisons you is meant to be cooked twice.
 
 They are lessons rather than recipes. The apprenticeship is spaced by days, the butcher hands over a barrel when the cheese lesson comes due, and finishing it gets you a smoker of your own.
 
-## And The Village Will Ask You To Cook
+## And the village will ask you to cook
 
 The rest of the menu comes up as work. A villager asks you to make something for a neighbour, and says the recipe as they ask: the farmer wants a vegetable soup taken to whoever keeps walking into things on the late watch, the fisherman a fish chowder for the one who dives off the jetty after dropped hooks. You cook it, hand it over, and the neighbour tells you what it did to them, which is the effect or the twist the dish carries, said by somebody it just happened to. Then the asker wants to hear how it went.
 
 Each trade asks for what it would know: soup and pumpkin pie from farmers, chowder and sushi from fishermen, ice cream and potato chowder from clerics, a glow berry pie from librarians, beer from the smiths once they trust you, a chocolate cake from leatherworkers once they trust you more. Any one of the dish will do, and none of them repeat a butcher's lesson.
 
-## A Smokehouse In The Village
+## A smokehouse in the village
 
-With [village-builder](https://github.com/fatlard1993/village-builder) installed, a growing village short of work may build a smokehouse, one at most. It is a stone-floored shed in the village's own style (plains, taiga, snowy, savanna or desert) with the butcher's smoker against the back wall, firewood stacked either side of it, a chimney up through the roof with a campfire smoking on top, and a chest of the butcher's stores: smoked meats and fish, and logs for the firebox.
+With [Village Builder](https://github.com/fatlard1993/village-builder) installed, a growing village short of work may build a smokehouse, one at most. It is a stone-floored shed in the village's own style (plains, taiga, snowy, savanna or desert) with the butcher's smoker against the back wall, firewood stacked either side of it, a chimney up through the roof with a campfire smoking on top, and a chest of the butcher's stores: smoked meats and fish, and logs for the firebox.
 
 The smoker is a butcher's job site, so the village gets a butcher to teach you. The firewood keeps the smoker's rule: the taiga and snowy sheds are spruce like everything else in those villages, and stack birch for the fire, because spruce will not burn in a smoker.
 
@@ -291,7 +291,7 @@ The smoker is a butcher's job site, so the village gets a butcher to teach you. 
 
 ### Pandorical
 
-Pandorical is required on the server; the mod will not load without it. Let's Cook registers every item and block through Pandorical's content sync, with its model and its stack size, so Pandorical clients draw the food and agree with the server about how deep it stacks. The cheese wheels and pies are registered as interactive, so a client does not predict a block placement when a right-click is really a bite.
+[Pandorical](https://github.com/fatlard1993/pandorical) is required on the server, as is [Fabric API](https://modrinth.com/mod/fabric-api); the mod will not load without them. Let's Cook registers every item and block through Pandorical's content sync, with its model and its stack size, so Pandorical clients draw the food and agree with the server about how deep it stacks. The cheese wheels and pies are registered as interactive, so a client does not predict a block placement when a right-click is really a bite.
 
 **The Pandorical mod must be installed client-side** to see any of this. Without it the server still cooks, ages and pours everything, but a connecting client has no models for the new food and draws it as the missing-texture placeholder.
 
