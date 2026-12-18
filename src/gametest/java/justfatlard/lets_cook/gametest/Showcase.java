@@ -10,10 +10,10 @@ import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptio
 import net.minecraft.core.BlockPos;
 
 /**
- * The pictures for the readme and the mod page: a cellar of barrels working, and the drinks that
- * come out of them lined up where they can be read.
+ * The picture for the readme and the mod page: the drinks lined up on a cellar wall where they can
+ * be read.
  *
- * <p>Run it under xvfb-run; the frames land in build/run/clientGameTest/screenshots.
+ * <p>Run it under xvfb-run; the frame lands in build/run/clientGameTest/screenshots.
  */
 public final class Showcase implements FabricClientGameTest {
 
@@ -45,25 +45,10 @@ public final class Showcase implements FabricClientGameTest {
 			int y = origin.getY();
 			int z = origin.getZ();
 
-			// A cellar: a stone room cut into the ground, a lantern for the little light a cellar
-			// is allowed, and barrels along the back wall with cheese and a cake to keep them company.
+			// A cellar: a stone room cut into the ground, and the drinks themselves framed on its wall
+			// in the order they are made.
 			server.runCommand("fill %d %d %d %d %d %d minecraft:deepslate_bricks"
 				.formatted(x - 6, y - 1, z - 9, x + 6, y + 4, z + 1));
-			server.runCommand("fill %d %d %d %d %d %d minecraft:air"
-				.formatted(x - 5, y, z - 8, x + 5, y + 3, z));
-			server.runCommand("setblock %d %d %d minecraft:lantern[hanging=true]".formatted(x - 3, y + 3, z - 4));
-			for (int i = -2; i <= 2; i++) {
-				server.runCommand("setblock %d %d %d minecraft:barrel[facing=south]".formatted(x + i * 2, y, z - 7));
-				server.runCommand("setblock %d %d %d minecraft:barrel[facing=south]".formatted(x + i * 2, y + 1, z - 7));
-			}
-			server.runCommand("setblock %d %d %d lets-cook-justfatlard:cheese_block".formatted(x + 4, y, z - 3));
-			server.runCommand("setblock %d %d %d lets-cook-justfatlard:chocolate_cake".formatted(x - 4, y, z - 3));
-
-			look(server, x + 0.5, y, z - 1.0, x + 0.5, y + 1.2, z - 7.0);
-			context.waitTicks(40);
-			shoot(context, "cellar");
-
-			// And the drinks themselves, framed on the wall in the order they are made.
 			server.runCommand("fill %d %d %d %d %d %d minecraft:air"
 				.formatted(x - 5, y, z - 8, x + 5, y + 3, z));
 			server.runCommand("fill %d %d %d %d %d %d minecraft:stone_bricks"
@@ -74,7 +59,7 @@ public final class Showcase implements FabricClientGameTest {
 					+ "{Facing:3b,Invisible:1b,Fixed:1b,Item:{id:\"lets-cook-justfatlard:%s\",count:1}}")
 					.formatted(at, y + 2, z - 8, DRINKS[i]));
 			}
-			// A dark cellar is the point of the first picture and the enemy of this one: light it.
+			// A cellar is dark, and dark is the enemy of this picture: light it.
 			for (int i = -1; i <= 1; i++) {
 				server.runCommand("setblock %d %d %d minecraft:lantern[hanging=true]"
 					.formatted(x + i * 3, y + 3, z - 6));
