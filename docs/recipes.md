@@ -1,0 +1,70 @@
+# Every recipe
+
+The whole menu in one place. Everything in the grid is shapeless, so the ingredients go anywhere in it. Where a recipe says "any", it means a tag, and another mod's item in that tag works too.
+
+**In the crafting grid**
+
+| Makes | From |
+|-------|------|
+| Vegetable Soup | bowl, carrot, potato, beetroot |
+| Meat Stew | bowl, any cooked or smoked meat, carrot, potato |
+| Potato Chowder | bowl, two baked potatoes, milk bucket |
+| Fish Chowder | bowl, any cooked or smoked fish, baked potato, milk bucket |
+| Nether Chili | bowl, crimson fungus, warped fungus, nether wart |
+| Bread Pudding | bowl, bread, egg, sugar |
+| Fruit Salad | bowl, sweet berries, melon slice, apple |
+| Ice Cream | bowl, two snowballs, milk bucket, sugar |
+| Berry Ice Cream | ice cream, sweet berries |
+| Melon Ice Cream | ice cream, melon slice |
+| Glow Berry Ice Cream | ice cream, glow berries |
+| Cookie Ice Cream | ice cream, cookie |
+| Chocolate Cake | cake, cocoa beans |
+| Raw Pumpkin Pie | bucket, pumpkin, sugar, egg, wheat |
+| Raw Sweet Berry Pie | bucket, sweet berries, sugar, egg, wheat |
+| Raw Glow Berry Pie | bucket, glow berries, sugar, egg, wheat |
+| Meat Sandwich | bread, any cooked or smoked meat, kelp |
+| Sushi | dried kelp, raw cod, salmon or tropical fish |
+| Pretzel | two wheat, dried kelp |
+| Caramel Apple | apple, sugar, stick |
+| Beer Starter | water bottle, sugar, wheat |
+| Apple Wine Starter | water bottle, sugar, apple |
+| Berry Wine Starter | water bottle, sugar, sweet berries |
+| Glow Berry Wine Starter | water bottle, sugar, glow berries |
+| Melon Wine Starter | water bottle, sugar, melon slice |
+| Chorus Wine Starter | water bottle, sugar, chorus fruit |
+| Mead Starter (makes two) | two water bottles, honey bottle |
+| Beetroot Vodka Starter | water bottle, sugar, beetroot |
+| Rock Candy Starter | water bottle, two sugar, stick |
+
+"Any cooked or smoked meat" is fatty red meat, lean red meat, white meat, poultry or rabbit, cooked or smoked, remembering that the smoked ones are Smoked Small Game rather than Smoked Rabbit. "Any cooked or smoked fish" is cooked cod or salmon, or Smoked Whitefish or Smoked Oily Fish.
+
+**In the furnace or the smoker**
+
+| Makes | From | Where |
+|-------|------|-------|
+| Whole Pumpkin Pie | raw pumpkin pie | furnace or smoker |
+| Whole Sweet Berry Pie | raw sweet berry pie | furnace or smoker |
+| Whole Glow Berry Pie | raw glow berry pie | furnace or smoker |
+| Nether Loaf | nether chili | furnace or smoker |
+| Hardboiled Egg | egg | furnace, smoker or campfire |
+| Sugar (two) | beetroot | furnace |
+| Smoked Cheese | bucket of cheese | smoker |
+| The seven smoked meats | the raw meat or fish | smoker |
+
+Remember the smoker only burns wood. The pies and the loaf come out of a smoker exactly as the furnace would have made them: smoking is something you do to an ingredient, not to a dish.
+
+**In a barrel, underground and dark**
+
+| Makes | From | How long |
+|-------|------|----------|
+| Bucket of Cheese | milk bucket | a day |
+| Beer | beer starter | half a day |
+| Apple, Berry, Glow Berry, Melon and Chorus Wine, and Mead | the matching starter | a day and a half |
+| Beetroot Vodka | beetroot vodka starter | three days |
+| Rock Candy | rock candy starter | a day and a half |
+
+Left three times as long, cheese, beer, wine, mead, vodka and rock candy come out Aged.
+
+**With no station at all**
+
+Cactus Juice: crouch and right-click a grown cactus with an empty glass bottle.
