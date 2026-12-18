@@ -1,5 +1,7 @@
 # Let's Cook
 
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/lets-cook"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+
 Smoking as a craft of its own, cheese aged in a cellar, pies, stews and drinks, and a reason to eat something other than whichever food has the biggest number.
 
 ## Screenshots
