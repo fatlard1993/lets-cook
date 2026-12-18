@@ -4,6 +4,8 @@
 
 Smoking as a craft of its own, cheese aged in a cellar, pies, stews and drinks, and a reason to eat something other than whichever food has the biggest number.
 
+![Seven of the drinks in a row against a cellar wall, beer, five wines and mead, each its own colour](screenshots/drinks.jpg)
+
 ## What this mod does
 
 Vanilla's kitchen converges on one meat, and most of its stations are the same station at different speeds. This gives foods reasons to exist that are not the size of the bar they restore: a smoked meat you can eat when full, a stew that carries an effect its ingredients would have told you about, a cheese that gets sharper the longer you forget about it.
@@ -118,8 +120,6 @@ Sugar also smelts from beetroot, two at a time, so a sugar farm is a beetroot fa
 ## Drinks
 
 Beer, a wine for every fruit worth pressing, mead, and one spirit. Each is made twice.
-
-![Seven of the drinks, beer, five wines and mead, each its own colour](drinks.png)
 
 **Crafting gets you a starter.** A water bottle, sugar and the source: wheat for beer, or an apple, sweet berries, glow berries, a melon slice or chorus fruit for the wines.
 
