@@ -21,6 +21,16 @@ An order left past its time goes cold and scores nothing.
 
 Click the chef with empty hands to see what's open, how long each has left and your points, and to ask how any dish on it is made.
 
+## The tickets
+
+With Pandorical on your side as well, every open order also hangs as a ticket along the top right of your screen, oldest on the left. Each shows the order's number, the dishes it wants, and under each dish where it is made:
+
+- **A crafting grid**: at the crafting table.
+- **A flame**: in the furnace or the smoker, either will do.
+- **Smoke over a flame**: in the smoker, and only the smoker. The furnace makes something else.
+
+A dish that passes through more than one station shows each, and the last mark is where it comes out. A dish already handed in is faded under a green check. The bar along the bottom drains as the order cools, going amber at half its time and red at the last quarter, when its number goes red too.
+
 ## What gets ordered
 
 Every dish here is made from the pantry in a minute or two, at a crafting table, a smoker or a furnace. Nothing that ages in a barrel is ordered, since a cellar's day is longer than any game.

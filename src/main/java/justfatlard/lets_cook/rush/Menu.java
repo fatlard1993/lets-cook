@@ -21,8 +21,30 @@ import org.jspecify.annotations.Nullable;
 final class Menu {
 	private Menu() {}
 
-	/** A dish as the chef calls it and the tooltip names it, how hard it is, and how to make it. */
-	record Dish(String id, String name, String article, int effort, String how) {
+	/** Where a step of a dish is made, each drawn on its order ticket by a mark of its own. */
+	enum Station {
+		/** A crafting table. */
+		GRID,
+		/** A furnace or a smoker, either. */
+		FIRE,
+		/** A smoker, and only a smoker. */
+		SMOKE;
+
+		String mark() {
+			return Main.MOD_ID + ":textures/gui/order/" + name().toLowerCase(java.util.Locale.ROOT) + ".png";
+		}
+	}
+
+	/**
+	 * A dish as the chef calls it and the tooltip names it, how hard it is, the stations it passes
+	 * through with the one it comes out of last, and how to make it.
+	 */
+	record Dish(String id, String name, String article, int effort, List<Station> at, String how) {
+		Dish {
+			if (at.isEmpty()) throw new IllegalArgumentException(id + " is made nowhere");
+			at = List.copyOf(at);
+		}
+
 		Item item() {
 			return BuiltInRegistries.ITEM.getValue(Identifier.parse(id));
 		}
@@ -33,41 +55,41 @@ final class Menu {
 	}
 
 	static final List<Dish> DISHES = List.of(
-		ours("vegetable_soup", "Vegetable Soup", "a", 1, "A bowl, a carrot, a potato and a beetroot, all in the crafting grid."),
-		ours("meat_stew", "Meat Stew", "a", 2, "Cook or smoke some meat first. Then a bowl, the meat, a carrot and a potato in the grid."),
-		ours("potato_chowder", "Potato Chowder", "a", 3, "Bake two potatoes, then put a bowl, both potatoes and a milk bucket in the grid."),
-		ours("fish_chowder", "Fish Chowder", "a", 3, "Cook a cod or a salmon and bake a potato. Then a bowl, the fish, the potato and a milk bucket in the grid."),
-		ours("bread_pudding", "Bread Pudding", "a", 2, "Bread first: three wheat in a row. Then a bowl, the bread, an egg and sugar."),
-		ours("fruit_salad", "Fruit Salad", "a", 1, "A bowl, sweet berries, a melon slice and an apple."),
-		ours("ice_cream", "Ice Cream", "an", 1, "A bowl, two snowballs, a milk bucket and sugar."),
-		ours("berry_ice_cream", "Berry Ice Cream", "a", 2, "Make an ice cream, then put it in the grid with sweet berries."),
-		ours("melon_ice_cream", "Melon Ice Cream", "a", 2, "Make an ice cream, then put it in the grid with a melon slice."),
-		ours("cookie_ice_cream", "Cookie Ice Cream", "a", 2, "Cookies are wheat, cocoa beans, wheat in a row. Make an ice cream and put a cookie with it."),
-		ours("whole_sweet_berry_pie", "Whole Sweet Berry Pie", "a", 2, "A bucket, sweet berries, sugar, an egg and wheat make a raw pie. Bake it in the furnace or the smoker."),
-		ours("whole_pumpkin_pie", "Whole Pumpkin Pie", "a", 2, "A bucket, a pumpkin, sugar, an egg and wheat make a raw pie. Bake it in the furnace or the smoker."),
-		ours("whole_glow_berry_pie", "Whole Glow Berry Pie", "a", 2, "A bucket, glow berries, sugar, an egg and wheat make a raw pie. Bake it in the furnace or the smoker."),
-		ours("meat_sandwich", "Meat Sandwich", "a", 3, "Bake bread from three wheat in a row and cook some meat. Then the bread, the meat and kelp."),
-		ours("sushi", "Sushi", "some", 1, "Dried kelp and a raw cod or salmon. No cooking."),
-		ours("pretzel", "Pretzel", "a", 1, "Two wheat and dried kelp."),
-		ours("caramel_apple", "Caramel Apple", "a", 1, "An apple, sugar and a stick."),
-		ours("hardboiled_egg", "Hardboiled Egg", "a", 1, "An egg in the furnace or the smoker."),
-		ours("smoked_chicken", "Smoked Poultry", "some", 1, "Raw chicken in the smoker. The furnace only cooks it."),
-		ours("smoked_salmon", "Smoked Oily Fish", "some", 1, "A raw salmon in the smoker. The furnace only cooks it."),
-		ours("smoked_cheese_bucket", "Bucket of Smoked Cheese", "a", 1, "A bucket of cheese from the pantry, in the smoker."),
-		ours("chocolate_cake", "Chocolate Cake", "a", 2, "Make a cake, then put it in the grid with cocoa beans."),
-		vanilla("bread", "Bread", "a loaf of", 1, "Three wheat in a row."),
-		vanilla("cookie", "Cookie", "a", 1, "Wheat, cocoa beans, wheat, in a row."),
-		vanilla("baked_potato", "Baked Potato", "a", 1, "A potato in the furnace or the smoker."),
-		vanilla("pumpkin_pie", "Pumpkin Tart", "a", 1, "A pumpkin, sugar and an egg."),
-		vanilla("beetroot_soup", "Beetroot Soup", "a", 1, "A bowl and six beetroots."),
-		vanilla("cake", "Cake", "a", 1, "Three milk buckets along the top, sugar, an egg and sugar in the middle, three wheat along the bottom."));
+		ours("vegetable_soup", "Vegetable Soup", "a", 1, List.of(Station.GRID), "A bowl, a carrot, a potato and a beetroot, all in the crafting grid."),
+		ours("meat_stew", "Meat Stew", "a", 2, List.of(Station.FIRE, Station.GRID), "Cook or smoke some meat first. Then a bowl, the meat, a carrot and a potato in the grid."),
+		ours("potato_chowder", "Potato Chowder", "a", 3, List.of(Station.FIRE, Station.GRID), "Bake two potatoes, then put a bowl, both potatoes and a milk bucket in the grid."),
+		ours("fish_chowder", "Fish Chowder", "a", 3, List.of(Station.FIRE, Station.GRID), "Cook a cod or a salmon and bake a potato. Then a bowl, the fish, the potato and a milk bucket in the grid."),
+		ours("bread_pudding", "Bread Pudding", "a", 2, List.of(Station.GRID), "Bread first: three wheat in a row. Then a bowl, the bread, an egg and sugar."),
+		ours("fruit_salad", "Fruit Salad", "a", 1, List.of(Station.GRID), "A bowl, sweet berries, a melon slice and an apple."),
+		ours("ice_cream", "Ice Cream", "an", 1, List.of(Station.GRID), "A bowl, two snowballs, a milk bucket and sugar."),
+		ours("berry_ice_cream", "Berry Ice Cream", "a", 2, List.of(Station.GRID), "Make an ice cream, then put it in the grid with sweet berries."),
+		ours("melon_ice_cream", "Melon Ice Cream", "a", 2, List.of(Station.GRID), "Make an ice cream, then put it in the grid with a melon slice."),
+		ours("cookie_ice_cream", "Cookie Ice Cream", "a", 2, List.of(Station.GRID), "Cookies are wheat, cocoa beans, wheat in a row. Make an ice cream and put a cookie with it."),
+		ours("whole_sweet_berry_pie", "Whole Sweet Berry Pie", "a", 2, List.of(Station.GRID, Station.FIRE), "A bucket, sweet berries, sugar, an egg and wheat make a raw pie. Bake it in the furnace or the smoker."),
+		ours("whole_pumpkin_pie", "Whole Pumpkin Pie", "a", 2, List.of(Station.GRID, Station.FIRE), "A bucket, a pumpkin, sugar, an egg and wheat make a raw pie. Bake it in the furnace or the smoker."),
+		ours("whole_glow_berry_pie", "Whole Glow Berry Pie", "a", 2, List.of(Station.GRID, Station.FIRE), "A bucket, glow berries, sugar, an egg and wheat make a raw pie. Bake it in the furnace or the smoker."),
+		ours("meat_sandwich", "Meat Sandwich", "a", 3, List.of(Station.FIRE, Station.GRID), "Bake bread from three wheat in a row and cook some meat. Then the bread, the meat and kelp."),
+		ours("sushi", "Sushi", "some", 1, List.of(Station.GRID), "Dried kelp and a raw cod or salmon. No cooking."),
+		ours("pretzel", "Pretzel", "a", 1, List.of(Station.GRID), "Two wheat and dried kelp."),
+		ours("caramel_apple", "Caramel Apple", "a", 1, List.of(Station.GRID), "An apple, sugar and a stick."),
+		ours("hardboiled_egg", "Hardboiled Egg", "a", 1, List.of(Station.FIRE), "An egg in the furnace or the smoker."),
+		ours("smoked_chicken", "Smoked Poultry", "some", 1, List.of(Station.SMOKE), "Raw chicken in the smoker. The furnace only cooks it."),
+		ours("smoked_salmon", "Smoked Oily Fish", "some", 1, List.of(Station.SMOKE), "A raw salmon in the smoker. The furnace only cooks it."),
+		ours("smoked_cheese_bucket", "Bucket of Smoked Cheese", "a", 1, List.of(Station.SMOKE), "A bucket of cheese from the pantry, in the smoker."),
+		ours("chocolate_cake", "Chocolate Cake", "a", 2, List.of(Station.GRID), "Make a cake, then put it in the grid with cocoa beans."),
+		vanilla("bread", "Bread", "a loaf of", 1, List.of(Station.GRID), "Three wheat in a row."),
+		vanilla("cookie", "Cookie", "a", 1, List.of(Station.GRID), "Wheat, cocoa beans, wheat, in a row."),
+		vanilla("baked_potato", "Baked Potato", "a", 1, List.of(Station.FIRE), "A potato in the furnace or the smoker."),
+		vanilla("pumpkin_pie", "Pumpkin Tart", "a", 1, List.of(Station.GRID), "A pumpkin, sugar and an egg."),
+		vanilla("beetroot_soup", "Beetroot Soup", "a", 1, List.of(Station.GRID), "A bowl and six beetroots."),
+		vanilla("cake", "Cake", "a", 1, List.of(Station.GRID), "Three milk buckets along the top, sugar, an egg and sugar in the middle, three wheat along the bottom."));
 
-	private static Dish ours(String path, String name, String article, int effort, String how) {
-		return new Dish(Main.MOD_ID + ":" + path, name, article, effort, how);
+	private static Dish ours(String path, String name, String article, int effort, List<Station> at, String how) {
+		return new Dish(Main.MOD_ID + ":" + path, name, article, effort, at, how);
 	}
 
-	private static Dish vanilla(String path, String name, String article, int effort, String how) {
-		return new Dish("minecraft:" + path, name, article, effort, how);
+	private static Dish vanilla(String path, String name, String article, int effort, List<Station> at, String how) {
+		return new Dish("minecraft:" + path, name, article, effort, at, how);
 	}
 
 	static @Nullable Dish of(String id) {

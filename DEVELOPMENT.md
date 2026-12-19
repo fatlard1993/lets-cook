@@ -46,9 +46,17 @@ entrypoint, so it loads only beside it. The mod only suggests PvP Dimensions.
 | `rush/KitchenRush` | the game: a kitchen per team put up with `GameRun.place` as its first cook arrives, orders called and gone cold, hand-ins at the pass or the chef, points, and the whole state saved into the run's `data` each second |
 | `rush/Menu` | what can be ordered, each dish's effort and how it is made, and the order timing and points |
 | `rush/Kitchen` | the kitchen's layout, its pantries' stock, and the topping up of pantries and fires |
+| `rush/OrderRail` | the tickets along the top right of a Pandorical player's screen, sent whole when the orders change and only their bars each second |
 | `pvp-dimensions/games/kitchen_rush.json` | the starting preset |
 
 Every dish on the menu has to be makeable from the pantry stock alone, on a fire of ten seconds
 or less. The `KitchenRushPlays` gametest cooks each one through the server's own recipes from
 `Kitchen.stocked()` and fails on any that can't be, so a dish added to `Menu` needs its steps
-there too. It then plays an arena of the game through. It needs `../pvp-dimensions`' jar built.
+there too, and fails on any dish whose ticket marks disagree with those steps. It then plays an
+arena of the game through and photographs the tickets into
+`build/run/clientGameTest/screenshots/order_rail.png`. It needs `../pvp-dimensions`' jar built.
+
+`generate_order_icons.py` draws the tickets and their marks into `textures/gui/order/` from
+vanilla's paper, crafting table, flame particle and beacon check. A ticket is drawn at native
+size, so its slot width, margin and height are `OrderRail`'s too; change them in both. Tickets
+are drawn for one and two dishes, the most `Menu.next` puts in an order.

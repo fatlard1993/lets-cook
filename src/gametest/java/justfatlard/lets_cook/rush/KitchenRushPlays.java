@@ -16,6 +16,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerConnection;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -37,6 +38,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Kitchen rush, played: every dish on the menu cooked from the pantry alone through the server's
@@ -120,6 +122,21 @@ public final class KitchenRushPlays implements FabricClientGameTest {
 				check(order.has(0, 0) && !order.done(0), "half the order is not marked served: " + order.served);
 				check(state.scores.getOrDefault(0, 0) == 0, "points for half an order");
 			});
+
+			// The rail of tickets, photographed with the soup stamped served and two more orders hung beside it.
+			server.runOnServer(s -> {
+				KitchenRush.State state = state(s);
+				state.orders.add(new KitchenRush.Order(++state.numbered, List.of(dish("meat_stew"), dish("whole_sweet_berry_pie")), state.second, 300));
+				state.orders.add(new KitchenRush.Order(++state.numbered, List.of(dish("hardboiled_egg")), state.second - 70, 80));
+			});
+			// The chef's welcome is still open over it, and the test client starts with the HUD hidden.
+			context.setScreen(() -> null);
+			boolean hidden = context.computeOnClient(client -> client.gui.hud.isHidden());
+			if (hidden) context.runOnClient(client -> client.gui.hud.toggle());
+			context.waitTicks(50);
+			context.takeScreenshot(TestScreenshotOptions.of("order_rail").disableCounterPrefix());
+			if (hidden) context.runOnClient(client -> client.gui.hud.toggle());
+			server.runOnServer(s -> state(s).orders.removeIf(order -> order.number > state(s).numbered - 2));
 
 			// The pantry tops itself back up.
 			server.waitFor(s -> {
@@ -219,6 +236,36 @@ public final class KitchenRushPlays implements FabricClientGameTest {
 		Map.entry("cake", List.of(CAKE)));
 
 	/** Each dish made by its steps from the pantry and what the steps before made, through the server's own recipes. */
+	/**
+	 * What is wrong with the marks a dish's ticket wears, against the steps it was just cooked
+	 * through, or null: a grid where it is crafted, a fire where it is cooked, the last mark where
+	 * it comes out, and the smoker's own mark only where the furnace makes something else.
+	 */
+	private static @Nullable String marksWrong(MinecraftServer server, ServerLevel level, Menu.Dish dish, List<Step> steps) {
+		List<Menu.Station> at = dish.at();
+		boolean crafted = steps.stream().anyMatch(step -> step.how().equals("craft"));
+		boolean cooked = steps.stream().anyMatch(step -> !step.how().equals("craft"));
+		boolean fire = at.contains(Menu.Station.FIRE) || at.contains(Menu.Station.SMOKE);
+		if (crafted != at.contains(Menu.Station.GRID)) return crafted ? "has no grid mark, and it is crafted" : "has a grid mark, and it is never crafted";
+		if (cooked != fire) return cooked ? "has no fire mark, and it is cooked" : "has a fire mark, and it is never cooked";
+		Step last = steps.getLast();
+		if (last.how().equals("craft") != (at.getLast() == Menu.Station.GRID)) return "ends at " + at.getLast() + ", and its last step is " + last.how();
+		if (at.contains(Menu.Station.SMOKE)) {
+			if (!last.how().equals("smoke")) return "says the smoker, and its last step is " + last.how();
+			if (smelted(server, level, last).is(dish.item())) return "says only the smoker will do, and the furnace makes it too";
+		} else if (steps.size() == 1 && last.how().equals("smoke")) {
+			if (!smelted(server, level, last).is(dish.item())) return "says any fire, and only the smoker makes it";
+		}
+		return null;
+	}
+
+	/** What a furnace makes of a step's one item, or nothing where it has no recipe for it. */
+	private static ItemStack smelted(MinecraftServer server, ServerLevel level, Step step) {
+		SingleRecipeInput input = new SingleRecipeInput(new ItemStack(item(step.items().getFirst())));
+		return server.getRecipeManager().getRecipeFor(RecipeType.SMELTING, input, level)
+			.map(holder -> holder.value().assemble(input)).orElse(ItemStack.EMPTY);
+	}
+
 	private static void everyDishMakeable(MinecraftServer server) {
 		ServerLevel level = server.overworld();
 		Set<Item> pantry = Kitchen.stocked();
@@ -248,6 +295,8 @@ public final class KitchenRushPlays implements FabricClientGameTest {
 					made.merge(last.getItem(), last.getCount(), Integer::sum);
 				}
 				if (!last.is(dish.item())) wrong.add(dish.name() + " came out as " + last);
+				String marks = marksWrong(server, level, dish, steps);
+				if (marks != null) wrong.add(dish.name() + "'s ticket " + marks);
 			} catch (IllegalStateException e) {
 				wrong.add(dish.name() + ": " + e.getMessage());
 			}

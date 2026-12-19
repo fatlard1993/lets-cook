@@ -11,6 +11,7 @@ import justfatlard.pvp_dimensions.api.ArenaGame;
 import justfatlard.pvp_dimensions.api.GameRun;
 import justfatlard.pvp_dimensions.api.Setting;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -93,6 +94,7 @@ public final class KitchenRush implements ArenaGame {
 	public KitchenRush() {
 		// Singleplayer opens each world on a new server in the same game, and an arena's id may come round again.
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> states.clear());
+		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> OrderRail.forget(handler.getPlayer().getUUID()));
 	}
 
 	@Override
@@ -156,7 +158,13 @@ public final class KitchenRush implements ArenaGame {
 		expire(run, state);
 		if (state.orders.isEmpty()) state.nextOrder = Math.min(state.nextOrder, state.second + 3);
 		if (state.second >= state.nextOrder && state.orders.size() < Menu.MOST_OPEN) post(run, state, Menu.next(RandomSource.create(), state.second, state.numbered == 0));
+		for (ServerPlayer player : run.players()) OrderRail.show(player, key(run, player), state.orders, state.second);
 		save(run, state);
+	}
+
+	@Override
+	public void left(GameRun run, ServerPlayer player) {
+		OrderRail.hide(player);
 	}
 
 	@Override
@@ -215,6 +223,7 @@ public final class KitchenRush implements ArenaGame {
 
 	@Override
 	public void end(GameRun run) {
+		for (ServerPlayer player : run.players()) OrderRail.hide(player);
 		State state = states.remove(run.id());
 		if (state != null) for (GameRun.Guide chef : state.chefs.values()) if (chef.here()) chef.remove();
 	}
