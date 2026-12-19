@@ -34,3 +34,21 @@ prints are what `integration/Smokehouse.materials` asks the builders for. `Smoke
 them with Village Builder by reflection, all in one limit group so a village builds one, and the
 `SmokehouseInVillages` gametest puts each up through Village Builder's own placement. The game tests
 load `../village-builder`'s jar, so build it first.
+
+## Kitchen rush
+
+A game of PvP Dimensions, compiled against its jar `compileOnly` (resolved by the version
+`../pvp-dimensions/gradle.properties` declares) and declared as its `pvp-dimensions-game`
+entrypoint, so it loads only beside it. The mod only suggests PvP Dimensions.
+
+| File | What it is |
+|---|---|
+| `rush/KitchenRush` | the game: a kitchen per team put up with `GameRun.place` as its first cook arrives, orders called and gone cold, hand-ins at the pass or the chef, points, and the whole state saved into the run's `data` each second |
+| `rush/Menu` | what can be ordered, each dish's effort and how it is made, and the order timing and points |
+| `rush/Kitchen` | the kitchen's layout, its pantries' stock, and the topping up of pantries and fires |
+| `pvp-dimensions/games/kitchen_rush.json` | the starting preset |
+
+Every dish on the menu has to be makeable from the pantry stock alone, on a fire of ten seconds
+or less. The `KitchenRushPlays` gametest cooks each one through the server's own recipes from
+`Kitchen.stocked()` and fails on any that can't be, so a dish added to `Menu` needs its steps
+there too. It then plays an arena of the game through. It needs `../pvp-dimensions`' jar built.

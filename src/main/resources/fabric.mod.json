@@ -17,6 +17,9 @@
   "entrypoints": {
     "main": [
       "justfatlard.lets_cook.Main"
+    ],
+    "pvp-dimensions-game": [
+      "justfatlard.lets_cook.rush.KitchenRush"
     ]
   },
   "mixins": [
@@ -34,7 +37,8 @@
     "village-quests-justfatlard": "*",
     "knick-knacks-justfatlard": "*",
     "minedew-fishing": "*",
-    "village-builder": "*"
+    "village-builder": "*",
+    "pvp-dimensions-justfatlard": "*"
   },
   "custom": {
     "modmenu": {

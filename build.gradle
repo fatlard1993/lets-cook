@@ -150,4 +150,23 @@ dependencies {
 	}
 	gametestCompileOnly files(villageBuilderJar)
 	gametestRuntimeOnly files(villageBuilderJar)
+
+	// Kitchen rush is a game of PvP Dimensions, compiled against its API and declared as its entrypoint,
+	// so it loads only where PvP Dimensions is installed. The tests start an arena of it through PvP
+	// Dimensions itself. Resolved by the version it declares, for the reason village-builder is.
+	def pvpDimensionsProperties = file("../pvp-dimensions/gradle.properties")
+	if (pvpDimensionsProperties.exists()) {
+		def pvpDimensionsVersion = new Properties().with {
+			pvpDimensionsProperties.withInputStream { load(it) }
+			getProperty("mod_version").trim()
+		}
+		def pvpDimensionsJar = file("../pvp-dimensions/build/libs/pvp-dimensions-justfatlard-${pvpDimensionsVersion}.jar")
+		if (!pvpDimensionsJar.exists()) {
+			throw new GradleException("pvp-dimensions ${pvpDimensionsVersion} is not built. Run `mc-build pvp-dimensions`" +
+				" (or ./gradlew build in ../pvp-dimensions) first - kitchen rush compiles against its API.")
+		}
+		compileOnly files(pvpDimensionsJar)
+		gametestCompileOnly files(pvpDimensionsJar)
+		gametestRuntimeOnly files(pvpDimensionsJar)
+	}
 }

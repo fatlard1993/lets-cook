@@ -22,6 +22,10 @@ Nothing here needs a new station. The smoker, the furnace, the campfire, the bar
 - **Snacks you carry**: a hardboiled egg, a meat sandwich, sushi, a pretzel, a caramel apple, and cactus juice tapped from a cactus.
 - Everything here goes down a bite at a time while you hold it to your mouth.
 
+## Kitchen rush
+
+With [PvP Dimensions](https://github.com/fatlard1993/pvp-dimensions) installed, an admin can start a game of it: a chef calls out orders from the menu here, and you cook them in a kitchen of pantries that never run out, served at the pass before they go cold. Together against a points target, or team against team.
+
 ## Learn more
 
 - [Smoking](docs/smoking.md): what a smoker burns, how long each wood lasts, and what smoking does to meat.
@@ -29,6 +33,7 @@ Nothing here needs a new station. The smoker, the furnace, the campfire, the bar
 - [Dishes, pies and snacks](docs/dishes.md): each dish and its effect, puddings, the Nether Loaf, pies and cake by the slice, snacks, and food eaten a bite at a time.
 - [The cellar](docs/cellar.md): cheese, drinks and rock candy, and how a barrel works, read through [Block Tip](https://github.com/fatlard1993/block-tip) as well.
 - [Every recipe](docs/recipes.md): the whole menu in one place, by where it is made.
+- [Kitchen rush](docs/kitchen-rush.md): the cooking game with PvP Dimensions, its orders, points and settings.
 - [In the village](docs/villages.md): what the butcher teaches with [Village Quests](https://github.com/fatlard1993/village-quests), the dishes villagers ask you to cook, and the smokehouse [Village Builder](https://github.com/fatlard1993/village-builder) builds.
 
 ## For server owners
