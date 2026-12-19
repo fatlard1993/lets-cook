@@ -54,7 +54,8 @@ or less. The `KitchenRushPlays` gametest cooks each one through the server's own
 `Kitchen.stocked()` and fails on any that can't be, so a dish added to `Menu` needs its steps
 there too, and fails on any dish whose ticket marks disagree with those steps. It then plays an
 arena of the game through and photographs the tickets into
-`build/run/clientGameTest/screenshots/order_rail.png`. It needs `../pvp-dimensions`' jar built.
+`build/run/clientGameTest/screenshots/order_rail.png`; with `-Ppictures` it also takes the kitchen
+rush page's picture, `screenshots/kitchen_rush`, cropped with `mc-shots --crop 290,88,1912,700`. It needs `../pvp-dimensions`' jar built.
 
 `generate_order_icons.py` draws the tickets and their marks into `textures/gui/order/` from
 vanilla's paper, crafting table, flame particle and beacon check. A ticket is drawn at native

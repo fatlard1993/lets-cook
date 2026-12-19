@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import justfatlard.pandorical.gametest.Pictures;
 import justfatlard.pandorical.gametest.Smoke;
 import justfatlard.pvp_dimensions.arena.Arena;
 import justfatlard.pvp_dimensions.arena.Arenas;
@@ -135,6 +136,13 @@ public final class KitchenRushPlays implements FabricClientGameTest {
 			if (hidden) context.runOnClient(client -> client.gui.hud.toggle());
 			context.waitTicks(50);
 			context.takeScreenshot(TestScreenshotOptions.of("order_rail").disableCounterPrefix());
+			if (Pictures.wanted()) {
+				// The docs' picture: the kitchen from over the chef's shoulder, the tickets above it.
+				// Moved by the server, not by /tp, which the arena takes for leaving and asks about first.
+				server.runOnServer(s -> aim(connection.getServerPlayer(), Vec3.atBottomCenterOf(kitchen(s).at(5, 2, 13)), Vec3.atCenterOf(kitchen(s).at(5, 0, 2))));
+				Pictures.shoot(context, connection, "kitchen_rush");
+				server.runOnServer(s -> aim(connection.getServerPlayer(), Vec3.atBottomCenterOf(kitchen(s).stand()), Vec3.atCenterOf(kitchen(s).at(5, 0, 1))));
+			}
 			if (hidden) context.runOnClient(client -> client.gui.hud.toggle());
 			server.runOnServer(s -> state(s).orders.removeIf(order -> order.number > state(s).numbered - 2));
 
@@ -182,6 +190,16 @@ public final class KitchenRushPlays implements FabricClientGameTest {
 			});
 		}
 		System.out.println("[lets-cook test] PASSED KitchenRushPlays");
+	}
+
+	/** The player stood at one place and looking at another, from eye height. */
+	private static void aim(ServerPlayer player, Vec3 from, Vec3 at) {
+		double dx = at.x - from.x;
+		double dy = at.y - (from.y + player.getEyeHeight());
+		double dz = at.z - from.z;
+		float yaw = (float) -Math.toDegrees(Math.atan2(dx, dz));
+		float pitch = (float) -Math.toDegrees(Math.atan2(dy, Math.sqrt(dx * dx + dz * dz)));
+		player.teleportTo(player.level(), from.x, from.y, from.z, Set.of(), yaw, pitch, true);
 	}
 
 	// --- Every dish, from the pantry ---

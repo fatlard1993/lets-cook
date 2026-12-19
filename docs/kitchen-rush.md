@@ -2,6 +2,8 @@
 
 With [PvP Dimensions](https://github.com/fatlard1993/pvp-dimensions) on the server, the kitchen is a game: a chef calls out orders, and you cook them against the clock. An admin starts it as a preset, under **From other mods** among the kinds of match.
 
+![Chef Marlo behind the counter, and three order tickets along the top right: a soup checked off beside a smoked chicken, a meat stew and a pie, and a hardboiled egg running out of time](../screenshots/kitchen_rush.jpg)
+
 ## Your kitchen
 
 Everyone arrives in a kitchen put up on the arena's ground. Along the back wall are four pantries, two smokers, two furnaces and a crafting table, with three more crafting tables in an island in the middle. A counter runs along the front with the pass in it, a barrel, and the chef stands on the far side.
