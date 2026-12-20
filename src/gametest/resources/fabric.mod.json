@@ -9,6 +9,7 @@
 	"entrypoints": {
 		"fabric-client-gametest": [
 			"justfatlard.lets_cook.gametest.Showcase",
+			"justfatlard.lets_cook.gametest.KitchenScreensReopened",
 			"justfatlard.lets_cook.gametest.BarrelCard",
 			"justfatlard.lets_cook.gametest.CookiesWhenFull",
 			"justfatlard.lets_cook.gametest.EatingStages",
