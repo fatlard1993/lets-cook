@@ -32,6 +32,9 @@
     "java": ">=25",
     "pandorical": ">=15.0.0"
   },
+  "breaks": {
+    "pvp-dimensions-justfatlard": "<1.17.0"
+  },
   "suggests": {
     "block-tip": "*",
     "village-quests-justfatlard": "*",
