@@ -70,5 +70,7 @@
 	"item.lets-cook-justfatlard.chorus_wine_starter": "Chorus Wine (Starter)",
 	"item.lets-cook-justfatlard.beetroot_vodka_starter": "Beetroot Vodka (Starter)",
 	"item.lets-cook-justfatlard.mead_starter": "Mead (Starter)",
-	"item.lets-cook-justfatlard.rock_candy_starter": "Rock Candy (Starter)"
+	"item.lets-cook-justfatlard.rock_candy_starter": "Rock Candy (Starter)",
+	"block.lets-cook-justfatlard.ice_box": "Ice Box",
+	"block.lets-cook-justfatlard.wok": "Wok"
 }

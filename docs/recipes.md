@@ -1,6 +1,6 @@
 # Every recipe
 
-The whole menu in one place. Everything in the grid is shapeless, so the ingredients go anywhere in it. Where a recipe says "any", it means a tag, and another mod's item in that tag works too.
+The whole menu in one place. Every food in the grid is shapeless, so the ingredients go anywhere in it; the kitchenware is shaped. Where a recipe says "any", it means a tag, and another mod's item in that tag works too.
 
 **In the crafting grid**
 
@@ -37,6 +37,17 @@ The whole menu in one place. Everything in the grid is shapeless, so the ingredi
 | Rock Candy Starter | water bottle, two sugar, stick |
 
 "Any cooked or smoked meat" is fatty red meat, lean red meat, white meat, poultry or rabbit, cooked or smoked, remembering that the smoked ones are Smoked Small Game rather than Smoked Rabbit. "Any cooked or smoked fish" is cooked cod or salmon, or Smoked Whitefish or Smoked Oily Fish.
+
+**Kitchenware, in the grid**
+
+| Makes | Shape |
+|-------|-------|
+| Ice Box | planks round snow, ice or packed ice, an iron ingot top middle |
+| Wok | iron ingots in a V over four bricks, open at the bottom middle |
+
+**In the wok**
+
+Anything a campfire cooks, four at a time, in a third of the campfire's time. Filled with water or milk, any soup or stew from its crafting recipe less the bowl, three bowls at a time; a recipe with a milk bucket is made in milk, and every other in water. See [Kitchenware](kitchenware.md).
 
 **In the furnace or the smoker**
 

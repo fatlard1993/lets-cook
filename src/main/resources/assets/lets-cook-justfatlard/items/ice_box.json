@@ -1,0 +1,15 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "lets-cook-justfatlard:block/ice_box"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "lets-cook-justfatlard:block/ice_box_ice"
+      }
+    ]
+  }
+}

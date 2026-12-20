@@ -42,6 +42,7 @@ public class Main implements ModInitializer {
 		Pies.register();
 		Drinks.register();
 		RockCandy.register();
+		justfatlard.lets_cook.kitchen.Kitchenware.register();
 
 		// Each beside what it is made like: a smoked meat after the cooked one, the bowls after
 		// vanilla's stews, the breads after bread, the pies after its pie, the drinks after the

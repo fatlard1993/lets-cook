@@ -8,7 +8,8 @@
 		"BarrelChangedMixin",
 		"CakeCrumbsMixin",
 		"SmokerMenuFuelMixin",
-		"CakeAlwaysMixin"
+		"CakeAlwaysMixin",
+		"FurnaceDataAccessor"
 	],
 	"injectors": {
 		"defaultRequire": 1

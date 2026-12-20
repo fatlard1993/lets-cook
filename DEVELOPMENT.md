@@ -26,6 +26,31 @@ own. The `EatingStages` client gametest fails if anything edible lacks the switc
 inedible has it, and photographs four foods being eaten into
 `build/run/clientGameTest/screenshots/eating_*`.
 
+## Kitchenware
+
+`generate_kitchenware.py` writes the ice box's and the wok's models and blockstates, and draws
+the only art vanilla has no texture for, the wok's animated water, milk and soup; `generate_models.py`
+calls it, so its sweep of stale models keeps them. Everything else is vanilla's own texture, so a
+resource pack restyles both blocks with the rest of the game: the ice box is the chiseled
+bookshelf's frame and panels with a window cut in, dark oak inside it and vanilla's ice laid in
+while `cold`, and the wok is bricks round the campfire's flame under a pot of the cauldron's iron.
+The bookshelf frame tiles as vanilla's furniture does, so joined boxes read as one cabinet with no
+state of their own for it. The wok is one stove model turned by a multipart blockstate, with the
+fire and what is in the pot as parts of their own.
+
+With Conductive Copper installed, `Copper` asks its `ConductiveCopperApi.coldBeside` by reflection
+whether metal against a box is cold; such a box, and every box joined to it, melts no ice.
+
+All three screens live in `kitchen/`. A screen holds at most 54 slots and a row of boxes has no
+end, so an ice box's pages are one ten-slot `Shelf` that is pointed at another box when the page
+turns. Beside a furnace or the wok, `WithShelf` puts the station's slots and the shelf's into one
+container; it keeps the station's stack limit, because a furnace trims what it is handed to its own
+and anything higher would be lost. Which soups the wok makes is read off the crafting recipes whose
+result is in `#lets-cook-justfatlard:wok_soups`, and what an ice box takes off every recipe whose
+result is food, both again after each `/reload`. The `KitchenwareWorks` gametest drives both blocks
+through a player's hand and photographs the joined boxes and the three screens into
+`build/run/clientGameTest/screenshots/kitchen_*`.
+
 ## The smokehouse
 
 `generate_smokehouse.py` writes the five village smokehouse templates into

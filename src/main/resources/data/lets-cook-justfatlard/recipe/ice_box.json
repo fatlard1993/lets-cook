@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "#minecraft:planks",
+    "I": "minecraft:iron_ingot",
+    "S": [
+      "minecraft:snow_block",
+      "minecraft:ice",
+      "minecraft:packed_ice"
+    ]
+  },
+  "pattern": [
+    "PIP",
+    "PSP",
+    "PPP"
+  ],
+  "result": {
+    "id": "lets-cook-justfatlard:ice_box",
+    "count": 1
+  }
+}

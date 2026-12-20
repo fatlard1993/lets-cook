@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "B": "minecraft:bricks"
+  },
+  "pattern": [
+    "I I",
+    "BIB",
+    "B B"
+  ],
+  "result": {
+    "id": "lets-cook-justfatlard:wok",
+    "count": 1
+  }
+}

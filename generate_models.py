@@ -290,6 +290,10 @@ def main():
         # already has that one.
         definition(name, f"minecraft:item/{vanilla}")
 
+    # The ice box and the wok are drawn by their own script; written through here so the sweep keeps them.
+    import generate_kitchenware
+    generate_kitchenware.models(write)
+
     gone = prune(ASSETS / "models/block", ASSETS / "models/item",
                  ASSETS / "items", ASSETS / "blockstates")
     print(f"  {len(own)} textured models, {len(SMOKED)} borrowed, "

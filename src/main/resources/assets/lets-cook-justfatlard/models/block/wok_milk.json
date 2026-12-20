@@ -1,0 +1,31 @@
+{
+  "textures": {
+    "particle": "lets-cook-justfatlard:block/kitchen/wok_milk",
+    "liquid": "lets-cook-justfatlard:block/kitchen/wok_milk"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        11,
+        2
+      ],
+      "to": [
+        14,
+        13.25,
+        14
+      ],
+      "faces": {
+        "up": {
+          "texture": "#liquid",
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ]
+        }
+      }
+    }
+  ]
+}

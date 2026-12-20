@@ -1,0 +1,41 @@
+# Kitchenware
+
+## The ice box
+
+**An ice box keeps food, and only food.** It is an oak cabinet with a window across the top onto its ice and a door below for the food. It has nine slots of food, and takes anything you can eat and anything a recipe turns into something you can: wheat for bread, a bowl for stew, milk and sugar for cake, kelp for dried kelp. Cakes and pies go in, and so do the drink starters on their way to the barrel and the water and milk a wok wants. Anything else, a hopper included, is turned away.
+
+**It runs on ice.** The tenth slot, under the snowflake, takes snowballs, snow blocks, ice, packed ice or blue ice. While there is food in the box the ice melts, one piece at a time, and the snowflake melts down with it, as a furnace's flame does: a snowball lasts fifteen seconds, a snow block a minute, ice five minutes, packed ice forty-five and blue ice nearly seven hours. An empty box melts nothing. With [Conductive Copper](https://github.com/fatlard1993/conductive-copper) installed, cold metal does the ice's work: copper or iron chilled by blue ice, packed ice or powder snow, touching a box, keeps it and every box joined to it cold without melting any ice at all. A box out of ice takes it from the ice slot of any box it is joined to, so one well-stocked box keeps a whole cabinet cold. Ice in the window means it is cold; a dark window means it is out.
+
+**A warm box throws its food out.** With food in it and no ice left anywhere in the cabinet, a box starts to drip, and ten seconds later pushes its food out of its door, a stack every two seconds, until it is empty or fed ice again. A box whose door is blocked pushes it out of its top or sides instead. Hoppers can keep it fed: ice goes in from any side, and food comes out the bottom but the ice does not.
+
+**Boxes side by side are one cabinet.** Put ice boxes against each other, in a row, a stack or a wall, and they open as one box, a page per block. Their oak frames meet as one, so a row or a stack reads as one piece of furniture. The arrows either side of the slots turn the pages, top row first. Each block still keeps its own slots, so breaking one drops that page and no other. With [Stackz](https://github.com/fatlard1993/stackz) installed, an ice box holds stacks as deep as a chest's.
+
+**Cook from it at the fire.** A furnace or a smoker with an ice box against any face opens with that cabinet's pages to the left of the furnace, so what is waiting to be cooked is one click from the fire. The furnace half is the furnace's own screen, and its slots are the furnace's own, experience and all. A blast furnace is left alone; nothing in an ice box gets smelted in one.
+
+Recipe: oak frame round a block of snow, ice or packed ice, with an iron ingot for the lining.
+
+```
+P I P
+P S P
+P P P
+```
+
+## The wok
+
+**An iron pan over a brick stove**, its fire fed through a hole in the front. Any furnace fuel burns in it, and it lights only when there is something to cook.
+
+**Dry, it fries four at once.** Four lanes, each an input over an output, all on the one fire: anything a campfire cooks, in a third of the campfire's time.
+
+**Wet, it makes soup.** Right-click the wok with a bucket of water or milk to fill it, and with an empty bucket to take it back. Water also comes in the ways it fills a cauldron: from a stalactite of pointed dripstone dripping water over the pan, from a dispenser's water bucket, or from a [Copper Spigot](https://github.com/fatlard1993/copper-spigot) above it. Put any soup or stew's makings in the input slots, less the bowl: a Meat Stew's meat, carrot and potato, six beetroots for Beetroot Soup. Once it starts to simmer, its makings go into the pot: they show on the right of the screen, where the fried food would be, and can't be taken back or changed. Twenty seconds on the fire and the pan holds three bowls of it. The makings stay on show until the last bowl is taken; a pan drained before the soup is done gives them back. Each soup has its own base, from its recipe: one with a milk bucket in it (the chowders) is made in milk, and every other in water. A stew's makings sit in a pan of milk and nothing happens.
+
+**Ladle it out** by right-clicking the wok with a bowl. The soup in the pan goes down a step with each bowl, as a cauldron's water does. Nothing fries in a wet pan, so its output slots are put away while it is; drain it or ladle the soup out before frying again.
+
+An ice box against the stove shows its pages beside the wok's screen, as it does beside a furnace. Hoppers feed the inputs from above and the fuel from the side, and take the cooked food from below.
+
+Recipe: a pan of three iron ingots on a stove of four bricks, open at the bottom for the fire.
+
+```
+I   I
+B I B
+B   B
+```

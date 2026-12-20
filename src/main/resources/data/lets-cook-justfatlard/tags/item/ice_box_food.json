@@ -1,0 +1,25 @@
+{
+  "values": [
+    "minecraft:cake",
+    "lets-cook-justfatlard:chocolate_cake",
+    "lets-cook-justfatlard:whole_pumpkin_pie",
+    "lets-cook-justfatlard:whole_sweet_berry_pie",
+    "lets-cook-justfatlard:whole_glow_berry_pie",
+    "lets-cook-justfatlard:raw_pumpkin_pie",
+    "lets-cook-justfatlard:raw_sweet_berry_pie",
+    "lets-cook-justfatlard:raw_glow_berry_pie",
+    "lets-cook-justfatlard:cheese_bucket",
+    "lets-cook-justfatlard:smoked_cheese_bucket",
+    "lets-cook-justfatlard:beer_starter",
+    "lets-cook-justfatlard:apple_wine_starter",
+    "lets-cook-justfatlard:berry_wine_starter",
+    "lets-cook-justfatlard:glow_berry_wine_starter",
+    "lets-cook-justfatlard:melon_wine_starter",
+    "lets-cook-justfatlard:chorus_wine_starter",
+    "lets-cook-justfatlard:beetroot_vodka_starter",
+    "lets-cook-justfatlard:mead_starter",
+    "lets-cook-justfatlard:rock_candy_starter",
+    "minecraft:milk_bucket",
+    "minecraft:water_bucket"
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "lets-cook-justfatlard:block/wok"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "lets-cook-justfatlard:block/wok_fire"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "lets-cook-justfatlard:block/wok",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "lets-cook-justfatlard:block/wok_fire",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "lets-cook-justfatlard:block/wok",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "lets-cook-justfatlard:block/wok_fire",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "lets-cook-justfatlard:block/wok",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "lets-cook-justfatlard:block/wok_fire",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "contents": "water"
+      },
+      "apply": {
+        "model": "lets-cook-justfatlard:block/wok_water"
+      }
+    },
+    {
+      "when": {
+        "contents": "milk"
+      },
+      "apply": {
+        "model": "lets-cook-justfatlard:block/wok_milk"
+      }
+    },
+    {
+      "when": {
+        "contents": "soup",
+        "bowls": "1"
+      },
+      "apply": {
+        "model": "lets-cook-justfatlard:block/wok_soup_1"
+      }
+    },
+    {
+      "when": {
+        "contents": "soup",
+        "bowls": "2"
+      },
+      "apply": {
+        "model": "lets-cook-justfatlard:block/wok_soup_2"
+      }
+    },
+    {
+      "when": {
+        "contents": "soup",
+        "bowls": "3"
+      },
+      "apply": {
+        "model": "lets-cook-justfatlard:block/wok_soup_3"
+      }
+    }
+  ]
+}

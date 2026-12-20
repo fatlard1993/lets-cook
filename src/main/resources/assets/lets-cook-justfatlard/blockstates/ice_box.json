@@ -1,0 +1,78 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "lets-cook-justfatlard:block/ice_box"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "cold": "true"
+      },
+      "apply": {
+        "model": "lets-cook-justfatlard:block/ice_box_ice"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "lets-cook-justfatlard:block/ice_box",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "cold": "true"
+      },
+      "apply": {
+        "model": "lets-cook-justfatlard:block/ice_box_ice",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "lets-cook-justfatlard:block/ice_box",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "cold": "true"
+      },
+      "apply": {
+        "model": "lets-cook-justfatlard:block/ice_box_ice",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "lets-cook-justfatlard:block/ice_box",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "cold": "true"
+      },
+      "apply": {
+        "model": "lets-cook-justfatlard:block/ice_box_ice",
+        "y": 270
+      }
+    }
+  ]
+}
