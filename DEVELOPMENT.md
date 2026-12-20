@@ -58,7 +58,9 @@ through a player's hand and photographs the joined boxes and the three screens i
 prints are what `integration/Smokehouse.materials` asks the builders for. `Smokehouse` registers
 them with Village Builder by reflection, all in one limit group so a village builds one, and the
 `SmokehouseInVillages` gametest puts each up through Village Builder's own placement. The game tests
-load `../village-builder`'s jar, so build it first.
+load `../village-builder`'s jar, so build it first. With `-Ppictures`, `SmokehouseShowcase` takes the
+village page's picture, `screenshots/smokehouse`: the plains smokehouse on a street of a seeded world,
+cropped with `mc-shots --crop 520,0,1680,820`.
 
 ## Kitchen rush
 

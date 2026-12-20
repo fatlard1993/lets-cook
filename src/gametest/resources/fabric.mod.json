@@ -3,7 +3,7 @@
 	"id": "lets-cook-gametest",
 	"version": "1.0.0",
 	"name": "Let's Cook game tests",
-	"description": "The pictures for the readme and the mod page, the smokehouse a village builds, and a kitchen rush played through.",
+	"description": "The pictures for the readme and the mod page, the smokehouse a village builds and its picture, and a kitchen rush played through.",
 	"license": "MIT",
 	"environment": "*",
 	"entrypoints": {
@@ -15,6 +15,7 @@
 			"justfatlard.lets_cook.gametest.SmokeWoods",
 			"justfatlard.lets_cook.gametest.CreativeTabPlacing",
 			"justfatlard.lets_cook.gametest.SmokehouseInVillages",
+			"justfatlard.lets_cook.gametest.SmokehouseShowcase",
 			"justfatlard.lets_cook.gametest.KitchenwareWorks",
 			"justfatlard.lets_cook.rush.KitchenRushPlays"
 		]

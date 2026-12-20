@@ -16,4 +16,6 @@ Each trade asks for what it would know: soup and pumpkin pie from farmers, chowd
 
 With [Village Builder](https://github.com/fatlard1993/village-builder) installed, a growing village short of work may build a smokehouse, one at most. It is a stone-floored shed in the village's own style (plains, taiga, snowy, savanna or desert) with the butcher's smoker against the back wall, firewood stacked either side of it, a chimney up through the roof with a campfire smoking on top, and a chest of the butcher's stores: smoked meats and fish, and logs for the firebox.
 
+![A plains village's smokehouse on its street: an oak-roofed shed on a cobblestone base with smoke rising from the campfire on its chimney, the butcher at the door, a village house beside it and a farmer on the street](../screenshots/smokehouse.jpg)
+
 The smoker is a butcher's job site, so the village gets a butcher to teach you. The firewood keeps the smoker's rule: the taiga and snowy sheds are spruce like everything else in those villages, and stack birch for the fire, because spruce will not burn in a smoker.
