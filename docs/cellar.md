@@ -53,6 +53,8 @@ One rule for cheese, beer, wine, mead, vodka and rock candy.
 
 **With [Block Tip](https://github.com/fatlard1993/block-tip) installed, a closed barrel can be read.** Looking at one names the first thing fermenting in it and what it is becoming, and how it is getting on: `Ageing 40%` (or `Brewing`, `Fermenting`) while it works, `Ready: open it` once the minimum has passed, and `Too bright to age` when the room will not do. Anything in a dark barrel is working from the moment it goes in, so there is always a percentage to read.
 
+![A closed barrel in a dark cellar, and Block Tip's card over it: milk, an arrow and cheese, Ageing 40%](../screenshots/barrel-card.jpg)
+
 **Nothing has to stay loaded.** Time is counted from a stamp on the stack rather than by ticking the barrel. Come back in a week and it finished a week ago. The barrel is checked when it is opened, closed or filled (a hopper counts), and when somebody looks at it with Block Tip. A hopper hands a barrel one item at a time; starters of one kind that arrive within half a minute of each other are one batch, and stack as one.
 
 **Nothing collects it for you**, which is why the wait past the minimum is real and worth paying for. Whole stacks finish together: they all went in together and they all had the same week. A hopper under the barrel is the exception: it pulls out whatever is in it, ready or not, so a barrel left to age has no hopper drawing from it.

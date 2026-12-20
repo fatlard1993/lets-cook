@@ -62,6 +62,12 @@ load `../village-builder`'s jar, so build it first. With `-Ppictures`, `Smokehou
 village page's picture, `screenshots/smokehouse`: the plains smokehouse on a street of a seeded world,
 cropped with `mc-shots --crop 520,0,1680,820`.
 
+With `-Ppictures`, `BarrelCard` takes the cellar page's picture of a closed barrel read through
+Block Tip, `screenshots/barrel-card`: milk 40% of the way to cheese in a dark stone cellar, the HUD
+on because the card is part of it, cropped with `mc-shots --crop 470,20,1450,735` to the card and
+the barrel (clear of Pandorical's notice badge). The game tests load `../block-tip`'s jar for it,
+so build that first.
+
 ## Kitchen rush
 
 A game of PvP Dimensions, compiled against its jar `compileOnly` (resolved by the version

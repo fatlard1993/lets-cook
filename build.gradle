@@ -151,6 +151,17 @@ dependencies {
 	gametestCompileOnly files(villageBuilderJar)
 	gametestRuntimeOnly files(villageBuilderJar)
 
+	// The barrel's card is Block Tip's, so the picture of it loads Block Tip; the mod still only
+	// suggests it. The jar the version above resolves, or the error above when it is not built.
+	def blockTipTestProperties = file("../block-tip/gradle.properties")
+	if (blockTipTestProperties.exists()) {
+		def blockTipTestVersion = new Properties().with {
+			blockTipTestProperties.withInputStream { load(it) }
+			getProperty("mod_version").trim()
+		}
+		gametestRuntimeOnly files("../block-tip/build/libs/block-tip-${blockTipTestVersion}.jar")
+	}
+
 	// Kitchen rush is a game of PvP Dimensions, compiled against its API and declared as its entrypoint,
 	// so it loads only where PvP Dimensions is installed. The tests start an arena of it through PvP
 	// Dimensions itself. Resolved by the version it declares, for the reason village-builder is.
