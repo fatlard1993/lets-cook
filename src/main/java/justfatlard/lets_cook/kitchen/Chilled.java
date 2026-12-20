@@ -23,7 +23,8 @@ import net.minecraft.world.item.crafting.display.SlotDisplayContext;
  * <p>The second half is read off the server's own recipes, one step back from the food: wheat
  * because bread, a bowl because stew, milk because cake. Two steps back is not kept: sugar cane
  * makes sugar, which is not food, and an ice box that took sugar cane would take logs because
- * bowls. What the recipes cannot say, the tag {@link #EXTRAS} does: cakes and pies, which are eaten
+ * bowls. A wok's soups count as recipes here, their own ones included, which have no crafting
+ * recipe to read. What the recipes cannot say, the tag {@link #EXTRAS} does: cakes and pies, which are eaten
  * as blocks, and the drink starters, which a barrel makes into drinks rather than a recipe.
  */
 public final class Chilled {
@@ -57,6 +58,9 @@ public final class Chilled {
 			for (Ingredient ingredient : recipe.placementInfo().ingredients()) {
 				ingredient.items().forEach(item -> found.add(item.value()));
 			}
+		}
+		for (Soups.Soup soup : Soups.all()) {
+			for (Ingredient making : soup.makings()) making.items().forEach(item -> found.add(item.value()));
 		}
 		ingredients = found;
 	}

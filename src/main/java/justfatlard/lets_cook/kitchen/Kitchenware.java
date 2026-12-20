@@ -93,12 +93,12 @@ public final class Kitchenware {
 		UseBlockCallback.EVENT.register(FurnaceScreen::onUseBlock);
 
 		ServerLifecycleEvents.SERVER_STARTED.register(server -> {
-			Chilled.index(server);
 			Soups.index(server);
+			Chilled.index(server);
 		});
 		ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((server, resources, success) -> {
-			Chilled.index(server);
 			Soups.index(server);
+			Chilled.index(server);
 		});
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> Chilled.forget());
 	}

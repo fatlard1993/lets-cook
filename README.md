@@ -19,10 +19,10 @@ Most of it needs no new station: the smoker, the furnace, the campfire, the barr
 - **Savoury dishes carry an effect**, short and always level one. Puddings are always edible.
 - **Milk in a dark barrel becomes cheese**, and starters become beer, wines, mead, beetroot vodka and rock candy. Left three times its minimum, each comes out Aged.
 - **A pie is a block you cut slices from**, and so is the Chocolate Cake.
-- **Snacks you carry**: a hardboiled egg, a meat sandwich, sushi, a pretzel, a caramel apple, and cactus juice tapped from a cactus.
+- **Snacks you carry**: a hardboiled egg, a meat sandwich, sushi, a pretzel baked from dough, which is where bread comes from now too, a caramel apple, and cactus juice tapped from a cactus.
 - Everything here goes down a bite at a time while you hold it to your mouth.
 - **An ice box keeps food**, nine slots of it, and nothing that is not food or made into food. It runs on ice, and a box that runs out pushes its food out of the door. Boxes side by side join into one cabinet with a page per box, and a furnace or smoker against one opens with its pages beside the fire.
-- **A wok fries four things at once** on any furnace fuel. Pour in water instead and it makes any soup or stew, or milk for a chowder, three bowls from one recipe's makings.
+- **A wok fries four things at once** on any furnace fuel. Pour in water instead and it makes any soup or stew, or milk for a chowder, three bowls from one recipe's makings. The soups here are made nowhere else, and so are hardboiled eggs, boiled in plain water.
 
 ## Kitchen rush
 

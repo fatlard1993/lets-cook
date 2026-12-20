@@ -58,7 +58,7 @@ public final class CookingLessons {
 
 	/** The always-edible half of the menu, by name, since that is what the rule is written on. */
 	private static final Set<String> PUDDINGS = Set.of(
-		"bread_pudding", "fruit_salad", "ice_cream", "berry_ice_cream",
+		"fruit_salad", "ice_cream", "berry_ice_cream",
 		"melon_ice_cream", "glow_ice_cream", "cookie_ice_cream", "caramel_apple");
 
 	private static boolean isPudding(ItemStack stack) {
@@ -140,7 +140,7 @@ public final class CookingLessons {
 				null, atLeast(CookingLessons::isSmoked, 4), 6),
 
 			new LessonApi.Lesson(
-				"A bowl now. Meat stew: a cooked or smoked meat, a carrot, a potato, in a bowl. Make it, do not eat it, "
+				"A bowl now. Meat stew: a meat, raw will do, a carrot and a potato in a wok of water, ladled into a bowl. Make it, do not eat it, "
 					+ "and pay attention to yourself for the minute after you do.",
 				"bring {name} a meat stew",
 				"Strength, forty-five seconds. The meat in it told you that.",

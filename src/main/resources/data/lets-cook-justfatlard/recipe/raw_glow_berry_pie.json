@@ -6,7 +6,7 @@
     "minecraft:glow_berries",
     "minecraft:sugar",
     "#minecraft:eggs",
-    "minecraft:wheat"
+    "lets-cook-justfatlard:dough"
   ],
   "result": {
     "id": "lets-cook-justfatlard:raw_glow_berry_pie",

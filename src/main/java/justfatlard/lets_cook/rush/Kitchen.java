@@ -5,6 +5,8 @@ import justfatlard.lets_cook.Main;
 import justfatlard.lets_cook.kitchen.IceBoxBlock;
 import justfatlard.lets_cook.kitchen.IceBoxBlockEntity;
 import justfatlard.lets_cook.kitchen.Kitchenware;
+import justfatlard.lets_cook.kitchen.WokBlock;
+import justfatlard.lets_cook.kitchen.WokBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -29,8 +31,9 @@ import net.minecraft.world.level.block.state.BlockState;
  *
  * <p>The pantries are ice boxes, two high, each against a smoker or a furnace so its screen shows
  * them. They never run out: every second each slot is topped back up to what it was stocked with,
- * the ice with it, and the smokers and furnaces are kept in logs, so the rush is about cooking
- * rather than fetching.
+ * the ice with it, and the smokers, furnaces and woks are kept in logs, so the rush is about cooking
+ * rather than fetching. The woks stand either end of the island, filled from the pantry's water
+ * and milk buckets.
  */
 record Kitchen(ServerLevel level, BlockPos origin) {
 	/** How far it reaches from its middle each way, and how high it stands. */
@@ -61,7 +64,9 @@ record Kitchen(ServerLevel level, BlockPos origin) {
 			List.of(stack(Items.PUMPKIN, 64), stack(Items.KELP, 64), stack(Items.DRIED_KELP, 64), stack(Items.COCOA_BEANS, 64))),
 		new Pantry(9,
 			List.of(stack(Items.BOWL, 64), stack(Items.BOWL, 64), stack(Items.WHEAT, 64), stack(Items.WHEAT, 64), stack(Items.WHEAT, 64)),
-			List.of(stack(Items.STICK, 64), stack(Items.SUGAR, 64), stack(Items.EGG, 16), stack(Items.COCOA_BEANS, 64))));
+			List.of(stack(Items.STICK, 64), stack(Items.SUGAR, 64), stack(Items.EGG, 16), stack(Items.COCOA_BEANS, 64),
+				stack(Items.WATER_BUCKET, 1), stack(Items.WATER_BUCKET, 1), stack(Items.WATER_BUCKET, 1), stack(Items.WATER_BUCKET, 1),
+				stack(Items.WATER_BUCKET, 1))));
 
 	/** What keeps every pantry cold, kept topped up with the rest. */
 	private static final ItemStack ICE = new ItemStack(Items.PACKED_ICE, 4);
@@ -69,6 +74,9 @@ record Kitchen(ServerLevel level, BlockPos origin) {
 	/** The smokers and furnaces along the back wall, by their spot east. */
 	private static final int[] SMOKERS = {2, 3};
 	private static final int[] FURNACES = {5, 6};
+	/** The woks on the island, by their spot east, two either side of its crafting tables. */
+	private static final int[] WOKS = {2, 3, 7, 8};
+	private static final int ISLAND = 4;
 	private static final ItemStack FUEL = new ItemStack(Items.OAK_LOG, 16);
 
 	private static ItemStack stack(Item item, int count) {
@@ -144,7 +152,8 @@ record Kitchen(ServerLevel level, BlockPos origin) {
 		for (int east : SMOKERS) set(east, 0, 1, Blocks.SMOKER.defaultBlockState().setValue(AbstractFurnaceBlock.FACING, Direction.SOUTH));
 		for (int east : FURNACES) set(east, 0, 1, Blocks.FURNACE.defaultBlockState().setValue(AbstractFurnaceBlock.FACING, Direction.SOUTH));
 		set(8, 0, 1, Blocks.CRAFTING_TABLE.defaultBlockState());
-		for (int east = 4; east <= 6; east++) set(east, 0, 4, Blocks.CRAFTING_TABLE.defaultBlockState());
+		for (int east = 4; east <= 6; east++) set(east, 0, ISLAND, Blocks.CRAFTING_TABLE.defaultBlockState());
+		for (int east : WOKS) set(east, 0, ISLAND, Kitchenware.WOK.defaultBlockState().setValue(WokBlock.FACING, Direction.SOUTH));
 		for (int east = 2; east <= 8; east++) set(east, 0, 8, Blocks.POLISHED_ANDESITE.defaultBlockState());
 		set(5, 0, 8, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP));
 		set(2, 1, 8, Blocks.LANTERN.defaultBlockState());
@@ -185,6 +194,11 @@ record Kitchen(ServerLevel level, BlockPos origin) {
 				changed |= topUp(container, IceBoxBlockEntity.ICE, ICE);
 				if (changed) container.setChanged();
 			}
+		}
+		for (int east : WOKS) {
+			BlockPos pos = at(east, 0, ISLAND);
+			if (!level.isLoaded(pos) || !(level.getBlockEntity(pos) instanceof WokBlockEntity wok)) continue;
+			if (topUp(wok, WokBlockEntity.FUEL, FUEL)) wok.setChanged();
 		}
 		for (int[] row : new int[][] {SMOKERS, FURNACES}) {
 			for (int east : row) {

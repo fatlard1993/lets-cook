@@ -42,7 +42,7 @@ public final class CookingErrands {
 
 	private static final Errand VEGETABLE_SOUP = new Errand("vegetable_soup", "a", 0, 6,
 		"{target} has been doing the late watch and walking into things. Make them a vegetable soup? A carrot, a potato "
-			+ "and a beetroot in a bowl. Nothing clever.",
+			+ "and a beetroot in a wok of water, and a bowl to ladle it into. Nothing clever.",
 		"*a minute later, squinting past you* ...Why can I see the back of the barn. It is dark in there.",
 		"They could see in the dark after? That is the carrot. The soup only does what the carrot always said it would.");
 
@@ -56,13 +56,13 @@ public final class CookingErrands {
 
 	private static final Errand FISH_CHOWDER = new Errand("fish_chowder", "a", 0, 8,
 		"{target} keeps going in after whatever they drop off the jetty. I cannot stop them, so I would rather they did not "
-			+ "drown doing it. Fish chowder: a cooked fish, a baked potato, a bucket of milk and a bowl.",
+			+ "drown doing it. Fish chowder: a cooked fish and a baked potato in a wok of milk, ladled into a bowl.",
 		"Thick. *eats* ...Huh. I could stay under a good while on this. I am going to go and get my hook back.",
 		"They went in after the hook, then. And came out. Fish and milk does that: most of a minute of not "
 			+ "needing air, which is about what that hook deserves.");
 
 	private static final Errand SUSHI = new Errand("sushi", "some", 0, 6,
-		"{target} says raw fish is for cats. Prove them wrong. A raw cod or salmon, dried kelp and wheat. Do not cook the "
+		"{target} says raw fish is for cats. Prove them wrong. A raw cod or salmon and dried kelp. Do not cook the "
 			+ "fish. That is the whole of it.",
 		"*eats one, slowly* ...It is raw. I am eating raw fish. *eats another* The kelp is doing a lot of the work.",
 		"They ate two? They told me cats. I will be bringing that up at supper.");
@@ -84,7 +84,7 @@ public final class CookingErrands {
 
 	private static final Errand POTATO_CHOWDER = new Errand("potato_chowder", "a", 0, 7,
 		"{target} fell off the wall last week and has decided the answer is to go back up it. If they must, they can go "
-			+ "up with something heavy in them. Potato chowder: two baked potatoes, a bucket of milk and a bowl.",
+			+ "up with something heavy in them. Potato chowder: two baked potatoes in a wok of milk, ladled into a bowl.",
 		"Heavy. *eats* ...I feel like if I walked into a door, the door would apologise.",
 		"The door would apologise. Yes. It is the heaviest thing you can put in a bowl, and it sits on you like armour for "
 			+ "most of a minute. Not long enough to fall off anything slowly.");
@@ -105,12 +105,13 @@ public final class CookingErrands {
 		"The fog went? That is the cellar, not the wheat. Anything that has been in a dark barrel takes the heaviness off "
 			+ "you. Half a day in the dark for a minute of relief. Worth it, if you ask {target}.");
 
-	private static final Errand BREAD_PUDDING = new Errand("bread_pudding", "a", 0, 6,
-		"{target} throws bread out the moment it goes hard, and it breaks my heart. Make it into a bread pudding and let "
-			+ "them taste what they have been wasting: bread, an egg, sugar and a bowl.",
-		"*finishes it* ...That was the bread I threw out? I am not throwing out bread again.",
-		"Not throwing out bread again. Good. And they ate it straight after supper. Puddings go down on a full stomach, "
-			+ "which is the whole trick of an evening.");
+	private static final Errand DUMPLING_SOUP = new Errand("dumpling_soup", "a", 0, 7,
+		"{target} has been out on the hill with the flock in the rain all week, and the ram has had a go at them twice. "
+			+ "A dumpling soup would see them through: a ball of dough, a chicken and a carrot in a wok of water, ladled "
+			+ "into a bowl.",
+		"*eats it slowly, both hands round the bowl* ...Let that ram come at me now. I will not even feel it.",
+		"Not even feel it, they said. Near enough: the dumplings stand between you and the first knock or two. Not the "
+			+ "ram's third, mind.");
 
 	private static final Errand CARAMEL_APPLE = new Errand("caramel_apple", "a", 0, 5,
 		"{target} has been sulking all week about something nobody else remembers. Take them a caramel apple: an apple, "
@@ -140,7 +141,7 @@ public final class CookingErrands {
 		Map.entry("toolsmith", List.of(BEER)),
 		Map.entry("armorer", List.of(BEER)),
 		Map.entry("weaponsmith", List.of(BEER)),
-		Map.entry("shepherd", List.of(BREAD_PUDDING)),
+		Map.entry("shepherd", List.of(DUMPLING_SOUP)),
 		Map.entry("cartographer", List.of(CARAMEL_APPLE)),
 		Map.entry("mason", List.of(FRUIT_SALAD)),
 		Map.entry("fletcher", List.of(CARAMEL_APPLE, FRUIT_SALAD)),

@@ -28,7 +28,9 @@ final class Menu {
 		/** A furnace or a smoker, either. */
 		FIRE,
 		/** A smoker, and only a smoker. */
-		SMOKE;
+		SMOKE,
+		/** A wok, of water or of milk. */
+		WOK;
 
 		String mark() {
 			return Main.MOD_ID + ":textures/gui/order/" + name().toLowerCase(java.util.Locale.ROOT) + ".png";
@@ -55,30 +57,30 @@ final class Menu {
 	}
 
 	static final List<Dish> DISHES = List.of(
-		ours("vegetable_soup", "Vegetable Soup", "a", 1, List.of(Station.GRID), "A bowl, a carrot, a potato and a beetroot, all in the crafting grid."),
-		ours("meat_stew", "Meat Stew", "a", 2, List.of(Station.FIRE, Station.GRID), "Cook or smoke some meat first. Then a bowl, the meat, a carrot and a potato in the grid."),
-		ours("potato_chowder", "Potato Chowder", "a", 3, List.of(Station.FIRE, Station.GRID), "Bake two potatoes, then put a bowl, both potatoes and a milk bucket in the grid."),
-		ours("fish_chowder", "Fish Chowder", "a", 3, List.of(Station.FIRE, Station.GRID), "Cook a cod or a salmon and bake a potato. Then a bowl, the fish, the potato and a milk bucket in the grid."),
-		ours("bread_pudding", "Bread Pudding", "a", 2, List.of(Station.GRID), "Bread first: three wheat in a row. Then a bowl, the bread, an egg and sugar."),
+		ours("vegetable_soup", "Vegetable Soup", "a", 1, List.of(Station.WOK), "A carrot, a potato and a beetroot in a wok of water. Ladle it out with a bowl."),
+		ours("meat_stew", "Meat Stew", "a", 1, List.of(Station.WOK), "Any meat, raw will do, a carrot and a potato in a wok of water. Ladle it out with a bowl."),
+		ours("potato_chowder", "Potato Chowder", "a", 3, List.of(Station.FIRE, Station.WOK), "Bake two potatoes, then put them in a wok of milk. Ladle it out with a bowl."),
+		ours("fish_chowder", "Fish Chowder", "a", 3, List.of(Station.FIRE, Station.WOK), "Cook a cod or a salmon and bake a potato, then both in a wok of milk. Ladle it out with a bowl."),
+		ours("dumpling_soup", "Dumpling Soup", "a", 2, List.of(Station.GRID, Station.WOK), "Three wheat and a water bucket make two dough. A dough, a chicken and a carrot in a wok of water."),
 		ours("fruit_salad", "Fruit Salad", "a", 1, List.of(Station.GRID), "A bowl, sweet berries, a melon slice and an apple."),
 		ours("ice_cream", "Ice Cream", "an", 1, List.of(Station.GRID), "A bowl, two snowballs, a milk bucket and sugar."),
 		ours("berry_ice_cream", "Berry Ice Cream", "a", 2, List.of(Station.GRID), "Make an ice cream, then put it in the grid with sweet berries."),
 		ours("melon_ice_cream", "Melon Ice Cream", "a", 2, List.of(Station.GRID), "Make an ice cream, then put it in the grid with a melon slice."),
-		ours("cookie_ice_cream", "Cookie Ice Cream", "a", 2, List.of(Station.GRID), "Cookies are wheat, cocoa beans, wheat in a row. Make an ice cream and put a cookie with it."),
-		ours("whole_sweet_berry_pie", "Whole Sweet Berry Pie", "a", 2, List.of(Station.GRID, Station.FIRE), "A bucket, sweet berries, sugar, an egg and wheat make a raw pie. Bake it in the furnace or the smoker."),
-		ours("whole_pumpkin_pie", "Whole Pumpkin Pie", "a", 2, List.of(Station.GRID, Station.FIRE), "A bucket, a pumpkin, sugar, an egg and wheat make a raw pie. Bake it in the furnace or the smoker."),
-		ours("whole_glow_berry_pie", "Whole Glow Berry Pie", "a", 2, List.of(Station.GRID, Station.FIRE), "A bucket, glow berries, sugar, an egg and wheat make a raw pie. Bake it in the furnace or the smoker."),
-		ours("meat_sandwich", "Meat Sandwich", "a", 3, List.of(Station.FIRE, Station.GRID), "Bake bread from three wheat in a row and cook some meat. Then the bread, the meat and kelp."),
+		ours("cookie_ice_cream", "Cookie Ice Cream", "a", 2, List.of(Station.GRID), "Cookies are a dough and cocoa beans. Make an ice cream and put a cookie with it."),
+		ours("whole_sweet_berry_pie", "Whole Sweet Berry Pie", "a", 2, List.of(Station.GRID, Station.FIRE), "A bucket, sweet berries, sugar, an egg and a dough make a raw pie. Bake it in the furnace or the smoker."),
+		ours("whole_pumpkin_pie", "Whole Pumpkin Pie", "a", 2, List.of(Station.GRID, Station.FIRE), "A bucket, a pumpkin, sugar, an egg and a dough make a raw pie. Bake it in the furnace or the smoker."),
+		ours("whole_glow_berry_pie", "Whole Glow Berry Pie", "a", 2, List.of(Station.GRID, Station.FIRE), "A bucket, glow berries, sugar, an egg and a dough make a raw pie. Bake it in the furnace or the smoker."),
+		ours("meat_sandwich", "Meat Sandwich", "a", 3, List.of(Station.FIRE, Station.GRID), "Bake a loaf from two dough and cook some meat. Then the bread, the meat and kelp."),
 		ours("sushi", "Sushi", "some", 1, List.of(Station.GRID), "Dried kelp and a raw cod or salmon. No cooking."),
-		ours("pretzel", "Pretzel", "a", 1, List.of(Station.GRID), "Two wheat and dried kelp."),
+		ours("pretzel", "Pretzel", "a", 2, List.of(Station.GRID, Station.FIRE), "Three wheat and a water bucket make two dough. A dough and dried kelp, baked in the furnace or the smoker."),
 		ours("caramel_apple", "Caramel Apple", "a", 1, List.of(Station.GRID), "An apple, sugar and a stick."),
-		ours("hardboiled_egg", "Hardboiled Egg", "a", 1, List.of(Station.FIRE), "An egg in the furnace or the smoker."),
+		ours("hardboiled_egg", "Hardboiled Egg", "a", 1, List.of(Station.WOK), "An egg in a wok of plain water."),
 		ours("smoked_chicken", "Smoked Poultry", "some", 1, List.of(Station.SMOKE), "Raw chicken in the smoker. The furnace only cooks it."),
 		ours("smoked_salmon", "Smoked Oily Fish", "some", 1, List.of(Station.SMOKE), "A raw salmon in the smoker. The furnace only cooks it."),
 		ours("smoked_cheese_bucket", "Bucket of Smoked Cheese", "a", 1, List.of(Station.SMOKE), "A bucket of cheese from the pantry, in the smoker."),
 		ours("chocolate_cake", "Chocolate Cake", "a", 2, List.of(Station.GRID), "Make a cake, then put it in the grid with cocoa beans."),
-		vanilla("bread", "Bread", "a loaf of", 1, List.of(Station.GRID), "Three wheat in a row."),
-		vanilla("cookie", "Cookie", "a", 1, List.of(Station.GRID), "Wheat, cocoa beans, wheat, in a row."),
+		vanilla("bread", "Bread", "a loaf of", 2, List.of(Station.GRID, Station.FIRE), "Three wheat and a water bucket make two dough. Both dough make an unbaked loaf; bake it."),
+		vanilla("cookie", "Cookie", "a", 1, List.of(Station.GRID), "Three wheat and a water bucket make two dough. A dough and cocoa beans make eight."),
 		vanilla("baked_potato", "Baked Potato", "a", 1, List.of(Station.FIRE), "A potato in the furnace or the smoker."),
 		vanilla("pumpkin_pie", "Pumpkin Tart", "a", 1, List.of(Station.GRID), "A pumpkin, sugar and an egg."),
 		vanilla("beetroot_soup", "Beetroot Soup", "a", 1, List.of(Station.GRID), "A bowl and six beetroots."),

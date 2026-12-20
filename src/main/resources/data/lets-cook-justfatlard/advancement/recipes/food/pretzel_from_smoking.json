@@ -3,15 +3,15 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipes": "lets-cook-justfatlard:hardboiled_egg_from_campfire_cooking"
+        "recipes": "lets-cook-justfatlard:pretzel_from_smoking"
       },
       "trigger": "minecraft:recipe_unlocked"
     },
-    "has_eggs": {
+    "has_unbaked_pretzel": {
       "conditions": {
         "items": [
           {
-            "items": "#minecraft:eggs"
+            "items": "lets-cook-justfatlard:unbaked_pretzel"
           }
         ]
       },
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_eggs"
+      "has_unbaked_pretzel"
     ]
   ],
   "rewards": {
     "recipes": [
-      "lets-cook-justfatlard:hardboiled_egg_from_campfire_cooking"
+      "lets-cook-justfatlard:pretzel_from_smoking"
     ]
   }
 }

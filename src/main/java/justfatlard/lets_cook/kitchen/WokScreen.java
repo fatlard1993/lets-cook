@@ -110,17 +110,19 @@ final class WokScreen {
 			case NONE -> "Pour in water or milk for soup";
 			case WATER, MILK -> {
 				Soups.Soup soup = wok.simmering();
-				String waiting = wok.liquid() == Wok.Liquid.MILK ? "Milk: add a chowder's makings" : "Water: add a soup's makings";
-				yield soup == null ? waiting : "Simmering " + soup.dish().getHoverName().getString();
+				if (soup != null) yield "Simmering " + soup.dish().getHoverName().getString();
+				if (wok.liquid() == Wok.Liquid.MILK) yield "Milk: add a chowder's makings";
+				yield wok.progress() > 0 ? "Boiling" : "Water: add a soup's makings, or eggs";
 			}
 		};
 	}
 
 	/**
-	 * Whether the pan holds water, milk or soup. Nothing fries then, so the fried slots are put away:
-	 * soup comes out of the pan itself, a bowl at a time, by a right click with a bowl.
+	 * Whether the pan is on a soup: milk, a soup simmering, or soup made. Nothing fries or boils then,
+	 * so the output slots are put away: soup comes out of the pan itself, a bowl at a time, by a right
+	 * click with a bowl. Plain water keeps them, for what boils in it.
 	 */
 	private static boolean wet(WokBlockEntity wok) {
-		return wok.liquid() != Wok.Liquid.NONE || wok.servings() > 0;
+		return wok.liquid() != Wok.Liquid.NONE && !wok.boiling() || wok.servings() > 0;
 	}
 }

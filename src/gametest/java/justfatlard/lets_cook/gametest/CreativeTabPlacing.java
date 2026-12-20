@@ -29,13 +29,13 @@ public final class CreativeTabPlacing implements FabricClientGameTest {
 			.after(CreativeModeTabs.FOOD_AND_DRINKS, Items.COOKED_RABBIT, ours("smoked_rabbit"))
 			.after(CreativeModeTabs.FOOD_AND_DRINKS, Items.COOKED_COD, ours("smoked_cod"))
 			.after(CreativeModeTabs.FOOD_AND_DRINKS, Items.COOKED_SALMON, ours("smoked_salmon", "sushi"))
-			.after(CreativeModeTabs.FOOD_AND_DRINKS, Items.BREAD, ours("pretzel", "meat_sandwich", "nether_loaf"))
+			.after(CreativeModeTabs.FOOD_AND_DRINKS, Items.BREAD, ours("dough", "unbaked_bread", "unbaked_pretzel", "pretzel", "meat_sandwich", "nether_loaf"))
 			.after(CreativeModeTabs.FOOD_AND_DRINKS, Items.COOKIE, ours("rock_candy_starter", "rock_candy"))
 			.after(CreativeModeTabs.FOOD_AND_DRINKS, Items.CAKE, ours("chocolate_cake"))
 			.after(CreativeModeTabs.FOOD_AND_DRINKS, Items.PUMPKIN_PIE, ours("raw_pumpkin_pie", "whole_pumpkin_pie",
 				"raw_sweet_berry_pie", "whole_sweet_berry_pie", "raw_glow_berry_pie", "whole_glow_berry_pie"))
 			.after(CreativeModeTabs.FOOD_AND_DRINKS, Items.RABBIT_STEW, ours("vegetable_soup", "meat_stew", "potato_chowder",
-				"fish_chowder", "bread_pudding", "fruit_salad", "ice_cream", "berry_ice_cream", "melon_ice_cream",
+				"fish_chowder", "dumpling_soup", "fruit_salad", "ice_cream", "berry_ice_cream", "melon_ice_cream",
 				"glow_ice_cream", "cookie_ice_cream", "nether_chili"))
 			.after(CreativeModeTabs.FOOD_AND_DRINKS, Items.MILK_BUCKET, ours("cheese_bucket", "smoked_cheese_bucket"))
 			.after(CreativeModeTabs.FOOD_AND_DRINKS, Items.HONEY_BOTTLE, ours("cactus_juice",

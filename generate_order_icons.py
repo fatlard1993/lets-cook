@@ -8,6 +8,7 @@ Draw the kitchen rush's order tickets and the marks on them, out of the game's o
   grid        The crafting table's own three-by-three, lifted from its top.
   fire        Vanilla's flame particle: the furnace or the smoker, either will do.
   smoke       Puffs of smoke over the same flame: the smoker, and only the smoker.
+  wok         A pan in the cauldron's iron over the same low flame: the wok.
   served      A check stamped over a dish already handed in, in the beacon's confirm greens.
 
 Usage: python3 generate_order_icons.py [path/to/minecraft-merged-deobf-<version>.jar]
@@ -107,6 +108,27 @@ def smoke(flame):
     return mark
 
 
+def wok(flame):
+    """A pan over a low flame: the wok, in the cauldron's greys so it reads as the block's iron pot."""
+    mark = Image.new("RGBA", (MARK, MARK), (0, 0, 0, 0))
+    low = flame.crop(flame.getbbox())
+    low = low.crop((0, low.height - 4, low.width, low.height))
+    mark.alpha_composite(low, ((MARK - low.width) // 2, MARK - low.height))
+    rim, side, under, water = (120, 120, 126, 255), (74, 74, 80, 255), (42, 42, 46, 255), (63, 118, 228, 255)
+    pan = [
+        "R........R",
+        "RWWWWWWWWR",
+        "SSSSSSSSSS",
+        ".UUUUUUUU.",
+    ]
+    for y, row in enumerate(pan):
+        for x, cell in enumerate(row):
+            colour = {"R": rim, "W": water, "S": side, "U": under}.get(cell)
+            if colour:
+                mark.putpixel((x, y + 1), colour)
+    return mark
+
+
 def served(confirm):
     """The confirm check halved, keeping its outline dark: a stamp that reads over any dish."""
     box = confirm.getbbox()
@@ -132,6 +154,7 @@ def main():
     drawn["grid"] = grid(read(jar, "block/crafting_table_top"))
     drawn["fire"] = centred(flame)
     drawn["smoke"] = smoke(flame)
+    drawn["wok"] = wok(flame)
     drawn["served"] = served(read(jar, "gui/sprites/container/beacon/confirm"))
     for name, image in drawn.items():
         image.save(OUT / f"{name}.png", optimize=True)

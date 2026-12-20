@@ -6,7 +6,7 @@
     "minecraft:pumpkin",
     "minecraft:sugar",
     "#minecraft:eggs",
-    "minecraft:wheat"
+    "lets-cook-justfatlard:dough"
   ],
   "result": {
     "id": "lets-cook-justfatlard:raw_pumpkin_pie",

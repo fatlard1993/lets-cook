@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "lets-cook-justfatlard:dough",
+    "minecraft:cocoa_beans"
+  ],
+  "result": {
+    "id": "minecraft:cookie",
+    "count": 8
+  }
+}

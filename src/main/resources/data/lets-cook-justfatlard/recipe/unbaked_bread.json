@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "lets-cook-justfatlard:dough",
+    "lets-cook-justfatlard:dough"
+  ],
+  "result": {
+    "id": "lets-cook-justfatlard:unbaked_bread",
+    "count": 1
+  }
+}

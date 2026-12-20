@@ -2,10 +2,10 @@
   "type": "minecraft:smelting",
   "category": "food",
   "cookingtime": 200,
-  "experience": 0.1,
-  "ingredient": "#minecraft:eggs",
+  "experience": 0.35,
+  "ingredient": "lets-cook-justfatlard:unbaked_bread",
   "result": {
-    "id": "lets-cook-justfatlard:hardboiled_egg",
+    "id": "minecraft:bread",
     "count": 1
   }
 }

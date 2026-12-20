@@ -2,22 +2,24 @@
 
 ## Dishes
 
-Cooking that puts something in a bowl. Every dish is shapeless in the crafting grid, stacks to sixteen like honey, and hands the bowl back when eaten. Nutrition stays inside vanilla's stew range on purpose: what cooking buys is the trip home you do not have to make, not a bigger number.
+Cooking that puts something in a bowl. The soups are cooked in a [wok](kitchenware.md#the-wok), three bowls a pot, and the puddings put together in the crafting grid; every dish stacks to sixteen like honey, and hands the bowl back when eaten. Nutrition stays inside vanilla's stew range on purpose: what cooking buys is the trip home you do not have to make, not a bigger number.
 
 **Savoury dishes carry an effect.** Short, always level one, and always something the ingredients would have told you.
 
-| Dish | Ingredients | Effect |
-|------|-------------|--------|
-| Vegetable Soup | bowl, carrot, potato, beetroot | Night Vision, 30s |
-| Meat Stew | bowl, any cooked or smoked meat, carrot, potato | Strength, 45s |
-| Potato Chowder | bowl, two baked potatoes, milk bucket | Resistance, 45s |
-| Fish Chowder | bowl, any cooked or smoked fish, baked potato, milk bucket | Water Breathing, 45s |
+| Dish | In a wok of | Makings | Effect |
+|------|-------------|---------|--------|
+| Vegetable Soup | water | carrot, potato, beetroot | Night Vision, 30s |
+| Meat Stew | water | any meat, raw, cooked or smoked, carrot, potato | Strength, 45s |
+| Dumpling Soup | water | dough, chicken, raw, cooked or smoked, carrot | Absorption, 45s |
+| Potato Chowder | milk | two baked potatoes | Resistance, 45s |
+| Fish Chowder | milk | any cooked or smoked fish, baked potato | Water Breathing, 45s |
+
+A soup is cooked, so there is no making one in the crafting grid, which has no fire. The meat in a stew can go in raw, since the stew cooks it; a chowder's potatoes are baked first.
 
 **Puddings are always edible.** There is always room for pudding, which is worth more than a number when your hunger bar is full and you want to top up before a fight.
 
 | Pudding | Ingredients | Effect |
 |---------|-------------|--------|
-| Bread Pudding | bowl, bread, egg, sugar | none |
 | Fruit Salad | bowl, sweet berries, melon slice, apple | none |
 | Ice Cream | bowl, two snowballs, milk bucket, sugar | none |
 | Berry Ice Cream | ice cream, sweet berries | Speed, 30s |
@@ -25,13 +27,15 @@ Cooking that puts something in a bowl. Every dish is shapeless in the crafting g
 | Glow Berry Ice Cream | ice cream, glow berries | Glowing, 30s |
 | Cookie Ice Cream | ice cream, cookie | Haste, 30s |
 
-**Two of them are not really dishes.** Nether Chili is crimson fungus, warped fungus and nether wart in a bowl: edible in the sense that you can put it in your mouth, and it poisons you for it. Cooking it is the point. Smelt it and out comes the Nether Loaf, the one thing here that leaves the bowl behind because the bowl went in the furnace too. The loaf stacks to sixty-four and grants Fire Resistance for forty-five seconds, since it is made entirely of the nether.
+**Two of them are not really dishes.** Nether Chili is crimson fungus, warped fungus and nether wart cooked in a wok of water: edible in the sense that you can put it in your mouth, and it poisons you for it. Cooking it is the point. Smelt it and out comes the Nether Loaf, the one thing here that leaves the bowl behind because the bowl went in the furnace too. The loaf stacks to sixty-four and grants Fire Resistance for forty-five seconds, since it is made entirely of the nether.
 
-Sugar also smelts from beetroot, two at a time, so a sugar farm is a beetroot farm.
+Sugar also smelts from beetroot, two at a time, in the furnace or a dry wok, so a sugar farm is a beetroot farm.
+
+**Dough** is three wheat and a water bucket, which makes two balls of it and hands the bucket back. Two make an Unbaked Bread, one and dried kelp an Unbaked Pretzel, both baked in the furnace or the smoker, and one goes into a Dumpling Soup. Bread is baked from dough and nothing else: three wheat no longer make a loaf in the grid. Wheat that goes into food goes in as dough: a pie's crust, and a cookie, which is a dough and cocoa beans for eight. A cake keeps its wheat.
 
 ## Pies, and a cake
 
-**A pie is made in its tin.** A bucket, the fruit, sugar, an egg and wheat make a raw pie, which is not food: it is a bucket of wet filling, and the oven is the point of it. Smelt it for a whole pie. Put that down and it is a block you cut slices from, seven to a pie, three points of hunger each, and the bucket comes back.
+**A pie is made in its tin.** A bucket, the fruit, sugar, an egg and a dough make a raw pie, which is not food: it is a bucket of wet filling, and the oven is the point of it. Smelt it for a whole pie. Put that down and it is a block you cut slices from, seven to a pie, three points of hunger each, and the bucket comes back.
 
 Pumpkin, sweet berry and glow berry. The glow berry pie gives off light, because the berries did.
 
@@ -45,10 +49,10 @@ A slice is never refused: cake, cheese and pie are cut whether or not you are hu
 
 Food you carry, that is not meat and does not come in a bowl.
 
-- **Hardboiled Egg**: an egg through the furnace, the smoker or over a campfire. Vanilla has no way to eat the most obvious food an animal makes, and being food at all is the point. The smoker boils it rather than smoking it: an egg in its shell takes no smoke.
+- **Hardboiled Egg**: an egg boiled in a wok of water, four at a time, and only there: a furnace or a campfire has no water to boil it in. Vanilla has no way to eat the most obvious food an animal makes, and being food at all is the point.
 - **Meat Sandwich**: bread, any cooked or smoked meat, and kelp. A packed lunch with no effect. The effects live on the bowl dishes, which cost a station and a bowl.
 - **Sushi**: dried kelp and a raw cod, salmon or tropical fish. No wheat: the kelp is the wrap and the fish is the rest of it.
-- **Pretzel**: two wheat and dried kelp. Dough and salt, twisted and baked: the kelp is the salt, because the sea is where the game keeps it. A snack, and the reason one exists at all is that Hemp Craft's rope icon spent a while being mistaken for one.
+- **Pretzel**: a ball of dough and dried kelp make an Unbaked Pretzel, baked in the furnace or the smoker. Dough and salt, twisted and baked: the kelp is the salt, because the sea is where the game keeps it. A snack, and the reason one exists at all is that Hemp Craft's rope icon spent a while being mistaken for one.
 - **Caramel Apple**: apple, sugar and a stick. A pudding, so there is always room for one.
 - **Cookie**: vanilla's, under the same rule: it can be eaten when you are full.
 - **Cactus Juice**: crouch and right-click a cactus with an empty glass bottle. A cactus is a plant full of water standing in the one biome with none. It must have grown a little first, and tapping it sets its growth back to nothing, which is a price you can see in your farm rather than a hidden timer. Always drinkable, bottle back, stacks to sixteen.

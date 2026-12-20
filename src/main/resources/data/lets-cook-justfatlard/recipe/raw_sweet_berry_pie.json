@@ -6,7 +6,7 @@
     "minecraft:sweet_berries",
     "minecraft:sugar",
     "#minecraft:eggs",
-    "minecraft:wheat"
+    "lets-cook-justfatlard:dough"
   ],
   "result": {
     "id": "lets-cook-justfatlard:raw_sweet_berry_pie",

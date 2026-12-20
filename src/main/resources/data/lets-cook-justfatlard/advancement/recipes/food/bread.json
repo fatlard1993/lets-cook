@@ -3,15 +3,15 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipes": "lets-cook-justfatlard:hardboiled_egg_from_smelting"
+        "recipes": "lets-cook-justfatlard:bread"
       },
       "trigger": "minecraft:recipe_unlocked"
     },
-    "has_eggs": {
+    "has_unbaked_bread": {
       "conditions": {
         "items": [
           {
-            "items": "#minecraft:eggs"
+            "items": "lets-cook-justfatlard:unbaked_bread"
           }
         ]
       },
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_eggs"
+      "has_unbaked_bread"
     ]
   ],
   "rewards": {
     "recipes": [
-      "lets-cook-justfatlard:hardboiled_egg_from_smelting"
+      "lets-cook-justfatlard:bread"
     ]
   }
 }

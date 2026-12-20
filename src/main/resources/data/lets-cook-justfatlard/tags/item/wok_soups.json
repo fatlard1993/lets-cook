@@ -2,11 +2,6 @@
   "values": [
     "minecraft:mushroom_stew",
     "minecraft:rabbit_stew",
-    "minecraft:beetroot_soup",
-    "lets-cook-justfatlard:vegetable_soup",
-    "lets-cook-justfatlard:meat_stew",
-    "lets-cook-justfatlard:potato_chowder",
-    "lets-cook-justfatlard:fish_chowder",
-    "lets-cook-justfatlard:nether_chili"
+    "minecraft:beetroot_soup"
   ]
 }

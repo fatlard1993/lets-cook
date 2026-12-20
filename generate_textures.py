@@ -227,13 +227,14 @@ def recolour(image, dark, light, keep=lambda p: True):
 # side and a far side - the contents are only thirty-five pixels, and all the form is in the
 # contrast across them.
 BOWLS = {
-    "bread_pudding":   ((0x54, 0x33, 0x16), (0xD9, 0xA8, 0x66)),
     "fruit_salad":     ((0x8C, 0x22, 0x3A), (0xF2, 0x82, 0x8C)),
     "vegetable_soup":  ((0x6B, 0x3A, 0x12), (0xE0, 0x9A, 0x3C)),
     "meat_stew":       ((0x4A, 0x27, 0x18), (0xA8, 0x5E, 0x3C)),
     "potato_chowder":  ((0x7A, 0x6A, 0x42), (0xF2, 0xE8, 0xC0)),
     "fish_chowder":    ((0x8A, 0x7E, 0x66), (0xEE, 0xE4, 0xCC)),
     "nether_chili":    ((0x5A, 0x10, 0x18), (0xC8, 0x44, 0x2C)),
+    # A clear golden broth, so the dumplings in it stand out pale.
+    "dumpling_soup":   ((0x7A, 0x52, 0x14), (0xE8, 0xB8, 0x4A)),
 }
 
 
@@ -651,7 +652,11 @@ def pie_face(crust, fill, seed, face):
     return image
 
 
-def pretzel():
+# Raw dough: pale, unbrowned, and no salt on it yet that has not been baked on.
+DOUGH = ((0x9E, 0x86, 0x58), (0xD8, 0xC4, 0x94), (0xF0, 0xE0, 0xB4), (0xD8, 0xC4, 0x94))
+
+
+def pretzel(crust=PRETZEL_CRUST, body=PRETZEL_BODY, lit=PRETZEL_LIT, salt=PRETZEL_SALT):
     """A pretzel: one rope, its middle the belly, its ends crossed in a twist and pressed back down.
 
     The ends fold back onto the belly rather than reaching up out of it; drawn reaching up, the
@@ -688,13 +693,13 @@ def pretzel():
     for half in (rope(right), rope(left)):
         for x, y in half:
             if (x + 1, y) not in half or (x, y + 1) not in half:
-                pixels[x, y] = PRETZEL_CRUST
+                pixels[x, y] = crust + (255,)
             elif (x - 1, y) not in half or (x, y - 1) not in half:
-                pixels[x, y] = PRETZEL_LIT
+                pixels[x, y] = lit + (255,)
             else:
-                pixels[x, y] = PRETZEL_BODY
+                pixels[x, y] = body + (255,)
     for x, y in ((4, 2), (10, 3), (12, 9), (7, 13)):
-        pixels[x, y] = PRETZEL_SALT
+        pixels[x, y] = salt + (255,)
     return image
 
 
@@ -815,7 +820,9 @@ CHUNKY = {
     "fish_chowder":   ((((0xA8, 0x5A, 0x4E), (0xF2, 0xA8, 0x8C)),), 23),
     "fruit_salad":    ((((0x6A, 0x14, 0x28), (0xFF, 0xC8, 0x58)),
                         ((0x1E, 0x5A, 0x28), (0x8C, 0xD8, 0x6A))), 7),
-    "bread_pudding":  ((((0x6A, 0x42, 0x1E), (0xF0, 0xC8, 0x84)),), 31),
+    # Dumplings and the carrot cooked with them.
+    "dumpling_soup":  ((((0xB0, 0xA0, 0x78), (0xFA, 0xF4, 0xE0)),
+                        ((0x8A, 0x3A, 0x08), (0xF0, 0x8A, 0x2A))), 13),
     # Wart, crimson fungus and warped fungus all went in the pot, so all three come back out.
     "nether_chili":   ((((0x4E, 0x0E, 0x14), (0xE8, 0x6A, 0x3C)),
                         ((0x14, 0x4E, 0x50), (0x3C, 0xC8, 0xC0)),
@@ -1007,6 +1014,11 @@ def main():
         .save(OUT / "nether_loaf.png")
 
     pretzel().save(OUT / "pretzel.png")
+    # Not yet baked: the dough itself, a ball of it, and the knot and the loaf in the same pale dough.
+    dough = ((0x9E, 0x86, 0x58), (0xF0, 0xE0, 0xB4))
+    recolour(art.get("snowball"), *dough).save(OUT / "dough.png")
+    pretzel(*DOUGH).save(OUT / "unbaked_pretzel.png")
+    recolour(art.get("bread"), *dough).save(OUT / "unbaked_bread.png")
 
     # Shelled and boiled: vanilla's egg, white all through.
     boiled_egg(art.get("egg")).save(OUT / "hardboiled_egg.png")

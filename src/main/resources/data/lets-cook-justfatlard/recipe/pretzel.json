@@ -1,11 +1,9 @@
 {
-  "type": "minecraft:crafting_shapeless",
-  "category": "misc",
-  "ingredients": [
-    "minecraft:wheat",
-    "minecraft:wheat",
-    "minecraft:dried_kelp"
-  ],
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredient": "lets-cook-justfatlard:unbaked_pretzel",
   "result": {
     "id": "lets-cook-justfatlard:pretzel",
     "count": 1

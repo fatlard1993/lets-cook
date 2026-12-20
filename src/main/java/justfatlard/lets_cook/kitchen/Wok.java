@@ -1,7 +1,10 @@
 package justfatlard.lets_cook.kitchen;
 
+import justfatlard.lets_cook.Snacks;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import org.jspecify.annotations.Nullable;
 
@@ -16,6 +19,23 @@ public final class Wok {
 
 	/** Bowls one pot of soup fills. */
 	public static final int SERVINGS = 3;
+
+	/** How long what the wok makes of its own takes, in ticks: ten seconds. */
+	public static final int OWN_TIME = 200;
+
+	/** Whether this boils in water rather than frying dry: an egg. Only a wok of water makes a hardboiled egg. */
+	public static boolean boils(ItemStack stack) {
+		return stack.is(ItemTags.EGGS);
+	}
+
+	/**
+	 * What the wok makes of this that no campfire recipe says, in water or dry, or null: an egg boils
+	 * hard in water, and a beetroot cooks down to sugar in a dry pan, as the furnace makes it.
+	 */
+	public static @Nullable ItemStack makes(ItemStack input, boolean water) {
+		if (water) return boils(input) ? new ItemStack(Snacks.items().get("hardboiled_egg")) : null;
+		return input.is(Items.BEETROOT) ? new ItemStack(Items.SUGAR, 2) : null;
+	}
 
 	/** Ticks a pot of soup takes on a lit fire: a furnace's two hundred, and as long again. */
 	public static final int SOUP_TICKS = 400;

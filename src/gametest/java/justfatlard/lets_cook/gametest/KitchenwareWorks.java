@@ -174,7 +174,8 @@ public final class KitchenwareWorks implements FabricClientGameTest {
 				use(player, at.offset(1, 0, 3));
 				if (wok.liquid() != Wok.Liquid.WATER) wrong.add("the water did not go in: " + wok.liquid());
 				if (!player.getMainHandItem().is(Items.BUCKET)) wrong.add("pouring left " + player.getMainHandItem() + " in hand");
-				wok.setItem(0, new ItemStack(Items.COOKED_BEEF));
+				// Raw: the stew cooks it.
+				wok.setItem(0, new ItemStack(Items.BEEF));
 				wok.setItem(1, new ItemStack(Items.CARROT));
 				wok.setItem(2, new ItemStack(Items.POTATO));
 				wok.setItem(WokBlockEntity.FUEL, new ItemStack(Items.COAL));
@@ -187,6 +188,18 @@ public final class KitchenwareWorks implements FabricClientGameTest {
 				// And a stew wants water.
 				List<ItemStack> stew = List.of(new ItemStack(Items.COOKED_BEEF), new ItemStack(Items.CARROT), new ItemStack(Items.POTATO), ItemStack.EMPTY);
 				if (Soups.match(stew, Wok.Liquid.MILK) != null) wrong.add("a stew was made in milk");
+				// Dumplings are dough, with chicken and a carrot.
+				List<ItemStack> dumplings = List.of(new ItemStack(item("dough"), 2), new ItemStack(Items.CHICKEN), new ItemStack(Items.CARROT), ItemStack.EMPTY);
+				Soups.Soup dumpling = Soups.match(dumplings, Wok.Liquid.WATER);
+				if (dumpling == null || !dumpling.dish().is(item("dumpling_soup"))) wrong.add("dough, chicken and a carrot made " + dumpling);
+				// A soup is cooked: the grid makes none of this mod's.
+				List<ItemStack> grid = new ArrayList<>(List.of(new ItemStack(Items.BOWL), new ItemStack(Items.CARROT), new ItemStack(Items.POTATO), new ItemStack(Items.BEETROOT)));
+				while (grid.size() < 9) grid.add(ItemStack.EMPTY);
+				if (server.getRecipeManager().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING,
+						net.minecraft.world.item.crafting.CraftingInput.of(3, 3, grid), player.level()).isPresent()) {
+					wrong.add("the crafting grid still makes vegetable soup");
+				}
+				if (!Chilled.accepts(new ItemStack(Items.NETHER_WART))) wrong.add("an ice box refuses the chili's nether wart");
 			});
 			if (!wrong.isEmpty()) throw new AssertionError("kitchenware: " + wrong);
 			session.waitTicks(Wok.SOUP_TICKS + 20);
@@ -202,7 +215,7 @@ public final class KitchenwareWorks implements FabricClientGameTest {
 				for (int lane = 0; lane < 3; lane++) {
 					if (!wok.getItem(lane).isEmpty()) wrong.add("lane " + lane + " kept " + wok.getItem(lane));
 				}
-				if (wok.pot().stream().noneMatch(making -> making.is(Items.COOKED_BEEF))) wrong.add("the pot does not show its beef: " + wok.pot());
+				if (wok.pot().stream().noneMatch(making -> making.is(Items.BEEF))) wrong.add("the pot does not show its beef: " + wok.pot());
 				player.getInventory().clearContent();
 				player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BOWL, 4));
 				for (int i = 0; i < Wok.SERVINGS; i++) use(player, wokAt);
@@ -231,6 +244,17 @@ public final class KitchenwareWorks implements FabricClientGameTest {
 				level.getBlockState(dripped).randomTick(level, dripped, level.getRandom());
 				if (((WokBlockEntity) level.getBlockEntity(dripped)).liquid() != Wok.Liquid.WATER) wrong.add("a dripping stalactite did not fill the wok");
 
+				// Eggs boil in the tapped water, and do not fry in a dry pan.
+				WokBlockEntity water = (WokBlockEntity) level.getBlockEntity(tapped);
+				water.setItem(0, new ItemStack(Items.EGG, 2));
+				water.setItem(WokBlockEntity.FUEL, new ItemStack(Items.COAL));
+				BlockPos dryAt = at.offset(7, 0, 6);
+				level.setBlockAndUpdate(dryAt, Kitchenware.WOK.defaultBlockState());
+				WokBlockEntity dry = (WokBlockEntity) level.getBlockEntity(dryAt);
+				dry.setItem(0, new ItemStack(Items.EGG, 2));
+				dry.setItem(1, new ItemStack(Items.BEETROOT));
+				dry.setItem(WokBlockEntity.FUEL, new ItemStack(Items.COAL));
+
 				// A pot of milk with the soup's frame, for the picture.
 				player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.MILK_BUCKET));
 				use(player, wokAt);
@@ -245,6 +269,21 @@ public final class KitchenwareWorks implements FabricClientGameTest {
 			session.waitTicks(10);
 			context.takeScreenshot(TestScreenshotOptions.of("kitchen_ice_box").disableCounterPrefix());
 			session.onServer(server -> session.player().closeContainer());
+
+			session.waitTicks(450);
+			session.onServer(server -> {
+				ServerLevel level = session.player().level();
+				ItemStack boiled = ((WokBlockEntity) level.getBlockEntity(at.offset(8, 0, 6))).getItem(WokBlockEntity.FIRST_OUT);
+				if (!boiled.is(item("hardboiled_egg")) || boiled.getCount() != 2) wrong.add("two eggs in water boiled into " + boiled);
+				WokBlockEntity dry = (WokBlockEntity) level.getBlockEntity(at.offset(7, 0, 6));
+				if (!dry.getItem(WokBlockEntity.FIRST_OUT).isEmpty() || dry.getItem(0).getCount() != 2) {
+					wrong.add("a dry wok fried its eggs into " + dry.getItem(WokBlockEntity.FIRST_OUT));
+				}
+				if (!dry.getItem(WokBlockEntity.FIRST_OUT + 1).is(Items.SUGAR) || dry.getItem(WokBlockEntity.FIRST_OUT + 1).getCount() != 2) {
+					wrong.add("a beetroot in a dry wok made " + dry.getItem(WokBlockEntity.FIRST_OUT + 1));
+				}
+			});
+			if (!wrong.isEmpty()) throw new AssertionError("kitchenware: " + wrong);
 		});
 	}
 

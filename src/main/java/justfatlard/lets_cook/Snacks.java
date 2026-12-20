@@ -60,6 +60,12 @@ public final class Snacks {
 				.saturationModifier(0.8F)
 				.build()));
 
+		// Wheat and water: what bread, pretzels and dumplings are made of. None of it food until it
+		// is baked or boiled.
+		add("dough", 64, new Item.Properties());
+		add("unbaked_bread", 64, new Item.Properties());
+		add("unbaked_pretzel", 64, new Item.Properties());
+
 		// Dough and salt, twisted and baked. The kelp is the salt: the sea is where the game keeps
 		// it, and a pretzel without it is just bread in a knot.
 		add("pretzel", 64, new Item.Properties()

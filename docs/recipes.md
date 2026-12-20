@@ -6,12 +6,9 @@ The whole menu in one place. Every food in the grid is shapeless, so the ingredi
 
 | Makes | From |
 |-------|------|
-| Vegetable Soup | bowl, carrot, potato, beetroot |
-| Meat Stew | bowl, any cooked or smoked meat, carrot, potato |
-| Potato Chowder | bowl, two baked potatoes, milk bucket |
-| Fish Chowder | bowl, any cooked or smoked fish, baked potato, milk bucket |
-| Nether Chili | bowl, crimson fungus, warped fungus, nether wart |
-| Bread Pudding | bowl, bread, egg, sugar |
+| Dough (makes two) | three wheat, water bucket |
+| Unbaked Bread | two dough |
+| Unbaked Pretzel | dough, dried kelp |
 | Fruit Salad | bowl, sweet berries, melon slice, apple |
 | Ice Cream | bowl, two snowballs, milk bucket, sugar |
 | Berry Ice Cream | ice cream, sweet berries |
@@ -19,12 +16,12 @@ The whole menu in one place. Every food in the grid is shapeless, so the ingredi
 | Glow Berry Ice Cream | ice cream, glow berries |
 | Cookie Ice Cream | ice cream, cookie |
 | Chocolate Cake | cake, cocoa beans |
-| Raw Pumpkin Pie | bucket, pumpkin, sugar, egg, wheat |
-| Raw Sweet Berry Pie | bucket, sweet berries, sugar, egg, wheat |
-| Raw Glow Berry Pie | bucket, glow berries, sugar, egg, wheat |
+| Raw Pumpkin Pie | bucket, pumpkin, sugar, egg, dough |
+| Raw Sweet Berry Pie | bucket, sweet berries, sugar, egg, dough |
+| Raw Glow Berry Pie | bucket, glow berries, sugar, egg, dough |
+| Cookie (makes eight) | dough, cocoa beans |
 | Meat Sandwich | bread, any cooked or smoked meat, kelp |
 | Sushi | dried kelp, raw cod, salmon or tropical fish |
-| Pretzel | two wheat, dried kelp |
 | Caramel Apple | apple, sugar, stick |
 | Beer Starter | water bottle, sugar, wheat |
 | Apple Wine Starter | water bottle, sugar, apple |
@@ -47,7 +44,18 @@ The whole menu in one place. Every food in the grid is shapeless, so the ingredi
 
 **In the wok**
 
-Anything a campfire cooks, four at a time, in a third of the campfire's time. Filled with water or milk, any soup or stew from its crafting recipe less the bowl, three bowls at a time; a recipe with a milk bucket is made in milk, and every other in water. See [Kitchenware](kitchenware.md).
+Dry, anything a campfire cooks, four at a time, in a third of the campfire's time, and beetroot into two sugar. In plain water it boils eggs into Hardboiled Eggs, and nothing else makes them. Every soup, three bowls a pot, ladled out with a bowl; this mod's are made nowhere else:
+
+| Makes | In a wok of | From |
+|-------|-------------|------|
+| Vegetable Soup | water | carrot, potato, beetroot |
+| Meat Stew | water | any meat, raw, cooked or smoked, carrot, potato |
+| Dumpling Soup | water | dough, chicken, raw, cooked or smoked, carrot |
+| Nether Chili | water | crimson fungus, warped fungus, nether wart |
+| Potato Chowder | milk | two baked potatoes |
+| Fish Chowder | milk | any cooked or smoked fish, baked potato |
+
+Vanilla's soups and stews, and any other mod's, are made from their crafting recipe less the bowl: in milk if it takes a milk bucket, otherwise in water. See [Kitchenware](kitchenware.md).
 
 **In the furnace or the smoker**
 
@@ -57,8 +65,9 @@ Anything a campfire cooks, four at a time, in a third of the campfire's time. Fi
 | Whole Sweet Berry Pie | raw sweet berry pie | furnace or smoker |
 | Whole Glow Berry Pie | raw glow berry pie | furnace or smoker |
 | Nether Loaf | nether chili | furnace or smoker |
-| Hardboiled Egg | egg | furnace, smoker or campfire |
-| Sugar (two) | beetroot | furnace |
+| Bread | unbaked bread | furnace or smoker |
+| Pretzel | unbaked pretzel | furnace or smoker |
+| Sugar (two) | beetroot | furnace, or a dry wok |
 | Smoked Cheese | bucket of cheese | smoker |
 | The seven smoked meats | the raw meat or fish | smoker |
 

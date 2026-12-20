@@ -56,7 +56,7 @@ public class Main implements ModInitializer {
 			output.insertAfter(Items.COOKED_RABBIT, ours("smoked_rabbit"));
 			output.insertAfter(Items.COOKED_COD, ours("smoked_cod"));
 			output.insertAfter(Items.COOKED_SALMON, ours("smoked_salmon", "sushi"));
-			output.insertAfter(Items.BREAD, ours("pretzel", "meat_sandwich", Dishes.LOAF));
+			output.insertAfter(Items.BREAD, ours("dough", "unbaked_bread", "unbaked_pretzel", "pretzel", "meat_sandwich", Dishes.LOAF));
 			output.insertAfter(Items.COOKIE, ours("rock_candy_starter", "rock_candy"));
 			output.insertAfter(Items.CAKE, ours("chocolate_cake"));
 			output.insertAfter(Items.PUMPKIN_PIE, Pies.items().values().stream()

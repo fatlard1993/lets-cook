@@ -5,6 +5,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import justfatlard.lets_cook.kitchen.Soups;
+import justfatlard.lets_cook.kitchen.Wok;
+import justfatlard.lets_cook.kitchen.WokBlockEntity;
 import justfatlard.pandorical.gametest.Pictures;
 import justfatlard.pandorical.gametest.Smoke;
 import justfatlard.pvp_dimensions.arena.Arena;
@@ -110,9 +113,9 @@ public final class KitchenRushPlays implements FabricClientGameTest {
 				ServerLevel level = kitchen.level();
 				ServerPlayer player = connection.getServerPlayer();
 				state.orders.add(new KitchenRush.Order(++state.numbered, List.of(dish("vegetable_soup"), dish("smoked_chicken")), state.second, 300));
-				ItemStack soup = craft(s, level, List.of(take(level, kitchen, Items.BOWL, 1), take(level, kitchen, Items.CARROT, 1),
+				ItemStack soup = wokked(List.of(take(level, kitchen, Items.WATER_BUCKET, 1), take(level, kitchen, Items.CARROT, 1),
 					take(level, kitchen, Items.POTATO, 1), take(level, kitchen, Items.BEETROOT, 1)));
-				check(soup.is(dish("vegetable_soup").item()), "the pantry's carrot, potato, beetroot and bowl made " + soup);
+				check(soup.is(dish("vegetable_soup").item()), "the pantry's water, carrot, potato and beetroot made " + soup);
 
 				player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BREAD));
 				check(click(player, level, kitchen.pass()) == InteractionResult.FAIL && player.getMainHandItem().is(Items.BREAD), "bread nobody ordered was taken");
@@ -128,7 +131,7 @@ public final class KitchenRushPlays implements FabricClientGameTest {
 			server.runOnServer(s -> {
 				KitchenRush.State state = state(s);
 				state.orders.add(new KitchenRush.Order(++state.numbered, List.of(dish("meat_stew"), dish("whole_sweet_berry_pie")), state.second, 300));
-				state.orders.add(new KitchenRush.Order(++state.numbered, List.of(dish("hardboiled_egg")), state.second - 70, 80));
+				state.orders.add(new KitchenRush.Order(++state.numbered, List.of(dish("caramel_apple")), state.second - 70, 80));
 			});
 			// The chef's welcome is still open over it, and the test client starts with the HUD hidden.
 			context.setScreen(() -> null);
@@ -182,8 +185,14 @@ public final class KitchenRushPlays implements FabricClientGameTest {
 				state.orders.clear();
 				state.orders.add(new KitchenRush.Order(++state.numbered, List.of(dish("bread")), state.second, 300));
 				state.scores.put(0, 39);
-				ItemStack bread = craft(s, kitchen.level(), List.of(take(kitchen.level(), kitchen, Items.WHEAT, 1),
-					take(kitchen.level(), kitchen, Items.WHEAT, 1), take(kitchen.level(), kitchen, Items.WHEAT, 1)));
+				ServerLevel level = kitchen.level();
+				// Three wheat make no loaf now: they make dough, and two dough make one to bake.
+				check(!s.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, CraftingInput.of(3, 3, List.of(new ItemStack(Items.WHEAT),
+					new ItemStack(Items.WHEAT), new ItemStack(Items.WHEAT), ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY,
+					ItemStack.EMPTY, ItemStack.EMPTY)), level).isPresent(), "three wheat still craft bread");
+				ItemStack dough = craft(s, level, List.of(take(level, kitchen, Items.WHEAT, 1), take(level, kitchen, Items.WHEAT, 1),
+					take(level, kitchen, Items.WHEAT, 1), take(level, kitchen, Items.WATER_BUCKET, 1)));
+				ItemStack bread = cook(s, level, craft(s, level, List.of(dough.copyWithCount(1), dough.copyWithCount(1))), false);
 				player.setItemInHand(InteractionHand.MAIN_HAND, bread.copyWithCount(1));
 				check(click(player, kitchen.level(), kitchen.pass()) == InteractionResult.SUCCESS, "the bread was not taken");
 				check(arena(s).closesAt > 0 && state.over, "reaching the target did not win");
@@ -219,35 +228,42 @@ public final class KitchenRushPlays implements FabricClientGameTest {
 		return new Step("smelt", List.of(item));
 	}
 
-	private static final Step BREAD = craft("wheat", "wheat", "wheat");
+	/** Into a wok: the bucket that fills it first, then what goes in the pan. */
+	private static Step wok(String... items) {
+		return new Step("wok", List.of(items));
+	}
+
+	private static final Step DOUGH = craft("wheat", "wheat", "wheat", "water_bucket");
+
+	private static final Step BREAD_DOUGH = craft(OURS + "dough", OURS + "dough");
 	private static final Step ICE_CREAM = craft("bowl", "snowball", "snowball", "milk_bucket", "sugar");
 	private static final Step CAKE = craft("milk_bucket", "milk_bucket", "milk_bucket", "sugar", "egg", "sugar", "wheat", "wheat", "wheat");
 
 	private static final Map<String, List<Step>> HOW = Map.ofEntries(
-		Map.entry("vegetable_soup", List.of(craft("bowl", "carrot", "potato", "beetroot"))),
-		Map.entry("meat_stew", List.of(smoke("beef"), craft("bowl", OURS + "smoked_beef", "carrot", "potato"))),
-		Map.entry("potato_chowder", List.of(smelt("potato"), smelt("potato"), craft("bowl", "baked_potato", "baked_potato", "milk_bucket"))),
-		Map.entry("fish_chowder", List.of(smelt("cod"), smelt("potato"), craft("bowl", "cooked_cod", "baked_potato", "milk_bucket"))),
-		Map.entry("bread_pudding", List.of(BREAD, craft("bowl", "bread", "egg", "sugar"))),
+		Map.entry("vegetable_soup", List.of(wok("water_bucket", "carrot", "potato", "beetroot"))),
+		Map.entry("meat_stew", List.of(wok("water_bucket", "beef", "carrot", "potato"))),
+		Map.entry("potato_chowder", List.of(smelt("potato"), smelt("potato"), wok("milk_bucket", "baked_potato", "baked_potato"))),
+		Map.entry("fish_chowder", List.of(smelt("cod"), smelt("potato"), wok("milk_bucket", "cooked_cod", "baked_potato"))),
+		Map.entry("dumpling_soup", List.of(DOUGH, wok("water_bucket", OURS + "dough", "chicken", "carrot"))),
+		Map.entry("hardboiled_egg", List.of(wok("water_bucket", "egg"))),
 		Map.entry("fruit_salad", List.of(craft("bowl", "sweet_berries", "melon_slice", "apple"))),
 		Map.entry("ice_cream", List.of(ICE_CREAM)),
 		Map.entry("berry_ice_cream", List.of(ICE_CREAM, craft(OURS + "ice_cream", "sweet_berries"))),
 		Map.entry("melon_ice_cream", List.of(ICE_CREAM, craft(OURS + "ice_cream", "melon_slice"))),
-		Map.entry("cookie_ice_cream", List.of(craft("wheat", "cocoa_beans", "wheat"), ICE_CREAM, craft(OURS + "ice_cream", "cookie"))),
-		Map.entry("whole_sweet_berry_pie", List.of(craft("bucket", "sweet_berries", "sugar", "egg", "wheat"), smelt(OURS + "raw_sweet_berry_pie"))),
-		Map.entry("whole_pumpkin_pie", List.of(craft("bucket", "pumpkin", "sugar", "egg", "wheat"), smoke(OURS + "raw_pumpkin_pie"))),
-		Map.entry("whole_glow_berry_pie", List.of(craft("bucket", "glow_berries", "sugar", "egg", "wheat"), smelt(OURS + "raw_glow_berry_pie"))),
-		Map.entry("meat_sandwich", List.of(BREAD, smoke("porkchop"), craft("bread", OURS + "smoked_porkchop", "kelp"))),
+		Map.entry("cookie_ice_cream", List.of(DOUGH, craft(OURS + "dough", "cocoa_beans"), ICE_CREAM, craft(OURS + "ice_cream", "cookie"))),
+		Map.entry("whole_sweet_berry_pie", List.of(DOUGH, craft("bucket", "sweet_berries", "sugar", "egg", OURS + "dough"), smelt(OURS + "raw_sweet_berry_pie"))),
+		Map.entry("whole_pumpkin_pie", List.of(DOUGH, craft("bucket", "pumpkin", "sugar", "egg", OURS + "dough"), smoke(OURS + "raw_pumpkin_pie"))),
+		Map.entry("whole_glow_berry_pie", List.of(DOUGH, craft("bucket", "glow_berries", "sugar", "egg", OURS + "dough"), smelt(OURS + "raw_glow_berry_pie"))),
+		Map.entry("meat_sandwich", List.of(DOUGH, BREAD_DOUGH, smelt(OURS + "unbaked_bread"), smoke("porkchop"), craft("bread", OURS + "smoked_porkchop", "kelp"))),
 		Map.entry("sushi", List.of(craft("dried_kelp", "cod"))),
-		Map.entry("pretzel", List.of(craft("wheat", "wheat", "dried_kelp"))),
+		Map.entry("pretzel", List.of(DOUGH, craft(OURS + "dough", "dried_kelp"), smoke(OURS + "unbaked_pretzel"))),
 		Map.entry("caramel_apple", List.of(craft("apple", "sugar", "stick"))),
-		Map.entry("hardboiled_egg", List.of(smelt("egg"))),
 		Map.entry("smoked_chicken", List.of(smoke("chicken"))),
 		Map.entry("smoked_salmon", List.of(smoke("salmon"))),
 		Map.entry("smoked_cheese_bucket", List.of(smoke(OURS + "cheese_bucket"))),
 		Map.entry("chocolate_cake", List.of(CAKE, craft("cake", "cocoa_beans"))),
-		Map.entry("bread", List.of(BREAD)),
-		Map.entry("cookie", List.of(craft("wheat", "cocoa_beans", "wheat"))),
+		Map.entry("bread", List.of(DOUGH, BREAD_DOUGH, smelt(OURS + "unbaked_bread"))),
+		Map.entry("cookie", List.of(DOUGH, craft(OURS + "dough", "cocoa_beans"))),
 		Map.entry("baked_potato", List.of(smoke("potato"))),
 		Map.entry("pumpkin_pie", List.of(craft("pumpkin", "sugar", "egg"))),
 		Map.entry("beetroot_soup", List.of(craft("bowl", "beetroot", "beetroot", "beetroot", "beetroot", "beetroot", "beetroot"))),
@@ -262,12 +278,15 @@ public final class KitchenRushPlays implements FabricClientGameTest {
 	private static @Nullable String marksWrong(MinecraftServer server, ServerLevel level, Menu.Dish dish, List<Step> steps) {
 		List<Menu.Station> at = dish.at();
 		boolean crafted = steps.stream().anyMatch(step -> step.how().equals("craft"));
-		boolean cooked = steps.stream().anyMatch(step -> !step.how().equals("craft"));
+		boolean cooked = steps.stream().anyMatch(step -> step.how().equals("smelt") || step.how().equals("smoke"));
+		boolean wokked = steps.stream().anyMatch(step -> step.how().equals("wok"));
 		boolean fire = at.contains(Menu.Station.FIRE) || at.contains(Menu.Station.SMOKE);
 		if (crafted != at.contains(Menu.Station.GRID)) return crafted ? "has no grid mark, and it is crafted" : "has a grid mark, and it is never crafted";
 		if (cooked != fire) return cooked ? "has no fire mark, and it is cooked" : "has a fire mark, and it is never cooked";
+		if (wokked != at.contains(Menu.Station.WOK)) return wokked ? "has no wok mark, and it is made in a wok" : "has a wok mark, and no wok makes it";
 		Step last = steps.getLast();
 		if (last.how().equals("craft") != (at.getLast() == Menu.Station.GRID)) return "ends at " + at.getLast() + ", and its last step is " + last.how();
+		if (last.how().equals("wok") != (at.getLast() == Menu.Station.WOK)) return "ends at " + at.getLast() + ", and its last step is " + last.how();
 		if (at.contains(Menu.Station.SMOKE)) {
 			if (!last.how().equals("smoke")) return "says the smoker, and its last step is " + last.how();
 			if (smelted(server, level, last).is(dish.item())) return "says only the smoker will do, and the furnace makes it too";
@@ -309,7 +328,11 @@ public final class KitchenRushPlays implements FabricClientGameTest {
 						}
 						inputs.add(new ItemStack(item));
 					}
-					last = step.how().equals("craft") ? craft(server, level, inputs) : cook(server, level, inputs.getFirst(), step.how().equals("smoke"));
+					last = switch (step.how()) {
+						case "craft" -> craft(server, level, inputs);
+						case "wok" -> wokked(inputs);
+						default -> cook(server, level, inputs.getFirst(), step.how().equals("smoke"));
+					};
 					made.merge(last.getItem(), last.getCount(), Integer::sum);
 				}
 				if (!last.is(dish.item())) wrong.add(dish.name() + " came out as " + last);
@@ -320,6 +343,24 @@ public final class KitchenRushPlays implements FabricClientGameTest {
 			}
 		}
 		check(wrong.isEmpty(), "dishes the kitchen cannot make: " + wrong);
+	}
+
+	/**
+	 * What a wok filled from the first stack makes of the rest: one bowl of a soup, as a bowl ladles
+	 * it, or what its own rules make of a lane, as an egg boiled in water.
+	 */
+	private static ItemStack wokked(List<ItemStack> inputs) {
+		Wok.Liquid liquid = inputs.getFirst().is(Items.MILK_BUCKET) ? Wok.Liquid.MILK : inputs.getFirst().is(Items.WATER_BUCKET) ? Wok.Liquid.WATER : Wok.Liquid.NONE;
+		if (liquid == Wok.Liquid.NONE) throw new IllegalStateException("a wok filled from " + inputs.getFirst());
+		List<ItemStack> pan = new ArrayList<>(inputs.subList(1, inputs.size()));
+		if (pan.size() == 1) {
+			ItemStack own = Wok.makes(pan.getFirst(), liquid == Wok.Liquid.WATER);
+			if (own != null) return own;
+		}
+		while (pan.size() < WokBlockEntity.LANES) pan.add(ItemStack.EMPTY);
+		Soups.Soup soup = Soups.match(pan, liquid);
+		if (soup == null) throw new IllegalStateException("no soup is made of " + inputs);
+		return soup.dish().copy();
 	}
 
 	private static ItemStack craft(MinecraftServer server, ServerLevel level, List<ItemStack> grid) {

@@ -87,9 +87,13 @@ public class WokBlockEntity extends BaseContainerBlockEntity implements WorldlyC
 		boolean[] frying = new boolean[LANES];
 		ItemStack[] fried = new ItemStack[LANES];
 		boolean work = simmering != null;
-		if (servings == 0 && liquid == Wok.Liquid.NONE) {
+		// Dry, what a campfire cooks fries; in water with no soup on, what boils boils; nothing else.
+		boolean dry = servings == 0 && liquid == Wok.Liquid.NONE;
+		boolean boiling = boiling(simmering);
+		if (dry || boiling) {
 			for (int lane = 0; lane < LANES; lane++) {
-				fried[lane] = cook(level, lane);
+				if (Wok.boils(items.get(lane)) != boiling) continue;
+				fried[lane] = cook(level, lane, boiling);
 				frying[lane] = fried[lane] != null;
 				work |= frying[lane];
 			}
@@ -145,20 +149,31 @@ public class WokBlockEntity extends BaseContainerBlockEntity implements WorldlyC
 	}
 
 	/** What this lane would turn its next input into, if it has room for it; null when it would not. */
-	private @Nullable ItemStack cook(ServerLevel level, int lane) {
+	private @Nullable ItemStack cook(ServerLevel level, int lane, boolean water) {
 		ItemStack input = items.get(lane);
 		if (input.isEmpty()) return null;
-		SingleRecipeInput single = new SingleRecipeInput(input);
-		Optional<RecipeHolder<CampfireCookingRecipe>> recipe = recipes.get(lane).getRecipeFor(single, level);
-		if (recipe.isEmpty()) return null;
-		ItemStack result = recipe.get().value().assemble(single);
-		if (result.isEmpty()) return null;
+		ItemStack result;
+		int time;
+		ItemStack own = Wok.makes(input, water);
+		if (own != null) {
+			result = own;
+			time = Wok.OWN_TIME;
+		} else if (water) {
+			return null;
+		} else {
+			SingleRecipeInput single = new SingleRecipeInput(input);
+			Optional<RecipeHolder<CampfireCookingRecipe>> recipe = recipes.get(lane).getRecipeFor(single, level);
+			if (recipe.isEmpty()) return null;
+			result = recipe.get().value().assemble(single);
+			if (result.isEmpty()) return null;
+			time = Math.max(1, recipe.get().value().cookingTime() / Wok.FASTER_THAN_A_CAMPFIRE);
+		}
 		ItemStack out = items.get(FIRST_OUT + lane);
 		if (!out.isEmpty()) {
 			if (!ItemStack.isSameItemSameComponents(out, result)) return null;
 			if (out.getCount() + result.getCount() > Math.min(getMaxStackSize(), result.getMaxStackSize())) return null;
 		}
-		cookTotal[lane] = Math.max(1, recipe.get().value().cookingTime() / Wok.FASTER_THAN_A_CAMPFIRE);
+		cookTotal[lane] = time;
 		return result;
 	}
 
@@ -269,6 +284,15 @@ public class WokBlockEntity extends BaseContainerBlockEntity implements WorldlyC
 	Soups.@Nullable Soup simmering() {
 		if (servings > 0 || liquid == Wok.Liquid.NONE) return null;
 		return Soups.match(potEmpty() ? inputs() : pot, liquid);
+	}
+
+	/** Whether the pan is water with no soup on it: what boils boils, and comes out where fried food does. */
+	boolean boiling() {
+		return boiling(simmering());
+	}
+
+	private boolean boiling(Soups.@Nullable Soup simmering) {
+		return liquid == Wok.Liquid.WATER && servings == 0 && simmering == null && potEmpty();
 	}
 
 	private boolean potEmpty() {

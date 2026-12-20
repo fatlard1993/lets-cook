@@ -71,8 +71,9 @@ public final class Dishes {
 		savoury("meat_stew", 10, 0.8F, MobEffects.STRENGTH, 45);
 		savoury("potato_chowder", 8, 0.7F, MobEffects.RESISTANCE, 45);
 		savoury("fish_chowder", 8, 0.8F, MobEffects.WATER_BREATHING, 45);
+		// Chicken and dumplings: the one that sees you through being hit, a little.
+		savoury("dumpling_soup", 9, 0.8F, MobEffects.ABSORPTION, 45);
 
-		pudding("bread_pudding", 8, 0.6F);
 		pudding("fruit_salad", 6, 0.5F);
 
 		// The plain churn is the base the others are made from, so it is the plain one in every

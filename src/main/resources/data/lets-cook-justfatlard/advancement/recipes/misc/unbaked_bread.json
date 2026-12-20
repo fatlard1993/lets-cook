@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "lets-cook-justfatlard:unbaked_bread"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_dough": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lets-cook-justfatlard:dough"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_dough"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lets-cook-justfatlard:unbaked_bread"
+    ]
+  }
+}

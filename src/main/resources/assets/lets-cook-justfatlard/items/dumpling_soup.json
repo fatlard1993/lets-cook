@@ -10,27 +10,27 @@
           "threshold": 10,
           "model": {
             "type": "minecraft:model",
-            "model": "lets-cook-justfatlard:item/eating/bread_pudding_0"
+            "model": "lets-cook-justfatlard:item/eating/dumpling_soup_0"
           }
         },
         {
           "threshold": 20,
           "model": {
             "type": "minecraft:model",
-            "model": "lets-cook-justfatlard:item/eating/bread_pudding_1"
+            "model": "lets-cook-justfatlard:item/eating/dumpling_soup_1"
           }
         },
         {
           "threshold": 27,
           "model": {
             "type": "minecraft:model",
-            "model": "lets-cook-justfatlard:item/eating/bread_pudding_2"
+            "model": "lets-cook-justfatlard:item/eating/dumpling_soup_2"
           }
         }
       ],
       "fallback": {
         "type": "minecraft:model",
-        "model": "lets-cook-justfatlard:item/bread_pudding"
+        "model": "lets-cook-justfatlard:item/dumpling_soup"
       }
     },
     "on_false": {
@@ -42,27 +42,27 @@
           "when": "bites_1",
           "model": {
             "type": "minecraft:model",
-            "model": "lets-cook-justfatlard:item/eating/bread_pudding_0"
+            "model": "lets-cook-justfatlard:item/eating/dumpling_soup_0"
           }
         },
         {
           "when": "bites_2",
           "model": {
             "type": "minecraft:model",
-            "model": "lets-cook-justfatlard:item/eating/bread_pudding_1"
+            "model": "lets-cook-justfatlard:item/eating/dumpling_soup_1"
           }
         },
         {
           "when": "bites_3",
           "model": {
             "type": "minecraft:model",
-            "model": "lets-cook-justfatlard:item/eating/bread_pudding_2"
+            "model": "lets-cook-justfatlard:item/eating/dumpling_soup_2"
           }
         }
       ],
       "fallback": {
         "type": "minecraft:model",
-        "model": "lets-cook-justfatlard:item/bread_pudding"
+        "model": "lets-cook-justfatlard:item/dumpling_soup"
       }
     }
   }

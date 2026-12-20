@@ -47,11 +47,11 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
-    "has_wheat": {
+    "has_dough": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:wheat"
+            "items": "lets-cook-justfatlard:dough"
           }
         ]
       },
@@ -65,7 +65,7 @@
       "has_pumpkin",
       "has_sugar",
       "has_eggs",
-      "has_wheat"
+      "has_dough"
     ]
   ],
   "rewards": {
