@@ -6,9 +6,9 @@ With [PvP Dimensions](https://github.com/fatlard1993/pvp-dimensions) on the serv
 
 ## Your kitchen
 
-Everyone arrives in a kitchen put up on the arena's ground. Along the back wall are four pantries, two smokers, two furnaces and a crafting table, with three more crafting tables in an island in the middle. A counter runs along the front with the pass in it, a barrel, and the chef stands on the far side.
+Everyone arrives in a kitchen put up on the arena's ground. Along the back wall are four pantries, each two ice boxes high, two smokers, two furnaces and a crafting table, with three more crafting tables in an island in the middle. A counter runs along the front with the pass in it, a barrel, and the chef stands on the far side.
 
-**The pantries never run out.** Every second each chest is topped back up to what it was stocked with: meat and fish, eggs, milk and buckets of cheese, sugar and snowballs, the garden's vegetables and fruit, kelp, cocoa, bowls, wheat and sticks. Anything you leave in a chest stays where you put it. The smokers and furnaces are kept in logs, so you never have to feed a fire.
+**The pantries never run out.** Every second each ice box is topped back up to what it was stocked with, its ice too: meat and fish, eggs, milk and buckets of cheese, sugar and snowballs, the garden's vegetables and fruit, kelp, cocoa, bowls, wheat and sticks. Anything you leave in a box stays where you put it. Every smoker and furnace has a pantry against it, so its screen opens with that pantry's pages beside it. The smokers and furnaces are kept in logs, so you never have to feed a fire.
 
 ## Orders
 

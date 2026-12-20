@@ -140,7 +140,7 @@ public final class KitchenRush implements ArenaGame {
 		BlockPos stand = kitchen.stand();
 		player.teleportTo(run.level(), stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5, Set.of(), 180F, 0F, true);
 		GameRun.Guide chef = chef(run, state, key(run, player));
-		if (chef != null) chef.say(player, "Welcome to the kitchen. I'll call the orders, you cook them. The chests along the back wall never run out, and the fires are kept lit."
+		if (chef != null) chef.say(player, "Welcome to the kitchen. I'll call the orders, you cook them. The ice boxes along the back wall never run out, and the fires are kept lit."
 			+ " Hand each dish in at the barrel on the counter, or give it to me. Click me any time to see what's open, or to ask how something's made.");
 		save(run, state);
 	}

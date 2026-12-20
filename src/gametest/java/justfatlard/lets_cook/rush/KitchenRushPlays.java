@@ -149,7 +149,7 @@ public final class KitchenRushPlays implements FabricClientGameTest {
 			// The pantry tops itself back up.
 			server.waitFor(s -> {
 				Kitchen kitchen = kitchen(s);
-				return ((Container) kitchen.level().getBlockEntity(kitchen.pantries().get(2))).getItem(0).getCount() == 64;
+				return ((Container) kitchen.level().getBlockEntity(kitchen.pantries().get(4))).getItem(0).getCount() == 64;
 			}, 60);
 
 			// The chicken comes off the smoker smoked, and finishes the order.
