@@ -128,14 +128,16 @@ public final class KitchenRush implements ArenaGame {
 	public void begin(GameRun run) {
 		states.remove(run.id());
 		run.data().remove(SAVED);
-		state(run);
+		State state = state(run);
+		state.teams = run.teams() > 0;
+		for (int key = 0; key < Math.max(1, run.teams()); key++) if (kitchen(run, state, key) == null) return;
+		save(run, state);
 	}
 
 	@Override
 	public void joined(GameRun run, ServerPlayer player) {
 		State state = state(run);
-		if (run.team(player) >= 0) state.teams = true;
-		Kitchen kitchen = kitchen(run, state, player);
+		Kitchen kitchen = kitchen(run, state, key(run, player));
 		if (kitchen == null) return;
 		BlockPos stand = kitchen.stand();
 		player.teleportTo(run.level(), stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5, Set.of(), 180F, 0F, true);
@@ -235,14 +237,14 @@ public final class KitchenRush implements ArenaGame {
 		return Math.max(0, run.team(player));
 	}
 
-	/** This player's kitchen, put up the first time anyone of theirs arrives: in the middle, or for a team near where it was set down. */
-	private @Nullable Kitchen kitchen(GameRun run, State state, ServerPlayer player) {
-		int key = key(run, player);
+	/** A kitchen, put up as the rush begins: in the middle, or for a team on its own ground. */
+	private @Nullable Kitchen kitchen(GameRun run, State state, int key) {
 		BlockPos origin = state.kitchens.get(key);
 		if (origin != null) return new Kitchen(run.level(), origin);
 		BlockPos corner = run.at(0, 0, 0);
-		int east = state.teams ? player.getBlockX() - corner.getX() : run.width() / 2;
-		int south = state.teams ? player.getBlockZ() - corner.getZ() : run.width() / 2;
+		BlockPos start = state.teams ? run.start(key) : null;
+		int east = start != null ? start.getX() - corner.getX() : run.width() / 2;
+		int south = start != null ? start.getZ() - corner.getZ() : run.width() / 2;
 		BlockPos middle = run.place("kitchen_" + key, east, south, Kitchen.REACH, Kitchen.HEADROOM, true);
 		if (middle == null) {
 			run.end("There's no room on this ground for another kitchen. A bigger arena will fit one.");

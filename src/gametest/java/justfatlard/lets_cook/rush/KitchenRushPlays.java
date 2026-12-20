@@ -197,6 +197,32 @@ public final class KitchenRushPlays implements FabricClientGameTest {
 				check(click(player, kitchen.level(), kitchen.pass()) == InteractionResult.SUCCESS, "the bread was not taken");
 				check(arena(s).closesAt > 0 && state.over, "reaching the target did not win");
 			});
+			server.waitFor(s -> arena(s) == null, 1200);
+
+			// In two teams, both kitchens are up as the rush begins, though nobody is on the second team.
+			server.runOnServer(s -> {
+				Preset preset = Games.kind(game());
+				preset.waitingRoom = false;
+				preset.mode = Preset.Mode.TEAMS;
+				preset.teams = 2;
+				Arenas.Pending pending = Arenas.start(s, connection.getServerPlayer(), "kitchen-rush-teams", preset,
+					new Arenas.Start(Arenas.Invite.NOBODY, List.of(), false, true), complaint -> {
+						throw new AssertionError("the arena would not start: " + complaint);
+					});
+				check(pending != null, "no arena");
+			});
+			server.waitFor(s -> arena(s) != null && arena(s).phase == Arena.Phase.LIVE && state(s) != null
+				&& connection.getServerPlayer().level().dimension().equals(arena(s).dimension), 2400);
+			server.runOnServer(s -> {
+				KitchenRush.State state = state(s);
+				check(state.kitchens.containsKey(0) && state.kitchens.containsKey(1), "the kitchens up as two teams began: " + state.kitchens.keySet());
+				check(state.kitchens.get(0).distManhattan(state.kitchens.get(1)) > 2 * Kitchen.REACH, "the two kitchens overlap: " + state.kitchens);
+				int team = arena(s).member(connection.getServerPlayer().getUUID()).team;
+				Kitchen mine = new Kitchen(Arenas.level(s, arena(s)), state.kitchens.get(team));
+				check(connection.getServerPlayer().blockPosition().distManhattan(mine.stand()) <= 1, "the cook was not set down in their team's kitchen");
+				Arenas.end(s, arena(s), "the test is done");
+			});
+			server.waitFor(s -> arena(s) == null, 400);
 		}
 		System.out.println("[lets-cook test] PASSED KitchenRushPlays");
 	}
