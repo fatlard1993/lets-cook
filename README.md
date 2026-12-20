@@ -28,6 +28,8 @@ Most of it needs no new station: the smoker, the furnace, the campfire, the barr
 
 With [PvP Dimensions](https://github.com/fatlard1993/pvp-dimensions) installed, an admin can start a game of it: a chef calls out orders from the menu here, and you cook them in a kitchen of pantries that never run out, served at the pass before they go cold. Together against a points target, or team against team.
 
+PvP Dimensions' **Guess who** game can draw a cheese wheel or a chocolate cake from here as one of its suspects, too.
+
 ## Learn more
 
 - [Smoking](docs/smoking.md): what a smoker burns, how long each wood lasts, and what smoking does to meat.
