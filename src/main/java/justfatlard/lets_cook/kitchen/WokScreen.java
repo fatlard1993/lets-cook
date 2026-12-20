@@ -49,7 +49,7 @@ final class WokScreen {
 		Gauge flame = Gauge.flame("flame", left + 46, 55, "furnace");
 		Gauge arrow = Gauge.arrow("arrow", left + 76, 26, "furnace");
 
-		ScreenBuilder screen = new ScreenBuilder(TYPE).id(TYPE + ":" + player.getUUID())
+		ScreenBuilder screen = new ScreenBuilder(TYPE)
 			.size(left + W, H).title("Wok").pauseGame(false).container(slots, true);
 		if (shelf != null) Shelf.draw(screen, 0, 0, WokBlockEntity.SIZE, shelf);
 		screen.panel("bg", left, 0, W, H, Map.of("border", "beveled"));

@@ -29,7 +29,7 @@ final class IceBoxScreen {
 		if (player.level().getBlockEntity(pos) instanceof BaseContainerBlockEntity box && !box.canOpen(player)) return;
 
 		Shelf shelf = new Shelf(player.level(), () -> IceBoxes.joined(player.level(), List.of(pos)), pos);
-		ScreenBuilder screen = new ScreenBuilder(TYPE).id(TYPE + ":" + player.getUUID())
+		ScreenBuilder screen = new ScreenBuilder(TYPE)
 			.size(W, H).title("Ice Box").pauseGame(false).container(IceBoxBlockEntity.SIZE, true);
 		screen.panel("bg", 0, 0, W, H, Map.of("border", "beveled"));
 		screen.text("title", 8, 6, Map.of("text", "Ice Box", "color", Screens.LABEL));

@@ -74,7 +74,7 @@ final class FurnaceScreen {
 		Gauge arrow = Gauge.arrow("arrow", LEFT + 79, 34, station);
 		String title = station.equals("furnace") ? "Furnace" : "Smoker";
 
-		ScreenBuilder screen = new ScreenBuilder(TYPE).id(TYPE + ":" + player.getUUID())
+		ScreenBuilder screen = new ScreenBuilder(TYPE)
 			.size(W, H).title(title).pauseGame(false).container(SLOTS + IceBoxBlockEntity.SIZE, true);
 		Shelf.draw(screen, 0, 0, SLOTS, shelf);
 		screen.sprite("bg", LEFT, 0, 176, H, Screens.cut("minecraft:textures/gui/container/" + station + ".png", 256, 256, 0, 0));
