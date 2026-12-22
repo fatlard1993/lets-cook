@@ -10,11 +10,9 @@
           "name": "lets-cook-justfatlard:wok"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ],
   "random_sequence": "lets-cook-justfatlard:blocks/wok"
