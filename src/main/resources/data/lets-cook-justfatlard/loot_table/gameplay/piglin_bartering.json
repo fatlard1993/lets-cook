@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:barter",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.02
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "lets-cook-justfatlard:nether_chili"
+        }
+      ]
+    }
+  ]
+}

@@ -39,10 +39,11 @@ The whole menu in one place. Every food in the grid is shapeless, so the ingredi
 
 A bowl of something is among the curios he may bring, first in his list, for 2 emeralds: berry, melon, glow berry or cookie ice cream, or a Nether Chili.
 
-**Given and stolen**
+**Given, stolen and bartered**
 
 - A cat brings home a Smoked Whitefish with about one of its morning gifts in seventeen.
 - A butcher adds a tray of Meat Stew, three bowls, to about one in ten of the gifts he throws a hero of the village.
+- A piglin adds a Nether Chili to about one barter in fifty.
 
 **Kitchenware, in the grid**
 
