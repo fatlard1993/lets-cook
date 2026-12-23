@@ -39,6 +39,10 @@ The whole menu in one place. Every food in the grid is shapeless, so the ingredi
 
 A bowl of something is among the curios he may bring, first in his list, for 2 emeralds: berry, melon, glow berry or cookie ice cream, or a Nether Chili.
 
+**From a cat**
+
+- A cat brings home a Smoked Whitefish with about one of its morning gifts in seventeen.
+
 **Kitchenware, in the grid**
 
 | Makes | Shape |

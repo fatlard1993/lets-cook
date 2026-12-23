@@ -41,6 +41,7 @@ public class Main implements ModInitializer {
 		Snacks.register();
 		Pies.register();
 		Drinks.register();
+		Finds.register();
 		RockCandy.register();
 		justfatlard.lets_cook.kitchen.Kitchenware.register();
 
