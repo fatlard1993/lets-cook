@@ -35,6 +35,10 @@ The whole menu in one place. Every food in the grid is shapeless, so the ingredi
 
 "Any cooked or smoked meat" is fatty red meat, lean red meat, white meat, poultry or rabbit, cooked or smoked, remembering that the smoked ones are Smoked Small Game rather than Smoked Rabbit. "Any cooked or smoked fish" is cooked cod or salmon, or Smoked Whitefish or Smoked Oily Fish.
 
+**From a wandering trader**
+
+A bowl of something is among the curios he may bring, first in his list, for 2 emeralds: berry, melon, glow berry or cookie ice cream, or a Nether Chili.
+
 **Kitchenware, in the grid**
 
 | Makes | Shape |

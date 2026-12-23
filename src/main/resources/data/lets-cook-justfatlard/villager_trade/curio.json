@@ -1,0 +1,27 @@
+{
+  "wants": { "id": "minecraft:emerald", "count": 2 },
+  "gives": { "id": "lets-cook-justfatlard:glow_ice_cream" },
+  "given_item_modifier": [
+    {
+      "type": "minecraft:set_item",
+      "condition": { "type": "minecraft:random_chance", "chance": 0.5 },
+      "item": "lets-cook-justfatlard:melon_ice_cream"
+    },
+    {
+      "type": "minecraft:set_item",
+      "condition": { "type": "minecraft:random_chance", "chance": 0.3333 },
+      "item": "lets-cook-justfatlard:cookie_ice_cream"
+    },
+    {
+      "type": "minecraft:set_item",
+      "condition": { "type": "minecraft:random_chance", "chance": 0.25 },
+      "item": "lets-cook-justfatlard:berry_ice_cream"
+    },
+    {
+      "type": "minecraft:set_item",
+      "condition": { "type": "minecraft:random_chance", "chance": 0.2 },
+      "item": "lets-cook-justfatlard:nether_chili"
+    }
+  ],
+  "max_uses": 2
+}

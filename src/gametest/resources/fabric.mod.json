@@ -19,7 +19,8 @@
 			"justfatlard.lets_cook.gametest.SmokehouseInVillages",
 			"justfatlard.lets_cook.gametest.SmokehouseShowcase",
 			"justfatlard.lets_cook.gametest.KitchenwareWorks",
-			"justfatlard.lets_cook.rush.KitchenRushPlays"
+			"justfatlard.lets_cook.rush.KitchenRushPlays",
+			"justfatlard.lets_cook.gametest.TraderCurio"
 		]
 	},
 	"depends": {
