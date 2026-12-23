@@ -21,7 +21,8 @@
 			"justfatlard.lets_cook.gametest.KitchenwareWorks",
 			"justfatlard.lets_cook.rush.KitchenRushPlays",
 			"justfatlard.lets_cook.gametest.TraderCurio",
-			"justfatlard.lets_cook.gametest.CatBringsFish"
+			"justfatlard.lets_cook.gametest.CatBringsFish",
+			"justfatlard.lets_cook.gametest.ButcherGivesStew"
 		]
 	},
 	"depends": {

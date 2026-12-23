@@ -12,14 +12,14 @@ import net.minecraft.world.level.storage.loot.entries.NestedLootTable;
 import java.util.Set;
 
 /**
- * Fish a cat has stolen. Each of the game's tables here rolls this mod's table of the same path besides its own, so the
+ * Fish a cat has stolen, and a butcher's stew for a hero. Each of the game's tables here rolls this mod's table of the same path besides its own, so the
  * odds are data, and the game's own gift comes as often as it did. A table a data pack has rewritten is
  * left as its author wrote it.
  */
 final class Finds {
 	private Finds() {}
 
-	private static final Set<ResourceKey<LootTable>> TABLES = Set.of(BuiltInLootTables.CAT_MORNING_GIFT);
+	private static final Set<ResourceKey<LootTable>> TABLES = Set.of(BuiltInLootTables.CAT_MORNING_GIFT, BuiltInLootTables.BUTCHER_GIFT);
 
 	static void register() {
 		LootTableEvents.MODIFY.register((key, table, source, registries) -> {
