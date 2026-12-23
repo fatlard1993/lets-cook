@@ -5,6 +5,9 @@
   ],
   "group": "Food and farming",
   "versions": {
+    "1.8.3": [
+      "A wok or ice box a creeper blows up is sometimes lost, as most blocks are, where it always dropped."
+    ],
     "1.8.2": [
       "Every kitchen is put up as the rush begins, a team's on its own ground."
     ],
