@@ -5,6 +5,9 @@
   ],
   "group": "Food and farming",
   "versions": {
+    "1.8.4": [
+      "A wandering trader may bring a bowl of ice cream or nether chili, first in his list, for 2 emeralds."
+    ],
     "1.8.3": [
       "A wok or ice box a creeper blows up is sometimes lost, as most blocks are, where it always dropped."
     ],
