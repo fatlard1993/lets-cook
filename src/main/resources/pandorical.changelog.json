@@ -5,6 +5,11 @@
   ],
   "group": "Food and farming",
   "versions": {
+    "1.8.5": [
+      "A cat brings home a smoked whitefish now and then, about one morning gift in seventeen.",
+      "A butcher gives a hero of the village a tray of three meat stews now and then.",
+      "A piglin barters a nether chili now and then, about one barter in fifty."
+    ],
     "1.8.4": [
       "A wandering trader may bring a bowl of ice cream or nether chili, first in his list, for 2 emeralds."
     ],
