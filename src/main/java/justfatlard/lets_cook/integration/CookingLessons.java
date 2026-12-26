@@ -78,20 +78,20 @@ public final class CookingLessons {
 			lessons(),
 			new LessonApi.Openings(
 				LessonApi.lines(
-					"{former} is gone. They had you part-way through and a half-taught cook is worse fed than an untaught one. ",
-					"You were learning off {former}, weren't you. I'd not have said a word while they were at the block. Since they aren't: ",
-					"*at the block* {former}'s student. I know about where they had got you. "),
+					"{former} died, I'm afraid. I'll teach you the rest. ",
+					"You were learning from {former}, weren't you? I can take over from here. ",
+					"You're {former}'s student! I know what they'd taught you, so let's carry on. "),
 				LessonApi.lines(
-					"There's another when you want it. Nothing here spoils waiting.",
-					"*nods at the smoker* Next one whenever. It'll keep, which is rather the subject.",
-					"One more when you've time. No rush. Everything I teach takes the time it takes."),
+					"I've got another cooking lesson for you, whenever you like!",
+					"Are you ready for your next lesson? Ask me for work.",
+					"I've thought of something else to teach you about cooking!"),
 				LessonApi.lines(
-					"{former} is gone. Their smoker is still out the back and nobody has lit it.",
-					"You'll have heard about {former}. They were teaching you what the smoker is for, weren't they."),
+					"{former} died. Nobody's lit their smoker since.",
+					"Did you hear about {former}? They were teaching you to cook, weren't they? I'm so sorry."),
 				LessonApi.lines(
-					"*sees what you're carrying* You keep smoked and cooked in separate stacks. Somebody taught you that.",
-					"You've not once asked me why your coal won't light the smoker. That means you know.",
-					"{mentor} taught you, didn't they. They always start people on the firebox.")),
+					"You know how to cook! Somebody taught you well.",
+					"You use wood in your smoker, and not coal. You've had lessons!",
+					"{mentor} taught you, didn't they? They're a very good cook.")),
 			new LessonApi.Hooks() {
 				/**
 				 * A butcher hands things over. The barrel lesson is the one that
@@ -107,9 +107,8 @@ public final class CookingLessons {
 				@Override
 				public void onGraduate(ServerPlayer player, ServerLevel world, LessonApi.Teacher teacher) {
 					teacher.give(new ItemStack(Items.SMOKER));
-					teacher.says("Take a smoker of your own. Mine has been going since before you could reach the block.");
-					teacher.laterInTheVillage("There is woodsmoke coming off somebody's back garden at an odd hour, "
-						+ "and it does not smell like anyone's dinner. It smells like next week's.", 0);
+					teacher.says("Here's a smoker of your own. You've learned everything I know!");
+					teacher.laterInTheVillage("Somebody's been cooking all day, and it smells so good! I'm hungry now.", 0);
 				}
 			}));
 	}
@@ -117,73 +116,52 @@ public final class CookingLessons {
 	private static List<LessonApi.Lesson> lessons() {
 		return List.of(
 			new LessonApi.Lesson(
-				"You have been using the smoker as a fast furnace, which is what everyone does and what it is not. "
-					+ "Bring me something smoked. Anything that was an animal. And when your coal will not light it, do not come "
-					+ "and tell me it is broken.",
-				"bring {name} something smoked",
-				"Wood. Only wood. Coal will not light a smoker any more.",
-				"*takes it* Good. Now the thing you found out the hard way: that firebox takes wood and nothing else. "
-					+ "Not coal, not charcoal, not planks. Logs.",
-				"It goes by what a log is rather than by a list, so somebody else's tree works the day they add it. "
-					+ "And it is not an inconvenience I invented. Smoke is the whole trick, and you do not get smoke off a rock.",
-				Items.SMOKER, CookingLessons::isSmoked, 6),
+				"Would you smoke some meat for me? Put any raw meat or fish in a smoker. You'll need wood to light it, because coal doesn't work any more!",
+				"bring {name} one smoked meat or fish. Light the smoker with any wood except spruce",
+				"A smoker only burns wood. Coal won't light it!",
+				"That smells lovely! A smoker burns any wood except spruce. Spruce is too sticky, and it spoils the taste. Coal and charcoal won't work at all.",
+				"Logs burn for longest. Planks work too, but you'll need more of them.",
+				null, CookingLessons::isSmoked, 6),
 
 			new LessonApi.Lesson(
-				"Now four more, and eat one before you bring me the rest. On a full stomach. I want you to try it and find "
-					+ "out you can, because nobody believes me when I say it first.",
-				"bring {name} four smoked things, and eat one on a full stomach",
-				"Smoked meat goes down on a full stomach. Cooked does not.",
-				"*counts them* You ate one full, then. That is the whole of why the smoker is worth walking to. "
-					+ "Smoking puts two more on the bar than cooking the same thing, which is a bite, not a fortune.",
-				"The two points are not the point. Anything can be a bigger number. Being able to eat when you are already "
-					+ "full is a different thing to reach for, and it is the only food here that will let you.",
+				"Smoke five of the same meat for me. Eat one when you're already full, just to see! Then bring me the other four.",
+				"bring {name} 4 of the same smoked meat or fish",
+				"You can eat smoked meat even when you're full!",
+				"Did you try one? You can eat smoked meat even when you're full! You can't do that with cooked meat.",
+				"It fills you up a little more than cooked meat, too. It's good to eat just before a fight.",
 				null, atLeast(CookingLessons::isSmoked, 4), 6),
 
 			new LessonApi.Lesson(
-				"A bowl now. Meat stew: a meat, raw will do, a carrot and a potato in a wok of water, ladled into a bowl. Make it, do not eat it, "
-					+ "and pay attention to yourself for the minute after you do.",
-				"bring {name} a meat stew",
-				"Strength, forty-five seconds. The meat in it told you that.",
-				"*sets it aside* Strength. Three quarters of a minute of it. And you could have guessed, which is the design: "
-					+ "the effect is always the one the ingredients would have implied.",
-				"Carrot, potato and beetroot gives you night vision, because of the carrot. Two baked potatoes and milk gives "
-					+ "resistance, because it is the heaviest thing in a bowl. Fish and milk gives you water breathing. "
-					+ "Nobody has to memorise a table. You already know it.",
+				"Now we'll make a stew! Put any meat, a carrot and a potato in a wok of water. When it's done, scoop it up with a bowl and bring it to me.",
+				"bring {name} a meat stew: cook a meat, a carrot and a potato in a wok of water, and scoop it up with a bowl",
+				"Meat stew makes you stronger for 45 seconds.",
+				"That looks delicious! Meat stew makes you stronger for 45 seconds, so eat it before you fight.",
+				"Other soups help you too. Carrot, potato and beetroot lets you see in the dark. Fish and milk lets you breathe under water. Two baked potatoes and milk make you harder to hurt.",
 				null, stack -> is(stack, "meat_stew"), 8),
 
 			new LessonApi.Lesson(
-				"Something sweet. A pudding, any of them. And you are going to eat this one full as well, and this time you "
-					+ "will not be surprised.",
-				"bring {name} a pudding",
-				"There is always room for pudding. That is a rule here, not a joke.",
-				"There is always room for pudding. Every sweet thing on my board goes down on a full bar, "
-					+ "the same as the smoked meat does.",
-				"Which is worth more than it sounds. You are full, you are about to go somewhere unpleasant, and a full bar "
-					+ "is not a topped-up bar. A pudding is how you go in with the saturation you actually wanted.",
-				Items.BOWL, CookingLessons::isPudding, 8),
+				"Let's make a pudding! Would you bring me a fruit salad, a caramel apple, or any ice cream?",
+				"bring {name} a fruit salad, a caramel apple or an ice cream",
+				"You can always eat pudding, even when you're full!",
+				"There's always room for pudding! You can eat sweet things even when you're full, just like smoked meat.",
+				"So if you're going somewhere dangerous, have a pudding first. You'll stay full for longer.",
+				null, CookingLessons::isPudding, 8),
 
 			new LessonApi.Lesson(
-				"Here is a barrel. Put a bucket of milk in it, put the barrel somewhere underground and properly dark, "
-					+ "and leave it a full day. Bring me what you find.",
-				"bring {name} a bucket of cheese",
-				"Dark, underground, one full day. The barrel does the rest.",
-				"*takes the bucket* A day, in the dark. Light of seven or less, which is darker than most people's idea of a "
-					+ "cellar. Get that wrong and you come back to milk and blame the barrel.",
-				"And it is not ticking away in there. It writes the day down on the bucket and works out the answer when you "
-					+ "next open the lid, so nothing has to stay loaded and you can leave it a season. Same rule makes beer and "
-					+ "wine. One cellar, three trades.",
-				Items.MILK_BUCKET, stack -> is(stack, "cheese_bucket"), 10),
+				"We're going to make cheese! Put a bucket of milk in the barrel I gave you. Then put the barrel somewhere dark under the ground, and leave it for one whole day.",
+				"bring {name} a bucket of cheese: leave a bucket of milk in a barrel, in the dark under the ground, for one whole day",
+				"Milk turns into cheese in a dark barrel under the ground.",
+				"You did it! It has to be under the ground, and it has to be dark. The light must be 7 or less. If there's a torch beside the barrel, you'll only get milk!",
+				"You don't have to stay with it. You can go away and come back, and it'll still be ready. You can make beer and wine in a barrel like that, too.",
+				null, stack -> is(stack, "cheese_bucket"), 10),
 
 			new LessonApi.Lesson(
-				"Last one, and it is the strangest thing I know. Crimson fungus, warped fungus and a nether wart in a bowl. "
-					+ "That is the chili. Do not eat it. Put the whole bowl in a furnace and bring me what comes out.",
-				"bring {name} a nether loaf",
-				"The chili poisons you. Cooking it is the point of it.",
-				"*looks the loaf over* There. The chili is a dish that makes you ill, which sounds like a mistake until you "
-					+ "notice it is the only dish here worth cooking twice. That is the joke and the recipe at once.",
-				"And look what you are holding. No bowl. The bowl went in the furnace with it, so this is the one thing off "
-					+ "my board that hands you nothing back and stacks to sixty-four for it. Forty-five seconds of not minding "
-					+ "fire, out of a thing made entirely of the place that is on fire.",
+				"This is my last lesson, and it's a strange one! Put a crimson fungus, a warped fungus and a nether wart in a wok of water, and scoop it up with a bowl. "
+					+ "That's nether chili. Don't eat it, it's poisonous! Cook the whole bowl in a furnace, and bring me what comes out.",
+				"bring {name} a nether loaf: make nether chili in a wok of water, with a crimson fungus, a warped fungus and a nether wart, and then cook it in a furnace",
+				"Nether chili's poisonous, but a nether loaf is safe!",
+				"That's it! Nether chili makes you ill, but when you cook it again, it turns into a loaf, and that's safe to eat.",
+				"When you eat a nether loaf, fire can't hurt you for 45 seconds. Take some with you when you go to the Nether!",
 				null, stack -> is(stack, "nether_loaf"), 12));
 	}
 }
