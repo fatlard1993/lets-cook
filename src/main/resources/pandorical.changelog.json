@@ -5,6 +5,9 @@
   ],
   "group": "Food and farming",
   "versions": {
+    "1.8.6": [
+      "The butcher's cooking lessons say exactly what to make and how, in plain words."
+    ],
     "1.8.5": [
       "A cat brings home a smoked whitefish now and then, about one morning gift in seventeen.",
       "A butcher gives a hero of the village a tray of three meat stews now and then.",
