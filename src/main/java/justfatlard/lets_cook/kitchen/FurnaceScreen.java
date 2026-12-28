@@ -2,7 +2,6 @@ package justfatlard.lets_cook.kitchen;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import justfatlard.lets_cook.Main;
 import justfatlard.lets_cook.mixin.FurnaceDataAccessor;
 import justfatlard.pandorical.api.ComponentType;
@@ -106,7 +105,7 @@ final class FurnaceScreen {
 				return List.of(flame.at(lit(data)), arrow.at(cooked(data)));
 			}
 		};
-		PandoricalApi.screens().openContainer(player, screen.build(), container, Set.of());
+		container.open(player, screen.build());
 		Screens.opened(player, open);
 	}
 

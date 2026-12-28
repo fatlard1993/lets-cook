@@ -2,7 +2,6 @@ package justfatlard.lets_cook.kitchen;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import justfatlard.lets_cook.Main;
@@ -103,7 +102,7 @@ final class BenchScreen {
 				return List.of();
 			}
 		};
-		PandoricalApi.screens().openContainer(player, screen.build(), new WithShelf(bench, shelf, slot -> {}), Set.of());
+		new WithShelf(bench, shelf, slot -> {}).open(player, screen.build());
 		// Only now: opening closes the table the player had open, which clears whatever bench is under their name.
 		benches.put(player.getUUID(), bench);
 		Screens.opened(player, open);

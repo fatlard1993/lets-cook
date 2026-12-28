@@ -12,7 +12,6 @@ import justfatlard.pandorical.protocol.ComponentUpdate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
@@ -44,7 +43,6 @@ final class WokScreen {
 		Shelf shelf = boxes.isEmpty() ? null : new Shelf(level, () -> IceBoxes.touching(level, pos), boxes.getFirst());
 		int left = shelf == null ? 0 : Shelf.WIDTH + 4;
 		int slots = WokBlockEntity.SIZE + (shelf == null ? 0 : IceBoxBlockEntity.SIZE);
-		Container container = shelf == null ? wok : new WithShelf(wok, shelf, slot -> {});
 
 		Gauge flame = Gauge.flame("flame", left + 46, 55, "furnace");
 		Gauge arrow = Gauge.arrow("arrow", left + 76, 26, "furnace");
@@ -96,7 +94,8 @@ final class WokScreen {
 				return updates;
 			}
 		};
-		PandoricalApi.screens().openContainer(player, screen.build(), container, Set.of());
+		if (shelf == null) PandoricalApi.screens().openContainer(player, screen.build(), wok, Set.of());
+		else new WithShelf(wok, shelf, slot -> {}).open(player, screen.build());
 		Screens.opened(player, open);
 	}
 

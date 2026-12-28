@@ -1,6 +1,11 @@
 package justfatlard.lets_cook.kitchen;
 
+import java.util.Set;
 import java.util.function.IntConsumer;
+import justfatlard.pandorical.api.PandoricalApi;
+import justfatlard.pandorical.protocol.OpenScreenS2C;
+import justfatlard.pandorical.screen.PandoricalMenu;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -8,9 +13,10 @@ import net.minecraft.world.item.ItemStack;
 /**
  * A station's own slots and an ice box page after them, as one container for one screen.
  *
- * <p>A screen's slots share one stack limit, and the station's is the one kept: a furnace trims
- * anything it is handed down to its own, so a limit any higher would lose the rest. With Stackz,
- * that means a page seen from beside a furnace tops up to a furnace's stack, not a box's.
+ * <p>A container has one stack limit for all its slots, and the station's is the one given: a
+ * furnace trims anything it is handed down to its own, so a limit any higher would lose the rest.
+ * The page's slots are given the box's own in {@link #open}, so what came out of a deep stack
+ * goes back into it.
  */
 final class WithShelf implements Container {
 	private final Container station;
@@ -22,6 +28,22 @@ final class WithShelf implements Container {
 		this.station = station;
 		this.shelf = shelf;
 		this.changed = changed;
+	}
+
+	/** The screen on this container, each slot holding as much as what is behind it does. */
+	void open(ServerPlayer player, OpenScreenS2C screen) {
+		PandoricalApi.screens().openContainer(player, screen, this, Set.of());
+		if (!(player.containerMenu instanceof PandoricalMenu menu)) return;
+		for (int slot = station.getContainerSize(); slot < getContainerSize(); slot++) {
+			PandoricalMenu.PandoricalSlot deep = new PandoricalMenu.PandoricalSlot(this, slot, -1000, -1000, true) {
+				@Override
+				public int getMaxStackSize() {
+					return shelf.getMaxStackSize();
+				}
+			};
+			deep.index = slot;
+			menu.slots.set(slot, deep);
+		}
 	}
 
 	private boolean ours(int slot) {
