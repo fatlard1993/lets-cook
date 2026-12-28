@@ -28,11 +28,13 @@ from io import BytesIO
 
 from PIL import Image, ImageDraw
 
-from generate_models import SMOKED
+from generate_models import FILLETED, SMOKED, VANILLA
 
 HERE = pathlib.Path(__file__).parent
 OUT = HERE / "src/main/resources/assets/lets-cook-justfatlard/textures/item"
 EATING = OUT / "eating"
+# Beside this checkout, as the suite keeps its mods.
+FILLETS = HERE.parent / "minedew-fishing/src/main/resources/assets/minedew-fishing/textures/item"
 
 DEFAULT_JAR_GLOB = (
     ".gradle/caches/fabric-loom/minecraftMaven/net/minecraft/"
@@ -862,11 +864,34 @@ BITTEN = {
     "pretzel": None,
     "hardboiled_egg": None,
     # Never the stick: you are holding it.
-    "caramel_apple": lambda p: p[:3] in CARAMEL_STICK,
+    "caramel_apple": lambda p, x, y: p[:3] in CARAMEL_STICK,
 }
 
+# The game's own food that is not all food: leaves, stems and rind stay in the hand.
+VANILLA_KEPT = {
+    "carrot": lambda p, x, y: p[1] > p[0] and p[1] > p[2],
+    # Its leaves are the gold's own dark shades, so they are told by where they are.
+    "golden_carrot": lambda p, x, y: y <= 4 or x - y >= 4 or x >= 11,
+    # The rind, and the white of it.
+    "melon_slice": lambda p, x, y: not p[0] > 1.5 * p[1],
+}
+# Berries go one after another off a stem that stays: the pixels of each, in the order they are eaten.
+RED = lambda p: p[0] >= 0x40 and p[0] > 2 * p[1]
+AMBER = lambda p: p[0] >= 0xB0 or p[0] > 2 * p[1]
+RIGHT_GLOW = lambda x, y: x >= 9 and y >= 10 or (x, y) in ((8, 12), (7, 13), (8, 13))
+BERRIES = {
+    "sweet_berries": (lambda p, x, y: RED(p) and x >= 11,
+                      lambda p, x, y: RED(p) and 5 <= x <= 9 and y <= 6,
+                      lambda p, x, y: RED(p) and 5 <= x <= 9 and y >= 9),
+    "glow_berries": (lambda p, x, y: AMBER(p) and RIGHT_GLOW(x, y),
+                     lambda p, x, y: AMBER(p) and x <= 8 and y >= 6 and not RIGHT_GLOW(x, y)),
+}
+VANILLA_BOWLS = ("mushroom_stew", "beetroot_soup", "rabbit_stew", "suspicious_stew")
+# Held by the leaves, so eaten from the other end.
+FROM_THE_TIP = ("carrot", "golden_carrot")
 
-def bitten(image, eaten, keep=None, seed=0):
+
+def bitten(image, eaten, keep=None, seed=0, tip=False):
     """A sprite with bites out of its top right corner, the end nearest the mouth.
 
     A straight cut reads as a knife, so the line is scalloped with tooth marks. The new edge is
@@ -876,10 +901,10 @@ def bitten(image, eaten, keep=None, seed=0):
     """
     px = image.load()
     solid = {(x, y) for x in range(16) for y in range(16) if px[x, y][3]}
-    held = {(x, y) for x, y in solid if keep and keep(px[x, y])}
+    held = {(x, y) for x, y in solid if keep and keep(px[x, y], x, y)}
     food = solid - held
 
-    along = lambda p: p[0] - p[1]
+    along = lambda p: p[1] - p[0] if tip else p[0] - p[1]
     near, far = max(map(along, food)), min(map(along, food))
     cut = near - eaten * (near - far)
 
@@ -936,6 +961,43 @@ def receded(dish, bowl, mask, left):
         elif any((p[0] + dx, p[1] + dy) not in kept for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
             r, g, b, a = dish.getpixel(p)
             out.putpixel(p, (round(r * 0.72), round(g * 0.72), round(b * 0.72), a))
+    return out
+
+
+def picked(image, berries, eaten, seed=0):
+    """A sprig with this many of its berries gone, the next one bitten if that is not a whole number."""
+    out = image.copy()
+    for n, berry in enumerate(berries):
+        share = min(1, eaten - n)
+        if share <= 0:
+            break
+        # Bitten by itself: on the sprig, what is left would hang by nothing and be dropped as a crumb.
+        alone = Image.new("RGBA", image.size, (0, 0, 0, 0))
+        for x in range(16):
+            for y in range(16):
+                if image.getpixel((x, y))[3] and berry(image.getpixel((x, y)), x, y):
+                    alone.putpixel((x, y), image.getpixel((x, y)))
+                    out.putpixel((x, y), (0, 0, 0, 0))
+        if share < 1:
+            out.alpha_composite(bitten(alone, share, seed=seed))
+    return out
+
+
+def drained(bottle, left):
+    """The honey bottle with its cork out and the honey down to this much of it.
+
+    Cork and honey are both the warm colours in cold glass: the cork is the ones in the neck.
+    """
+    neck = 5
+    out = bottle.copy()
+    out.paste(uncorked(bottle.crop((0, 0, 16, neck)).crop((0, 0, 16, 16))).crop((0, 0, 16, neck)), (0, 0))
+    px = bottle.load()
+    honey = {(x, y) for x in range(16) for y in range(neck, 16) if px[x, y][3] and px[x, y][0] > px[x, y][2]}
+    rows = sorted({y for _, y in honey})
+    surface = rows[len(rows) - max(1, round(len(rows) * left))]
+    for x, y in honey:
+        if y < surface:
+            out.putpixel((x, y), (0, 0, 0, 0))
     return out
 
 
@@ -1073,6 +1135,25 @@ def main():
         for name, keep in BITTEN.items():
             stage(name, n, bitten(Image.open(OUT / f"{name}.png").convert("RGBA"),
                                   eaten, keep, seed=n))
+        for name, drawn in VANILLA.items():
+            # Whatever wears another's stages, as cooked beef does smoked beef's, needs none drawn.
+            if name != drawn:
+                continue
+            whole = art.get(name)
+            if name in VANILLA_BOWLS:
+                stage(name, n, receded(whole, bowl, contents_mask(whole, bowl), left))
+            elif name == "milk_bucket":
+                stage(name, n, receded(whole, pail, contents_mask(whole, pail), left))
+            elif name == "honey_bottle":
+                stage(name, n, drained(whole, left))
+            elif name in BERRIES:
+                # One gone at the first stage, all of them at the last.
+                gone = 1 + (len(BERRIES[name]) - 1) * n / (len(BITES) - 1)
+                stage(name, n, picked(whole, BERRIES[name], gone, seed=n))
+            else:
+                stage(name, n, bitten(whole, eaten, VANILLA_KEPT.get(name), seed=n, tip=name in FROM_THE_TIP))
+        for fish in FILLETED:
+            stage(f"{fish}_fillet", n, bitten(Image.open(FILLETS / f"{fish}_fillet.png").convert("RGBA"), eaten, seed=n))
     eating_gone = prune(EATING, stages)
 
     blocks = HERE / "src/main/resources/assets/lets-cook-justfatlard/textures/block"

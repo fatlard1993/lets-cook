@@ -59,8 +59,8 @@ Food you carry, that is not meat and does not come in a bowl.
 
 ## Eaten a bite at a time
 
-Everything here that you eat or drink goes down in stages while you hold it to your mouth, in the hand, in the hotbar and in other players' hands. Food is bitten from the end you hold to your mouth, a bowl empties from the edges in, and a bottle is uncorked and drains. The smoked meats get bitten too, though they wear vanilla's cooked look.
+Everything you eat or drink, this mod's food and the game's own, goes down in stages while you hold it to your mouth, in the hand, in the hotbar and in other players' hands. Food is bitten from the end you hold to your mouth, a bowl empties from the edges in, and a bottle is uncorked and drains. The smoked meats get bitten too, though they wear vanilla's cooked look.
 
-Where [Minedew Fishing](https://github.com/fatlard1993/minedew-fishing) turns cod and salmon into fillets, the smoked fillets are not bitten: the bites are drawn from the whole fish.
+Carrots are eaten from the tip and held by their leaves, berries come off the stem one at a time, a melon slice leaves its rind, and milk and honey go down in the bucket and the bottle. Where [Minedew Fishing](https://github.com/fatlard1993/minedew-fishing) turns fish into fillets, it is the fillets that are bitten.
 
 Set down with [Knick Knacks](https://github.com/fatlard1993/knick-knacks), food shows the bites taken from it, and the bottled drinks stand upright.

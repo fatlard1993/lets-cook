@@ -36,6 +36,18 @@ SMOKED = {
     "smoked_salmon": "cooked_salmon",
 }
 
+# The game's own food and drink, bitten and drained the way ours is: what the stages are drawn from,
+# or the smoked food that already has them. EatingStages fails if the game gains one that is not here.
+VANILLA = {name: name for name in (
+    "apple", "baked_potato", "beef", "beetroot", "beetroot_soup", "bread", "carrot", "chicken",
+    "chorus_fruit", "cod", "cookie", "dried_kelp", "glow_berries", "golden_apple", "golden_carrot",
+    "honey_bottle", "melon_slice", "milk_bucket", "mushroom_stew", "mutton", "poisonous_potato",
+    "porkchop", "potato", "pufferfish", "pumpkin_pie", "rabbit", "rabbit_stew", "rotten_flesh",
+    "salmon", "spider_eye", "suspicious_stew", "sweet_berries", "tropical_fish")}
+VANILLA |= {cooked: smoked for smoked, cooked in SMOKED.items()} | {"enchanted_golden_apple": "golden_apple"}
+
+# What Minedew Fishing cuts into fillets. Main puts these in place of the whole fish beside it.
+FILLETED = ("cod", "cooked_cod", "salmon", "cooked_salmon", "tropical_fish")
 
 DEFAULT_JAR_GLOB = (
     ".gradle/caches/fabric-loom/minecraftMaven/net/minecraft/"
@@ -214,13 +226,15 @@ def prune(*directories):
     return gone
 
 
-# Ticks into eating at which each stage generate_textures.py drew takes over. Every food and drink
-# here is eaten in vanilla's 32 ticks (Consumables.defaultFood and defaultDrink), and the last stage
-# comes a few ticks before the end because the item is gone on the final one.
+# Ticks into eating at which each stage generate_textures.py drew takes over. Nearly everything is
+# eaten in vanilla's 32 ticks (Consumables.defaultFood and defaultDrink), and the last stage comes a
+# few ticks before the end because the item is gone on the final one.
 STAGE_TICKS = (10, 20, 27)
+# Dried kelp takes 16 and honey 40.
+OWN_TICKS = {"dried_kelp": (5, 10, 13), "honey_bottle": (12, 25, 34)}
 
 
-def definition(name, model):
+def definition(name, model, namespace=NAMESPACE, drawn=None):
     """The item's entry point: which model to draw it with, and while it is being eaten, which bite.
 
     Chosen on the client from how long the holder has been using this very stack, so the bites show
@@ -229,24 +243,27 @@ def definition(name, model):
     A stack nobody is holding has no use duration, so one at rest can name its bites instead: a
     custom_model_data string of bites_1, bites_2 or bites_3 draws that many bites taken. That is
     how Knick Knacks shows a loaf half eaten on a table; it finds the stages by these models'
-    paths, models/item/eating/<name>_<n>.json.
+    paths, models/item/eating/<name>_<n>.json, in the item's own namespace.
+
+    drawn is whose stages to use, where that is not the item's own name.
     """
+    assets = ASSETS.parent / namespace
     whole = {"type": "minecraft:model", "model": model}
-    stages = sorted((ASSETS / "textures/item/eating").glob(f"{name}_[0-9].png"))
+    stages = sorted((ASSETS / "textures/item/eating").glob(f"{drawn or name}_[0-9].png"))
     if not stages:
-        write(ASSETS / "items" / f"{name}.json", {"model": whole})
+        write(assets / "items" / f"{name}.json", {"model": whole})
         return
 
     entries = []
-    for ticks, sprite in zip(STAGE_TICKS, stages):
-        write(ASSETS / "models/item/eating" / f"{sprite.stem}.json", {
+    for n, (ticks, sprite) in enumerate(zip(OWN_TICKS.get(name, STAGE_TICKS), stages)):
+        write(assets / "models/item/eating" / f"{name}_{n}.json", {
             "parent": "minecraft:item/generated",
             "textures": {"layer0": f"{NAMESPACE}:item/eating/{sprite.stem}"},
         })
         entries.append({"threshold": ticks, "model": {
-            "type": "minecraft:model", "model": f"{NAMESPACE}:item/eating/{sprite.stem}"}})
+            "type": "minecraft:model", "model": f"{namespace}:item/eating/{name}_{n}"}})
 
-    write(ASSETS / "items" / f"{name}.json", {"model": {
+    write(assets / "items" / f"{name}.json", {"model": {
         "type": "minecraft:condition",
         "property": "minecraft:using_item",
         "on_true": {"type": "minecraft:range_dispatch", "property": "minecraft:use_duration",
@@ -290,13 +307,17 @@ def main():
         # already has that one.
         definition(name, f"minecraft:item/{vanilla}")
 
+    for name, drawn in VANILLA.items():
+        definition(name, f"minecraft:item/{name}", "minecraft", drawn)
+
     # The ice box and the wok are drawn by their own script; written through here so the sweep keeps them.
     import generate_kitchenware
     generate_kitchenware.models(write)
 
     gone = prune(ASSETS / "models/block", ASSETS / "models/item",
-                 ASSETS / "items", ASSETS / "blockstates")
-    print(f"  {len(own)} textured models, {len(SMOKED)} borrowed, "
+                 ASSETS / "items", ASSETS / "blockstates",
+                 ASSETS.parent / "minecraft/items", ASSETS.parent / "minecraft/models/item/eating")
+    print(f"  {len(own)} textured models, {len(SMOKED)} borrowed, {len(VANILLA)} of the game's, "
           f"{made} wheel models -> assets/{NAMESPACE}"
           + (f" ({gone} stale removed)" if gone else ""))
 

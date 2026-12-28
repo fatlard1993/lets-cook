@@ -17,13 +17,16 @@ the skin; pies are built from boxes of their own, a rolled crust standing proud 
 five vents cut through the lid to the filling underneath. All three are deterministic; re-run them after a Minecraft
 version bump.
 
-Everything edible also gets three eating stages in `textures/item/eating/`: bitten from the top
-right corner, eaten from the edges of the bowl in, or drained from an uncorked bottle. Run
+Everything edible, the game's own food (`VANILLA` in `generate_models.py`) included, also gets three
+eating stages in `textures/item/eating/`: bitten from the top right corner, eaten from the edges of
+the bowl in, or drained from an uncorked bottle. The definitions of the game's food go in
+`assets/minecraft`, where they replace its own. The fillets' stages are drawn from Minedew Fishing's
+checkout beside this one, and `Fillets` puts them in place of the fish when that mod is there. Run
 `generate_textures.py` before `generate_models.py`, which wraps an item's definition in a
 `using_item` / `use_duration` switch only when it finds stages for it. The tick thresholds in
-`generate_models.py` assume vanilla's 32-tick eat; a food given a different consume time needs its
-own. The `EatingStages` client gametest fails if anything edible lacks the switch or anything
-inedible has it, and photographs four foods being eaten into
+`generate_models.py` assume vanilla's 32-tick eat; a food with a different consume time needs its
+own in `OWN_TICKS`. The `EatingStages` client gametest fails if anything edible lacks the switch or a
+stage, or anything inedible of this mod's has them, and photographs a few foods being eaten into
 `build/run/clientGameTest/screenshots/eating_*`.
 
 ## Kitchenware
