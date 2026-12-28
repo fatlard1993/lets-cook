@@ -45,7 +45,13 @@ record Gauge(String id, int x, int y, boolean across, String sprite, Map<String,
 		props.put(ComponentType.PROP_TEXTURE, sprite);
 		props.put(ComponentType.PROP_TEXTURE_WIDTH, String.valueOf(width()));
 		props.put(ComponentType.PROP_TEXTURE_HEIGHT, String.valueOf(height()));
-		screen.sprite(id, x, y, width(), height(), props);
+		// Drawn at each step rather than eased between them: a cut and its place eased apart, rounded
+		// apart, sit a pixel off the outline.
+		props.put(ComponentType.PROP_INTERP_TICKS, "1");
+		// A sprite starts from its bounds, and takes a place from its properties only once updated.
+		screen.sprite(id, x, Integer.parseInt(props.getOrDefault(ComponentType.PROP_Y, String.valueOf(y))),
+			Integer.parseInt(props.getOrDefault(ComponentType.PROP_WIDTH, String.valueOf(width()))),
+			Integer.parseInt(props.getOrDefault(ComponentType.PROP_HEIGHT, String.valueOf(height()))), props);
 	}
 
 	/** The gauge at this much of full, 0 to 1, drawn as vanilla rounds it. */
