@@ -1,5 +1,6 @@
 package justfatlard.lets_cook.rush;
 
+import justfatlard.pvp_dimensions.api.GameRun;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -80,6 +81,20 @@ public final class KitchenRushPlays implements FabricClientGameTest {
 			});
 			server.waitFor(s -> arena(s) != null && arena(s).phase == Arena.Phase.LIVE && state(s) != null && state(s).kitchens.containsKey(0), 2400);
 
+			// Nothing opens over an arriving cook: the chef explains when clicked, all of it.
+			context.waitTicks(20);
+			context.runOnClient(client -> check(client.gui.screen() == null, "a screen opened on the cook by itself: " + client.gui.screen()));
+			server.runOnServer(s -> {
+				GameRun run = GameRun.of(connection.getServerPlayer());
+				check(game().hint(run, connection.getServerPlayer()).endsWith("The chef can help"), "the hint does not name the chef: " + game().hint(run, connection.getServerPlayer()));
+				game().clicked(run, 0, connection.getServerPlayer());
+				check(!game().hint(run, connection.getServerPlayer()).contains("chef"), "the hint still names the chef to a cook who has talked to them");
+			});
+			context.waitFor(client -> client.gui.screen() != null, 100);
+			context.waitTicks(10);
+			context.takeScreenshot(TestScreenshotOptions.of("chef_help").disableCounterPrefix());
+			context.setScreen(() -> null);
+
 			// The kitchen is up, stocked and lit, its chef standing, and the cook set down in it.
 			server.runOnServer(s -> {
 				Kitchen kitchen = kitchen(s);
@@ -133,8 +148,7 @@ public final class KitchenRushPlays implements FabricClientGameTest {
 				state.orders.add(new KitchenRush.Order(++state.numbered, List.of(dish("meat_stew"), dish("whole_sweet_berry_pie")), state.second, 300));
 				state.orders.add(new KitchenRush.Order(++state.numbered, List.of(dish("caramel_apple")), state.second - 70, 80));
 			});
-			// The chef's welcome is still open over it, and the test client starts with the HUD hidden.
-			context.setScreen(() -> null);
+			// The test client starts with the HUD hidden.
 			boolean hidden = context.computeOnClient(client -> client.gui.hud.isHidden());
 			if (hidden) context.runOnClient(client -> client.gui.hud.toggle());
 			context.waitTicks(50);

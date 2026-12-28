@@ -2,10 +2,12 @@ package justfatlard.lets_cook.rush;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 import justfatlard.lets_cook.Main;
 import justfatlard.pvp_dimensions.api.ArenaGame;
 import justfatlard.pvp_dimensions.api.GameRun;
@@ -87,7 +89,12 @@ public final class KitchenRush implements ArenaGame {
 		final Map<Integer, Integer> scores = new HashMap<>();
 		final Map<Integer, BlockPos> kitchens = new HashMap<>();
 		final Map<Integer, GameRun.Guide> chefs = new HashMap<>();
+		/** Who has talked to a chef, and needs no telling that they can. */
+		final Set<UUID> met = new HashSet<>();
 	}
+
+	private static final String HELP = "I call the orders, you cook them. The ice boxes along the back wall never run out, and the fires are kept lit."
+		+ " Hand each dish in at the barrel on the counter, or give it to me. Click me any time to see what's open, or to ask how something's made.";
 
 	private final Map<String, State> states = new HashMap<>();
 
@@ -141,9 +148,8 @@ public final class KitchenRush implements ArenaGame {
 		if (kitchen == null) return;
 		BlockPos stand = kitchen.stand();
 		player.teleportTo(run.level(), stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5, Set.of(), 180F, 0F, true);
-		GameRun.Guide chef = chef(run, state, key(run, player));
-		if (chef != null) chef.say(player, "Welcome to the kitchen. I'll call the orders, you cook them. The ice boxes along the back wall never run out, and the fires are kept lit."
-			+ " Hand each dish in at the barrel on the counter, or give it to me. Click me any time to see what's open, or to ask how something's made.");
+		chef(run, state, key(run, player));
+		player.sendOverlayMessage(Component.literal(hint(run, player)));
 		save(run, state);
 	}
 
@@ -196,6 +202,11 @@ public final class KitchenRush implements ArenaGame {
 		int best = 0;
 		for (Map.Entry<Integer, Integer> entry : state.scores.entrySet()) if (entry.getKey() != key) best = Math.max(best, entry.getValue());
 		return orders + mine + " points, " + (mine > best ? "in the lead" : mine == best ? "level with the best" : "best " + best);
+	}
+
+	/** What to do, kept in the corner by a PvP Dimensions newer than 1.20.3; no @Override, so this still builds with an earlier one. */
+	public String hint(GameRun run, ServerPlayer player) {
+		return "Cook the orders, hand them in at the barrel." + (state(run).met.contains(player.getUUID()) ? "" : " The chef can help");
 	}
 
 	@Override
@@ -383,7 +394,7 @@ public final class KitchenRush implements ArenaGame {
 	// --- The chef ---
 
 	/** A dish in hand is served; otherwise the chef reads out what's open and offers to explain any of it. */
-	private void clicked(GameRun run, int key, ServerPlayer player) {
+	void clicked(GameRun run, int key, ServerPlayer player) {
 		State state = state(run);
 		GameRun.Guide chef = state.chefs.get(key);
 		if (chef == null) return;
@@ -395,6 +406,7 @@ public final class KitchenRush implements ArenaGame {
 			serve(run, state, player);
 			return;
 		}
+		state.met.add(player.getUUID());
 		List<Menu.Dish> asked = new ArrayList<>();
 		StringBuilder text = new StringBuilder();
 		Set<Menu.Dish> needed = new LinkedHashSet<>();
@@ -413,8 +425,10 @@ public final class KitchenRush implements ArenaGame {
 			asked.add(dish);
 			choices.add("How is " + dish.name() + " made?");
 		}
+		choices.add("How does this work?");
 		choices.add("Back to work");
 		chef.say(player, text.toString(), choices, (who, choice) -> {
+			if (choice == asked.size()) chef.say(who, HELP);
 			if (choice < asked.size()) chef.say(who, asked.get(choice).name() + ": " + asked.get(choice).how());
 		});
 	}

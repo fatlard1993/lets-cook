@@ -21,7 +21,7 @@ Hand a dish in by right-clicking the pass while you hold it, or by clicking the 
 
 An order left past its time goes cold and scores nothing.
 
-Click the chef with empty hands to see what's open, how long each has left and your points, and to ask how any dish on it is made.
+Click the chef with empty hands to see what's open, how long each has left and your points, and to ask how any dish on it is made or how the game works. The chef never speaks up in your way: what to do stays in a line in the corner.
 
 ## The tickets
 
