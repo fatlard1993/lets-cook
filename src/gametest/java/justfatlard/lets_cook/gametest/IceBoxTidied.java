@@ -179,7 +179,7 @@ public final class IceBoxTidied implements FabricClientGameTest {
 		player.gameMode.useItemOn(player, player.level(), player.getMainHandItem(), InteractionHand.MAIN_HAND, hit);
 	}
 
-	private static void press(ClientGameTestContext context, String name) {
+	static void press(ClientGameTestContext context, String name) {
 		double[] at = context.computeOnClient(c -> {
 			double scale = c.getWindow().getGuiScale();
 			return c.gui.screen().children().stream().filter(AbstractWidget.class::isInstance).map(AbstractWidget.class::cast)
