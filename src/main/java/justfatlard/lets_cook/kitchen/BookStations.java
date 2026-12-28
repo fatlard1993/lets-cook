@@ -16,9 +16,9 @@ public final class BookStations implements BookStation {
 		Screens.Open screen = Screens.of(player);
 		if (screen == null) return null;
 		// Where vanilla has the button on each, in the half right of the shelf.
-		if (screen.type.equals(BenchScreen.TYPE)) return new Open(Kind.CRAFTING, BenchScreen.LEFT + 5, 34, IceBoxes.food(player.level(), screen.pos));
+		if (screen.type.equals(BenchScreen.TYPE)) return new Open(Kind.CRAFTING, BenchScreen.LEFT + 5, 34, IceBoxes.food(player, screen.pos));
 		if (!screen.type.equals(FurnaceScreen.TYPE)) return null;
 		Kind kind = player.level().getBlockState(screen.pos).is(Blocks.SMOKER) ? Kind.SMOKER : Kind.FURNACE;
-		return new Open(kind, FurnaceScreen.LEFT + 20, 34, IceBoxes.food(player.level(), screen.pos));
+		return new Open(kind, FurnaceScreen.LEFT + 20, 34, IceBoxes.food(player, screen.pos));
 	}
 }

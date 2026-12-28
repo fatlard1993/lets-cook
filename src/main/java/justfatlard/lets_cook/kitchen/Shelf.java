@@ -2,11 +2,13 @@ package justfatlard.lets_cook.kitchen;
 
 import java.util.List;
 import java.util.Map;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 import justfatlard.pandorical.api.ComponentType;
 import justfatlard.pandorical.api.ScreenBuilder;
 import justfatlard.pandorical.protocol.ComponentUpdate;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -68,6 +70,23 @@ final class Shelf implements Container {
 		}
 		int at = was == null ? -1 : pages.indexOf(was);
 		page = Math.floorMod((at < 0 ? 0 : at) + by, pages.size());
+	}
+
+	/** All of its pages as one. */
+	Cabinet cabinet() {
+		return new Cabinet(level, reach.get());
+	}
+
+	/** Turn to the first page holding one of these, unless the page shown does. */
+	void turnTo(Predicate<ItemStack> looksFor) {
+		for (int by = 0; by < pages.size(); by++) {
+			if (!(level.getBlockEntity(pages.get((page + by) % pages.size())) instanceof IceBoxBlockEntity box)) continue;
+			for (int slot = 0; slot < IceBoxBlockEntity.SIZE; slot++) {
+				if (!looksFor.test(box.getItem(slot))) continue;
+				turn(by);
+				return;
+			}
+		}
 	}
 
 	private @Nullable IceBoxBlockEntity box() {
@@ -153,9 +172,10 @@ final class Shelf implements Container {
 	}
 
 	/** The shelf's panel at x, y, its slots from {@code firstSlot} of the screen's container. */
-	static void draw(ScreenBuilder screen, int x, int y, int firstSlot, Shelf shelf) {
+	static void draw(ServerPlayer player, ScreenBuilder screen, int x, int y, int firstSlot, Shelf shelf) {
 		screen.panel("shelf_bg", x, y, WIDTH, HEIGHT, Map.of("border", "beveled"));
 		screen.text("shelf_title", x + 7, y + 6, Map.of("text", "Ice Box", "color", Screens.LABEL));
+		Tidying.with().small(player, screen, shelf, x + WIDTH - 7, y + 6);
 		screen.inventoryGrid("shelf", x + 7, y + 18, 3, 3, firstSlot);
 		shelf.drawCold(screen, x + 71, y + 38, x + 69, y + 54, firstSlot + IceBoxBlockEntity.ICE);
 		boolean turns = shelf.pageCount() > 1;

@@ -94,6 +94,7 @@ public final class Kitchenware {
 		Screens.handle(WokScreen.TYPE);
 		Screens.handle(BenchScreen.TYPE);
 		BenchScreen.register();
+		Tidying.with().register();
 		UseBlockCallback.EVENT.register(FurnaceScreen::onUseBlock);
 		UseBlockCallback.EVENT.register(BenchScreen::onUseBlock);
 

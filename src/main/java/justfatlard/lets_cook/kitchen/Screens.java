@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Consumer;
+import java.util.function.Predicate;
 import justfatlard.pandorical.api.ComponentType;
 import justfatlard.pandorical.api.PandoricalApi;
 import justfatlard.pandorical.api.ScreenApi;
@@ -16,6 +18,7 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -103,13 +106,26 @@ final class Screens {
 		ScreenApi screens = PandoricalApi.screens();
 		screens.onAction(type, Shelf.PREV, (player, data) -> turn(player, -1));
 		screens.onAction(type, Shelf.NEXT, (player, data) -> turn(player, 1));
-		screens.onClose(type, player -> open.remove(player.getUUID()));
+		screens.onClose(type, player -> {
+			open.remove(player.getUUID());
+			Tidying.with().closed(player);
+		});
 	}
 
 	private static void turn(ServerPlayer player, int by) {
+		turned(player, shelf -> shelf.turn(by));
+		Tidying.with().slotsChanged(player);
+	}
+
+	/** Turn the open shelf to a page holding one of these. */
+	static void turnTo(ServerPlayer player, Predicate<ItemStack> looksFor) {
+		turned(player, shelf -> shelf.turnTo(looksFor));
+	}
+
+	private static void turned(ServerPlayer player, Consumer<Shelf> turn) {
 		Open screen = of(player);
 		if (screen == null || screen.shelf == null) return;
-		screen.shelf.turn(by);
+		turn.accept(screen.shelf);
 		if (screen.shelf.pageCount() == 0) {
 			close(player, screen);
 			return;

@@ -67,7 +67,7 @@ final class BenchScreen {
 		BlockPos pos = hit.getBlockPos();
 		if (!level.getBlockState(pos).is(Blocks.CRAFTING_TABLE)) return InteractionResult.PASS;
 		if (!PandoricalApi.isAvailable(serving) || !PandoricalApi.isContentReady(serving)) return InteractionResult.PASS;
-		List<BlockPos> boxes = IceBoxes.touching(level, pos);
+		List<BlockPos> boxes = IceBoxes.openTo(serving, pos);
 		if (boxes.isEmpty()) return InteractionResult.PASS;
 
 		open(serving, pos, boxes);
@@ -77,12 +77,12 @@ final class BenchScreen {
 
 	private static void open(ServerPlayer player, BlockPos pos, List<BlockPos> boxes) {
 		Level level = player.level();
-		Shelf shelf = new Shelf(level, () -> IceBoxes.touching(level, pos), boxes.getFirst());
+		Shelf shelf = new Shelf(level, () -> IceBoxes.openTo(player, pos), boxes.getFirst());
 		Bench bench = new Bench(player, pos);
 
 		ScreenBuilder screen = new ScreenBuilder(TYPE)
 			.size(W, H).title("Crafting").pauseGame(false).container(Bench.SIZE + IceBoxBlockEntity.SIZE, true);
-		Shelf.draw(screen, 0, 0, Bench.SIZE, shelf);
+		Shelf.draw(player, screen, 0, 0, Bench.SIZE, shelf);
 		screen.sprite("bg", LEFT, 0, 176, H, Screens.cut("minecraft:textures/gui/container/crafting_table.png", 256, 256, 0, 0));
 		screen.text("title", LEFT + 28, 6, Map.of("text", "Crafting", "color", Screens.LABEL));
 		screen.inventoryGrid("grid", LEFT + 29, 16, Bench.GRID, Bench.GRID, 1);

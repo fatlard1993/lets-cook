@@ -28,12 +28,16 @@ final class IceBoxScreen {
 		if (!PandoricalApi.isAvailable(player) || !PandoricalApi.isContentReady(player)) return;
 		if (player.level().getBlockEntity(pos) instanceof BaseContainerBlockEntity box && !box.canOpen(player)) return;
 
+		if (Tidying.with().refusesOpening(player, pos)) return;
+
 		Shelf shelf = new Shelf(player.level(), () -> IceBoxes.joined(player.level(), List.of(pos)), pos);
 		ScreenBuilder screen = new ScreenBuilder(TYPE)
 			.size(W, H).title("Ice Box").pauseGame(false).container(IceBoxBlockEntity.SIZE, true);
 		screen.panel("bg", 0, 0, W, H, Map.of("border", "beveled"));
-		screen.text("title", 8, 6, Map.of("text", "Ice Box", "color", Screens.LABEL));
-		screen.text(Shelf.PAGE, 120, 6, Map.of("text", shelf.pageText(), "color", Screens.LABEL));
+		// Beside the title there is room for the page or for Chest Utils' buttons, not both.
+		boolean buttons = Tidying.with().row(player, screen, shelf, pos, 5, 71);
+		screen.text("title", 8, buttons ? 5 : 6, Map.of("text", "Ice Box", "color", Screens.LABEL));
+		screen.text(Shelf.PAGE, buttons ? 124 : 120, buttons ? 56 : 6, Map.of("text", shelf.pageText(), "color", Screens.LABEL));
 		screen.inventoryGrid("shelf", 61, 16, 3, 3, 0);
 		shelf.drawCold(screen, 19, 36, 17, 52, IceBoxBlockEntity.ICE);
 		boolean turns = shelf.pageCount() > 1;

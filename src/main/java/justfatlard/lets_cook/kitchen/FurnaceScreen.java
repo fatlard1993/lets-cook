@@ -54,7 +54,7 @@ final class FurnaceScreen {
 		if (station == null) return InteractionResult.PASS;
 		if (!(level.getBlockEntity(pos) instanceof AbstractFurnaceBlockEntity furnace)) return InteractionResult.PASS;
 		if (!PandoricalApi.isAvailable(serving) || !PandoricalApi.isContentReady(serving)) return InteractionResult.PASS;
-		List<BlockPos> boxes = IceBoxes.touching(level, pos);
+		List<BlockPos> boxes = IceBoxes.openTo(serving, pos);
 		if (boxes.isEmpty()) return InteractionResult.PASS;
 		if (!furnace.canOpen(player)) return InteractionResult.SUCCESS;
 
@@ -65,7 +65,7 @@ final class FurnaceScreen {
 
 	private static void open(ServerPlayer player, BlockPos pos, AbstractFurnaceBlockEntity furnace, String station, List<BlockPos> boxes) {
 		Level level = player.level();
-		Shelf shelf = new Shelf(level, () -> IceBoxes.touching(level, pos), boxes.getFirst());
+		Shelf shelf = new Shelf(level, () -> IceBoxes.openTo(player, pos), boxes.getFirst());
 		ContainerData data = ((FurnaceDataAccessor) furnace).letsCook$data();
 		Taken taken = new Taken(player, furnace);
 		WithShelf container = new WithShelf(furnace, shelf, taken::check);
@@ -76,7 +76,7 @@ final class FurnaceScreen {
 
 		ScreenBuilder screen = new ScreenBuilder(TYPE)
 			.size(W, H).title(title).pauseGame(false).container(SLOTS + IceBoxBlockEntity.SIZE, true);
-		Shelf.draw(screen, 0, 0, SLOTS, shelf);
+		Shelf.draw(player, screen, 0, 0, SLOTS, shelf);
 		screen.sprite("bg", LEFT, 0, 176, H, Screens.cut("minecraft:textures/gui/container/" + station + ".png", 256, 256, 0, 0));
 		screen.text("title", LEFT + 8, 6, Map.of("text", title, "color", Screens.LABEL));
 		flame.draw(screen, lit(data));

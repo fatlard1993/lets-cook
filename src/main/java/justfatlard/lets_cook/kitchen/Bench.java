@@ -115,7 +115,7 @@ final class Bench implements Container {
 		StackedItemContents have = new StackedItemContents();
 		pack.fillStackedContents(have);
 		grid.fillStackedContents(have);
-		for (ItemStack food : IceBoxes.food(player.level(), pos)) have.accountSimpleStack(food);
+		for (ItemStack food : IceBoxes.food(player, pos)) have.accountSimpleStack(food);
 
 		int biggest = have.getBiggestCraftableStack(recipe, null);
 		if (biggest < 1) return;
@@ -171,7 +171,7 @@ final class Bench implements Container {
 	}
 
 	private ItemStack fromBoxes(Holder<Item> item, ItemStack laid, int most) {
-		for (BlockPos at : IceBoxes.touching(player.level(), pos)) {
+		for (BlockPos at : IceBoxes.openTo(player, pos)) {
 			if (!(player.level().getBlockEntity(at) instanceof IceBoxBlockEntity box)) continue;
 			for (int slot = 0; slot < IceBoxBlockEntity.FOOD; slot++) {
 				ItemStack food = box.getItem(slot);

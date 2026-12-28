@@ -45,7 +45,8 @@
     "minedew-fishing": "*",
     "village-builder": "*",
     "pvp-dimensions-justfatlard": "*",
-    "smart-recipe-book": "*"
+    "smart-recipe-book": "*",
+    "chest-utils": "*"
   },
   "custom": {
     "modmenu": {

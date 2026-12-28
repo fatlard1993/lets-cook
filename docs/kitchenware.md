@@ -16,6 +16,8 @@
 
 With [Smart Recipe Book](https://github.com/fatlard1993/smart-recipe-book) installed, the table, the furnace and the smoker keep their book button beside an ice box, and the book counts everything in the cabinet, every page of it, along with what you carry. At the table, Craft takes what it needs from both.
 
+With [Chest Utils](https://github.com/fatlard1993/chest-utils) installed, an ice box has a chest's row of buttons: search, sort, dump, top up, empty, top off and the lock. They work on the whole cabinet, every page of it, and never touch the ice. A search turns to the first page that has what you typed. Beside a station there is room for two, sort and top up. The lock covers every box in the cabinet and any added to it later: nobody it refuses can open or break it, add a box to it, or reach it from a furnace, wok or crafting table beside it, which opens as if the box were not there. Hoppers still work it, as they do a locked chest.
+
 Recipe: oak frame round a block of snow, ice or packed ice, with an iron ingot for the lining.
 
 ```

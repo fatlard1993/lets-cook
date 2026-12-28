@@ -39,8 +39,8 @@ final class WokScreen {
 		Level level = player.level();
 		if (!(level.getBlockEntity(pos) instanceof WokBlockEntity wok) || !wok.canOpen(player)) return;
 
-		List<BlockPos> boxes = IceBoxes.touching(level, pos);
-		Shelf shelf = boxes.isEmpty() ? null : new Shelf(level, () -> IceBoxes.touching(level, pos), boxes.getFirst());
+		List<BlockPos> boxes = IceBoxes.openTo(player, pos);
+		Shelf shelf = boxes.isEmpty() ? null : new Shelf(level, () -> IceBoxes.openTo(player, pos), boxes.getFirst());
 		int left = shelf == null ? 0 : Shelf.WIDTH + 4;
 		int slots = WokBlockEntity.SIZE + (shelf == null ? 0 : IceBoxBlockEntity.SIZE);
 
@@ -49,7 +49,7 @@ final class WokScreen {
 
 		ScreenBuilder screen = new ScreenBuilder(TYPE)
 			.size(left + W, H).title("Wok").pauseGame(false).container(slots, true);
-		if (shelf != null) Shelf.draw(screen, 0, 0, WokBlockEntity.SIZE, shelf);
+		if (shelf != null) Shelf.draw(player, screen, 0, 0, WokBlockEntity.SIZE, shelf);
 		screen.panel("bg", left, 0, W, H, Map.of("border", "beveled"));
 		screen.text("title", left + 8, 6, Map.of("text", "Wok", "color", Screens.LABEL));
 		screen.inventoryGrid("lanes", left + 35, 16, 2, 2, 0);
