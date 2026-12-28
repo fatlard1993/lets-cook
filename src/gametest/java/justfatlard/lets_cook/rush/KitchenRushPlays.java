@@ -85,6 +85,7 @@ public final class KitchenRushPlays implements FabricClientGameTest {
 			context.waitTicks(20);
 			context.runOnClient(client -> check(client.gui.screen() == null, "a screen opened on the cook by itself: " + client.gui.screen()));
 			server.runOnServer(s -> {
+				for (var item : List.of(Items.STONE_SWORD, Items.BOW, Items.LEATHER_CHESTPLATE)) check(!connection.getServerPlayer().getInventory().hasAnyMatching(stack -> stack.is(item)), "cooks arrive with " + item);
 				GameRun run = GameRun.of(connection.getServerPlayer());
 				check(game().hint(run, connection.getServerPlayer()).endsWith("The chef can help"), "the hint does not name the chef: " + game().hint(run, connection.getServerPlayer()));
 				game().clicked(run, 0, connection.getServerPlayer());

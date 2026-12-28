@@ -19,6 +19,7 @@
     "structures": false,
     "biome": "minecraft:meadow",
     "weather": "clear",
-    "spawn": "center"
+    "spawn": "center",
+    "entry_kit": []
   }
 }
