@@ -41,7 +41,9 @@ fire and what is in the pot as parts of their own.
 With Conductive Copper installed, `Copper` asks its `ConductiveCopperApi.coldBeside` by reflection
 whether metal against a box is cold; such a box, and every box joined to it, melts no ice.
 
-All three screens live in `kitchen/`. A screen holds at most 54 slots and a row of boxes has no
+The screens live in `kitchen/`. `Bench` is the crafting table's, run on vanilla's own result slot. `BookStations`
+tells Smart Recipe Book about the bench and the fires through its `smart-recipe-book-station` entrypoint, and
+needs `../smart-recipe-book`'s jar built. A screen holds at most 54 slots and a row of boxes has no
 end, so an ice box's pages are one ten-slot `Shelf` that is pointed at another box when the page
 turns. Beside a furnace or the wok, `WithShelf` puts the station's slots and the shelf's into one
 container; it keeps the station's stack limit, because a furnace trims what it is handed to its own

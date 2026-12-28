@@ -20,6 +20,9 @@
     ],
     "pvp-dimensions-game": [
       "justfatlard.lets_cook.rush.KitchenRush"
+    ],
+    "smart-recipe-book-station": [
+      "justfatlard.lets_cook.kitchen.BookStations"
     ]
   },
   "mixins": [
@@ -41,7 +44,8 @@
     "knick-knacks-justfatlard": "*",
     "minedew-fishing": "*",
     "village-builder": "*",
-    "pvp-dimensions-justfatlard": "*"
+    "pvp-dimensions-justfatlard": "*",
+    "smart-recipe-book": "*"
   },
   "custom": {
     "modmenu": {

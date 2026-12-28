@@ -90,7 +90,10 @@ public final class Kitchenware {
 		Screens.handle(IceBoxScreen.TYPE);
 		Screens.handle(FurnaceScreen.TYPE);
 		Screens.handle(WokScreen.TYPE);
+		Screens.handle(BenchScreen.TYPE);
+		BenchScreen.register();
 		UseBlockCallback.EVENT.register(FurnaceScreen::onUseBlock);
+		UseBlockCallback.EVENT.register(BenchScreen::onUseBlock);
 
 		ServerLifecycleEvents.SERVER_STARTED.register(server -> {
 			Soups.index(server);

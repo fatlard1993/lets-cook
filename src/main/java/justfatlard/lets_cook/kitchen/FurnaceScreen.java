@@ -35,7 +35,8 @@ final class FurnaceScreen {
 
 	static final String TYPE = Main.MOD_ID + ":furnace_with_ice_box";
 
-	private static final int LEFT = Shelf.WIDTH + 4;
+	/** Where the furnace half starts, right of the shelf. */
+	static final int LEFT = Shelf.WIDTH + 4;
 	private static final int W = LEFT + 176;
 	private static final int H = 166;
 	private static final int SLOTS = 3;

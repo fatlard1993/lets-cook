@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 /**
@@ -53,6 +54,18 @@ public final class IceBoxes {
 		List<BlockPos> pages = new ArrayList<>(seen);
 		pages.sort(READING);
 		return pages;
+	}
+
+	/** All the food in the boxes against any face of this block and those joined to them, as it lies there. */
+	static List<ItemStack> food(Level level, BlockPos pos) {
+		List<ItemStack> food = new ArrayList<>();
+		for (BlockPos at : touching(level, pos)) {
+			if (!(level.getBlockEntity(at) instanceof IceBoxBlockEntity box)) continue;
+			for (int slot = 0; slot < IceBoxBlockEntity.FOOD; slot++) {
+				if (!box.getItem(slot).isEmpty()) food.add(box.getItem(slot));
+			}
+		}
+		return food;
 	}
 
 	/** The boxes against any face of this block, and all those joined to them. */

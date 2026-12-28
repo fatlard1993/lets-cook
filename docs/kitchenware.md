@@ -12,6 +12,10 @@
 
 **Cook from it at the fire.** A furnace or a smoker with an ice box against any face opens with that cabinet's pages to the left of the furnace, so what is waiting to be cooked is one click from the fire. The furnace half is the furnace's own screen, and its slots are the furnace's own, experience and all. A blast furnace is left alone; nothing in an ice box gets smelted in one.
 
+**Craft from it at the table.** A crafting table with an ice box against any face opens the same way, the cabinet's pages to the left of the grid. The crafting is the ordinary crafting table's, and what you leave in the grid comes back to you when you close it. Crouch with a block in hand to place it against the table instead.
+
+With [Smart Recipe Book](https://github.com/fatlard1993/smart-recipe-book) installed, the table, the furnace and the smoker keep their book button beside an ice box, and the book counts everything in the cabinet, every page of it, along with what you carry. At the table, Craft takes what it needs from both.
+
 Recipe: oak frame round a block of snow, ice or packed ice, with an iron ingot for the lining.
 
 ```

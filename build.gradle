@@ -162,6 +162,26 @@ dependencies {
 		gametestRuntimeOnly files("../block-tip/build/libs/block-tip-${blockTipTestVersion}.jar")
 	}
 
+	// The bench, furnace and smoker beside an ice box keep Smart Recipe Book's book through its API,
+	// declared as its entrypoint, so that half loads only where the book is installed. The tests
+	// craft through the book itself. Resolved by the version it declares, for the reason
+	// village-builder is.
+	def recipeBookProperties = file("../smart-recipe-book/gradle.properties")
+	if (recipeBookProperties.exists()) {
+		def recipeBookVersion = new Properties().with {
+			recipeBookProperties.withInputStream { load(it) }
+			getProperty("mod_version").trim()
+		}
+		def recipeBookJar = file("../smart-recipe-book/build/libs/smart-recipe-book-${recipeBookVersion}.jar")
+		if (!recipeBookJar.exists()) {
+			throw new GradleException("smart-recipe-book ${recipeBookVersion} is not built. Run `mc-build smart-recipe-book`" +
+				" (or ./gradlew build in ../smart-recipe-book) first - the kitchen's screens compile against its API.")
+		}
+		compileOnly files(recipeBookJar)
+		gametestCompileOnly files(recipeBookJar)
+		gametestRuntimeOnly files(recipeBookJar)
+	}
+
 	// Kitchen rush is a game of PvP Dimensions, compiled against its API and declared as its entrypoint,
 	// so it loads only where PvP Dimensions is installed. The tests start an arena of it through PvP
 	// Dimensions itself. Resolved by the version it declares, for the reason village-builder is.
