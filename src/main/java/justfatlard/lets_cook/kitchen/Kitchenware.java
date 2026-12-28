@@ -80,6 +80,8 @@ public final class Kitchenware {
 			.property("contents")
 			.property("bowls")
 			.model(Main.MOD_ID + ":block/wok"));
+		// The water in it is vanilla's grey one, and this the blue vanilla gives that in most biomes.
+		PandoricalApi.blockTints().constant(0xFF3F76E4, WOK_ID.toString());
 		for (Identifier id : new Identifier[] {ICE_BOX_ID, WOK_ID}) {
 			PandoricalApi.content().registerItem(id.toString(), new ItemRegistration()
 				.model(Main.MOD_ID + ":block/" + id.getPath())

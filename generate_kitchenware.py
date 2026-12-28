@@ -4,7 +4,7 @@ The ice box and the wok: their textures, models and blockstates.
 
 Both are built to sit among vanilla's own workstations: their own art is drawn only in the colours
 vanilla's oak, iron and smoker are drawn in, and where vanilla already has the surface (oak planks,
-ice, iron, bricks, the cauldron, the campfire's flame) the model uses vanilla's texture itself.
+ice, iron, bricks, the cauldron, the campfire's flame, water) the model uses vanilla's texture itself.
 
 The ice box is an oak cabinet facing the way it was placed, made of the chiseled bookshelf's frame
 and panels: a window across the top onto the ice inside, three panels below with an iron latch.
@@ -16,16 +16,20 @@ The wok is a brick stove with a fire hole in the front and a shallow iron pot on
 iron. What is in the pot (water, milk, soup at a level a bowl) and the fire in the hole are parts
 of a multipart blockstate, so one stove model serves every state.
 
-Textures are drawn here from nothing but fixed rows and a seed, so a run writes the same bytes
-every time. generate_models.py calls models() so its sweep of stale files keeps these; textures()
+Textures are drawn here from fixed rows, a seed and vanilla's still water, so a run writes the same
+bytes every time. generate_models.py calls models() so its sweep of stale files keeps these; textures()
 runs on its own: python3 generate_kitchenware.py
 """
 
+import io
 import json
 import pathlib
 import random
+import zipfile
 
 from PIL import Image
+
+from generate_icon import find_jar
 
 HERE = pathlib.Path(__file__).parent
 ASSETS = HERE / "src/main/resources/assets/lets-cook-justfatlard"
@@ -43,6 +47,11 @@ def tex(name):
 
 
 # ---- textures ---------------------------------------------------------------------------------
+
+def vanilla(name):
+    with zipfile.ZipFile(find_jar()) as jar:
+        return Image.open(io.BytesIO(jar.read("assets/minecraft/textures/" + name))).convert("RGBA")
+
 
 def blank():
     return Image.new("RGBA", (16, 16), (0, 0, 0, 0))
@@ -73,52 +82,40 @@ def snowflake(lit):
     return image
 
 
-# A liquid's animation: this many frames, each held this many ticks, as vanilla's own still water moves.
-FRAMES = 16
-FRAME_TIME = 3
-
-
-def liquid(shades, light, seed, bits=()):
+def liquid(dull, bright, seed=0, bits=()):
     """
-    A still surface that moves a little, as vanilla's water does: a few close shades, and light
-    catching on ripples that drift across it, one frame below another. Flecks of what was cooked in
-    it stay put while the surface moves over them.
+    Vanilla's still water in another colour: its own ripples and its own frames, from dull where the
+    water is darkest to bright where the light catches it. Flecks of what was cooked in it stay put
+    while the surface moves over them.
     """
-    base_rng = random.Random(seed)
-    base = [[base_rng.choice(shades) for _ in range(16)] for _ in range(16)]
-    flecks = {}
-    for colour in bits:
-        for _ in range(5):
-            flecks[(base_rng.randrange(1, 15), base_rng.randrange(1, 15))] = colour
-    image = Image.new("RGBA", (16, 16 * FRAMES), (0, 0, 0, 0))
-    for frame in range(FRAMES):
-        for y in range(16):
-            for x in range(16):
-                colour = base[y][x]
-                # Two ripples a tile, running on the slant and one step along each frame.
-                if (x + 2 * y + frame) % 8 == 0 and (x * 7 + y * 3) % 5 != 0:
-                    colour = light
-                colour = flecks.get((x, y), colour)
-                image.putpixel((x, frame * 16 + y), colour + (255,))
+    rng = random.Random(seed)
+    flecks = {(rng.randrange(1, 15), rng.randrange(1, 15)): colour for colour in bits for _ in range(5)}
+    water = vanilla("block/water_still.png")
+    grey = water.convert("L")
+    low, high = grey.getextrema()
+    image = Image.new("RGBA", water.size, (0, 0, 0, 0))
+    for y in range(water.height):
+        for x in range(16):
+            lit = (grey.getpixel((x, y)) - low) / (high - low)
+            colour = tuple(round(a + (b - a) * lit) for a, b in zip(dull, bright))
+            image.putpixel((x, y), flecks.get((x, y % 16), colour) + (255,))
     return image
 
 
-# Vanilla's water as the plains tint it; milk as the bucket's; soup as the stews.
-WATER = ((0x3F, 0x76, 0xE4), (0x3B, 0x70, 0xDC), (0x43, 0x7B, 0xE8)), (0x6E, 0x9C, 0xF0)
-MILK = ((0xF2, 0xF0, 0xE8), (0xEA, 0xE8, 0xDE), (0xF6, 0xF4, 0xEE)), (0xFF, 0xFF, 0xFC)
-SOUP = ((0x9C, 0x5E, 0x34), (0x94, 0x58, 0x30), (0xA2, 0x64, 0x38)), (0xB8, 0x7A, 0x48)
+# Milk as the bucket's; soup as the stews.
+MILK = (0xE9, 0xE7, 0xDD), (0xFF, 0xFF, 0xFC)
+SOUP = (0x90, 0x54, 0x2D), (0xC4, 0x86, 0x52)
 
 
 def textures():
     TEXTURES.mkdir(parents=True, exist_ok=True)
     out = {
-        "wok_water": liquid(*WATER, 31),
-        "wok_milk": liquid(*MILK, 32),
+        "wok_milk": liquid(*MILK),
         "wok_soup": liquid(*SOUP, 33, bits=((0xE0, 0x80, 0x20), (0x4C, 0x8A, 0x2C), (0xD8, 0xC8, 0x78))),
     }
     for name, image in out.items():
         image.save(TEXTURES / f"{name}.png")
-        (TEXTURES / f"{name}.png.mcmeta").write_text(json.dumps({"animation": {"frametime": FRAME_TIME}}, indent=2) + "\n")
+        (TEXTURES / f"{name}.png.mcmeta").write_text(json.dumps({"animation": {"frametime": 2}}, indent=2) + "\n")
     for stale in TEXTURES.glob("*.png"):
         if stale.stem not in out:
             stale.unlink()
@@ -295,16 +292,17 @@ def wok(write):
         ],
     })
 
-    def surface(name, texture, height):
+    def surface(name, texture, height, **face):
         write(models / f"{name}.json", {
-            "textures": {"particle": tex(texture), "liquid": tex(texture)},
-            "elements": [box([2, POT_FLOOR, 2], [14, height, 14], {"up": {"texture": "#liquid", "uv": [2, 2, 14, 14]}})],
+            "textures": {"particle": texture, "liquid": texture},
+            "elements": [box([2, POT_FLOOR, 2], [14, height, 14], {"up": {"texture": "#liquid", "uv": [2, 2, 14, 14], **face}})],
         })
 
-    for contents in ("water", "milk"):
-        surface(f"wok_{contents}", f"wok_{contents}", WOK_FULL)
+    # Vanilla's water is grey until it is tinted, and Kitchenware gives the wok its blue.
+    surface("wok_water", "minecraft:block/water_still", WOK_FULL, tintindex=0)
+    surface("wok_milk", tex("wok_milk"), WOK_FULL)
     for bowls, height in WOK_SOUP_LEVELS.items():
-        surface(f"wok_soup_{bowls}", "wok_soup", height)
+        surface(f"wok_soup_{bowls}", tex("wok_soup"), height)
 
     parts = []
     for facing, y in FACINGS.items():

@@ -1,7 +1,7 @@
 {
   "textures": {
-    "particle": "lets-cook-justfatlard:block/kitchen/wok_water",
-    "liquid": "lets-cook-justfatlard:block/kitchen/wok_water"
+    "particle": "minecraft:block/water_still",
+    "liquid": "minecraft:block/water_still"
   },
   "elements": [
     {
@@ -23,7 +23,8 @@
             2,
             14,
             14
-          ]
+          ],
+          "tintindex": 0
         }
       }
     }
