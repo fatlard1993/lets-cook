@@ -106,12 +106,15 @@ final class WokScreen {
 				+ ": use a bowl on the pan";
 		}
 		return switch (wok.liquid()) {
-			case NONE -> "Pour in water or milk for soup";
+			case NONE -> wok.eggsWaiting() ? "Eggs need water: pour some in" : "Pour in water or milk for soup";
 			case WATER, MILK -> {
 				Soups.Soup soup = wok.simmering();
 				if (soup != null) yield "Simmering " + soup.dish().getHoverName().getString();
 				if (wok.liquid() == Wok.Liquid.MILK) yield "Milk: add a chowder's makings";
-				yield wok.progress() > 0 ? "Boiling" : "Water: add a soup's makings, or eggs";
+				if (wok.wanted() != null) yield "Top up the water for this soup";
+				String left = wok.water() + (wok.water() == 1 ? " egg" : " eggs");
+				if (wok.progress() > 0) yield "Boiling: water for " + left;
+				yield "Water for " + left + (wok.boiledDown() ? "" : ", or a soup");
 			}
 		};
 	}

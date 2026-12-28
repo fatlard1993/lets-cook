@@ -49,7 +49,7 @@ A slice is never refused: cake, cheese and pie are cut whether or not you are hu
 
 Food you carry, that is not meat and does not come in a bowl.
 
-- **Hardboiled Egg**: an egg boiled in a wok of water, four at a time, and only there: a furnace or a campfire has no water to boil it in. Vanilla has no way to eat the most obvious food an animal makes, and being food at all is the point.
+- **Hardboiled Egg**: an egg boiled in a wok of water, four at a time and a dozen to a bucket of water, and only there: a furnace or a campfire has no water to boil it in. Vanilla has no way to eat the most obvious food an animal makes, and being food at all is the point.
 - **Meat Sandwich**: bread, any cooked or smoked meat, and kelp. A packed lunch with no effect. The effects live on the bowl dishes, which cost a station and a bowl.
 - **Sushi**: dried kelp and a raw cod, salmon or tropical fish. No wheat: the kelp is the wrap and the fish is the rest of it.
 - **Pretzel**: a ball of dough and dried kelp make an Unbaked Pretzel, baked in the furnace or the smoker. Dough and salt, twisted and baked: the kelp is the salt, because the sea is where the game keeps it. A snack, and the reason one exists at all is that Hemp Craft's rope icon spent a while being mistaken for one.

@@ -13,8 +13,10 @@ import net.minecraft.world.Containers;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CookingFuel;
 import net.minecraft.world.item.crafting.CampfireCookingRecipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -62,6 +64,8 @@ public class WokBlockEntity extends BaseContainerBlockEntity implements WorldlyC
 	private final int[] cooked = new int[LANES];
 	private final int[] cookTotal = new int[LANES];
 	private Wok.Liquid liquid = Wok.Liquid.NONE;
+	/** How many more this water boils; nothing unless the liquid is water. */
+	private int water;
 	private int simmered;
 	private ItemStack soup = ItemStack.EMPTY;
 	private int servings;
@@ -111,6 +115,7 @@ public class WokBlockEntity extends BaseContainerBlockEntity implements WorldlyC
 				soup = simmering.dish().copy();
 				servings = Wok.SERVINGS;
 				liquid = Wok.Liquid.NONE;
+				water = 0;
 				simmered = 0;
 			}
 			changed = true;
@@ -127,8 +132,14 @@ public class WokBlockEntity extends BaseContainerBlockEntity implements WorldlyC
 				cooked[lane] = Math.max(0, cooked[lane] - 2);
 				continue;
 			}
+			// Boiled dry by a lane before this one.
+			if (boiling && water <= 0) {
+				cooked[lane] = 0;
+				continue;
+			}
 			if (++cooked[lane] >= cookTotal[lane]) {
 				cooked[lane] = 0;
+				if (boiling && --water <= 0) liquid = Wok.Liquid.NONE;
 				ItemStack out = items.get(FIRST_OUT + lane);
 				if (out.isEmpty()) {
 					items.set(FIRST_OUT + lane, fried[lane]);
@@ -140,7 +151,7 @@ public class WokBlockEntity extends BaseContainerBlockEntity implements WorldlyC
 			}
 		}
 
-		BlockState now = state.setValue(WokBlock.LIT, lit).setValue(WokBlock.CONTENTS, contents()).setValue(WokBlock.BOWLS, servings);
+		BlockState now = state.setValue(WokBlock.LIT, lit).setValue(WokBlock.CONTENTS, contents()).setValue(WokBlock.BOWLS, depth());
 		if (now != state) {
 			level.setBlock(pos, now, Block.UPDATE_ALL);
 			changed = true;
@@ -213,20 +224,36 @@ public class WokBlockEntity extends BaseContainerBlockEntity implements WorldlyC
 		};
 	}
 
-	/** Liquid into an empty pan; whether it went in. */
+	/** How deep the pan is drawn: a bowl of soup to a step, or water going down by thirds. */
+	private int depth() {
+		return liquid == Wok.Liquid.WATER ? Math.ceilDiv(water * Wok.SERVINGS, Wok.BOILS) : servings;
+	}
+
+	/** Whether this could be poured in: anything into an empty pan, and water onto water that has boiled down. */
+	boolean takes(Wok.Liquid poured) {
+		if (servings > 0) return false;
+		return liquid == Wok.Liquid.NONE || poured == Wok.Liquid.WATER && boiledDown();
+	}
+
+	/** Liquid into the pan; whether it went in. */
 	boolean pour(Wok.Liquid poured) {
-		if (liquid != Wok.Liquid.NONE || servings > 0) return false;
+		if (!takes(poured)) return false;
 		liquid = poured;
+		water = poured == Wok.Liquid.WATER ? Wok.BOILS : 0;
 		simmered = 0;
 		settle();
 		return true;
 	}
 
-	/** The liquid back out, before it is soup; what came out. */
-	Wok.Liquid drain() {
-		if (servings > 0) return Wok.Liquid.NONE;
-		Wok.Liquid was = liquid;
+	/**
+	 * The liquid back out of the pan, before it is soup: the bucket it leaves, which is an empty one
+	 * for water that has boiled down, or null with nothing to take.
+	 */
+	@Nullable Item drain() {
+		if (servings > 0 || liquid == Wok.Liquid.NONE) return null;
+		Item was = boiledDown() ? Items.BUCKET : liquid.bucket;
 		liquid = Wok.Liquid.NONE;
+		water = 0;
 		simmered = 0;
 		unpot();
 		settle();
@@ -249,7 +276,7 @@ public class WokBlockEntity extends BaseContainerBlockEntity implements WorldlyC
 		setChanged();
 		if (level != null && !level.isClientSide()) {
 			BlockState state = getBlockState();
-			BlockState now = state.setValue(WokBlock.CONTENTS, contents()).setValue(WokBlock.BOWLS, servings);
+			BlockState now = state.setValue(WokBlock.CONTENTS, contents()).setValue(WokBlock.BOWLS, depth());
 			if (now != state) level.setBlock(worldPosition, now, Block.UPDATE_ALL);
 		}
 	}
@@ -266,6 +293,11 @@ public class WokBlockEntity extends BaseContainerBlockEntity implements WorldlyC
 		return liquid;
 	}
 
+	/** How many more eggs the water in the pan boils. */
+	public int water() {
+		return water;
+	}
+
 	/** How much of the fire is left, 0 to 1. */
 	float fire() {
 		return litTime <= 0 ? 0F : litTime / (float) Math.max(1, litTotal);
@@ -280,8 +312,18 @@ public class WokBlockEntity extends BaseContainerBlockEntity implements WorldlyC
 		return most;
 	}
 
-	/** The soup in the pot, or the one the lanes would make in this liquid; null for neither. */
+	/** The soup in the pot, or the one the lanes would make in this liquid; null for neither, or with too little water. */
 	Soups.@Nullable Soup simmering() {
+		return boiledDown() ? null : wanted();
+	}
+
+	/** Whether this is water that has boiled down too far to make a soup's three bowls. */
+	boolean boiledDown() {
+		return liquid == Wok.Liquid.WATER && water < Wok.BOILS;
+	}
+
+	/** {@link #simmering}, were there water enough. */
+	Soups.@Nullable Soup wanted() {
 		if (servings > 0 || liquid == Wok.Liquid.NONE) return null;
 		return Soups.match(potEmpty() ? inputs() : pot, liquid);
 	}
@@ -298,6 +340,11 @@ public class WokBlockEntity extends BaseContainerBlockEntity implements WorldlyC
 	private boolean potEmpty() {
 		for (ItemStack making : pot) if (!making.isEmpty()) return false;
 		return true;
+	}
+
+	/** Whether there is an egg in a lane, which does nothing in a dry pan. */
+	boolean eggsWaiting() {
+		return inputs().stream().anyMatch(Wok::boils);
 	}
 
 	/** What the soup was made of, lane for lane: empty until it starts to simmer, and after its last bowl. */
@@ -333,6 +380,7 @@ public class WokBlockEntity extends BaseContainerBlockEntity implements WorldlyC
 			output.putInt("cook_total_" + lane, cookTotal[lane]);
 		}
 		output.putString("liquid", liquid.name());
+		output.putInt("water", water);
 		output.putInt("simmered", simmered);
 		output.store("soup", ItemStack.OPTIONAL_CODEC, soup);
 		output.putInt("servings", servings);
@@ -355,6 +403,8 @@ public class WokBlockEntity extends BaseContainerBlockEntity implements WorldlyC
 		} catch (IllegalArgumentException unknown) {
 			liquid = Wok.Liquid.NONE;
 		}
+		// A pan filled before water ran out is full.
+		water = liquid == Wok.Liquid.WATER ? Math.clamp(input.getIntOr("water", Wok.BOILS), 1, Wok.BOILS) : 0;
 		simmered = input.getIntOr("simmered", 0);
 		soup = input.read("soup", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);
 		servings = soup.isEmpty() ? 0 : input.getIntOr("servings", 0);

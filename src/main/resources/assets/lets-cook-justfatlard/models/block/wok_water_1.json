@@ -1,0 +1,32 @@
+{
+  "textures": {
+    "particle": "minecraft:block/water_still",
+    "liquid": "minecraft:block/water_still"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        11,
+        2
+      ],
+      "to": [
+        14,
+        11.75,
+        14
+      ],
+      "faces": {
+        "up": {
+          "texture": "#liquid",
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

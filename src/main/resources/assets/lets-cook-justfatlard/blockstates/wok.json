@@ -76,18 +76,37 @@
     },
     {
       "when": {
-        "contents": "water"
-      },
-      "apply": {
-        "model": "lets-cook-justfatlard:block/wok_water"
-      }
-    },
-    {
-      "when": {
         "contents": "milk"
       },
       "apply": {
         "model": "lets-cook-justfatlard:block/wok_milk"
+      }
+    },
+    {
+      "when": {
+        "contents": "water",
+        "bowls": "1"
+      },
+      "apply": {
+        "model": "lets-cook-justfatlard:block/wok_water_1"
+      }
+    },
+    {
+      "when": {
+        "contents": "water",
+        "bowls": "2"
+      },
+      "apply": {
+        "model": "lets-cook-justfatlard:block/wok_water_2"
+      }
+    },
+    {
+      "when": {
+        "contents": "water",
+        "bowls": "0|3"
+      },
+      "apply": {
+        "model": "lets-cook-justfatlard:block/wok_water_3"
       }
     },
     {

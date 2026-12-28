@@ -226,8 +226,8 @@ STOVE = 10
 POT_FLOOR = 11
 POT_RIM = 14
 
-# The surface for each bowl of soup left in the pot, as a cauldron's water steps down; water and milk fill it.
-WOK_SOUP_LEVELS = {1: 11.75, 2: 12.5, 3: 13.25}
+# The surface for each bowl of soup or third of the water left in the pot, as a cauldron's steps down; milk fills it.
+WOK_LEVELS = {1: 11.75, 2: 12.5, 3: 13.25}
 WOK_FULL = 13.25
 
 
@@ -299,9 +299,10 @@ def wok(write):
         })
 
     # Vanilla's water is grey until it is tinted, and Kitchenware gives the wok its blue.
-    surface("wok_water", "minecraft:block/water_still", WOK_FULL, tintindex=0)
+    for third, height in WOK_LEVELS.items():
+        surface(f"wok_water_{third}", "minecraft:block/water_still", height, tintindex=0)
     surface("wok_milk", tex("wok_milk"), WOK_FULL)
-    for bowls, height in WOK_SOUP_LEVELS.items():
+    for bowls, height in WOK_LEVELS.items():
         surface(f"wok_soup_{bowls}", tex("wok_soup"), height)
 
     parts = []
@@ -313,10 +314,12 @@ def wok(write):
             fire["y"] = y
         parts.append({"when": {"facing": facing}, "apply": rotated})
         parts.append({"when": {"facing": facing, "lit": "true"}, "apply": fire})
-    for contents in ("water", "milk"):
-        parts.append({"when": {"contents": contents}, "apply": {"model": f"{NS}:block/wok_{contents}"}})
-    for bowls in WOK_SOUP_LEVELS:
-        parts.append({"when": {"contents": "soup", "bowls": str(bowls)}, "apply": {"model": f"{NS}:block/wok_soup_{bowls}"}})
+    parts.append({"when": {"contents": "milk"}, "apply": {"model": f"{NS}:block/wok_milk"}})
+    for contents in ("water", "soup"):
+        for level in WOK_LEVELS:
+            # Water poured before it had levels says none, until its pan next ticks: it is full.
+            levels = "0|3" if contents == "water" and level == 3 else str(level)
+            parts.append({"when": {"contents": contents, "bowls": levels}, "apply": {"model": f"{NS}:block/wok_{contents}_{level}"}})
     write(ASSETS / "blockstates/wok.json", {"multipart": parts})
     write(ASSETS / "items/wok.json", {"model": {"type": "minecraft:model", "model": f"{NS}:block/wok"}})
 

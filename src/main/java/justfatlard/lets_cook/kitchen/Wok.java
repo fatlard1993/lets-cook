@@ -12,13 +12,17 @@ import org.jspecify.annotations.Nullable;
  * The wok's terms: what can be poured into it, and what it shows from above.
  *
  * <p>Dry, it fries four things at once, each in its own lane. Wet, it makes a soup: one crafting
- * recipe's makings, less the bowl, become three bowls' worth, ladled out one bowl at a time.
+ * recipe's makings, less the bowl, become three bowls' worth, ladled out one bowl at a time. Plain
+ * water boils eggs, and boils away as it does.
  */
 public final class Wok {
 	private Wok() {}
 
 	/** Bowls one pot of soup fills. */
 	public static final int SERVINGS = 3;
+
+	/** What a bucket of water boils before the pan is dry: a dozen eggs. A soup takes all of it. */
+	public static final int BOILS = 12;
 
 	/** How long what the wok makes of its own takes, in ticks: ten seconds. */
 	public static final int OWN_TIME = 200;

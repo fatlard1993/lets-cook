@@ -16,6 +16,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.Items;
@@ -56,7 +57,7 @@ public class WokBlock extends BaseEntityBlock implements LiquidBlockContainer {
 	public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 	public static final BooleanProperty LIT = BlockStateProperties.LIT;
 	public static final EnumProperty<Wok.Contents> CONTENTS = EnumProperty.create("contents", Wok.Contents.class);
-	/** Bowls of soup left in the pan, which the model shows as its level, as a cauldron does. */
+	/** How full the pan is, which the model shows as its level, as a cauldron does: bowls of soup, or thirds of its water. */
 	public static final IntegerProperty BOWLS = IntegerProperty.create("bowls", 0, Wok.SERVINGS);
 
 	private static final VoxelShape SHAPE = Shapes.or(
@@ -112,10 +113,10 @@ public class WokBlock extends BaseEntityBlock implements LiquidBlockContainer {
 		return level.isClientSide() ? null : createTickerHelper(type, Kitchenware.WOK_ENTITY, WokBlockEntity::serverTick);
 	}
 
-	/** An empty pan takes a water source, and nothing flowing: water filling it, not running over it. */
+	/** An empty pan, or one of water boiled down, takes a water source, and nothing flowing: water filling it, not running over it. */
 	@Override
 	public boolean canPlaceLiquid(@Nullable LivingEntity user, BlockGetter level, BlockPos pos, BlockState state, FluidState fluid) {
-		return fluid.isSourceOfType(Fluids.WATER) && state.getValue(CONTENTS) == Wok.Contents.EMPTY;
+		return fluid.isSourceOfType(Fluids.WATER) && level.getBlockEntity(pos) instanceof WokBlockEntity wok && wok.takes(Wok.Liquid.WATER);
 	}
 
 	@Override
@@ -124,10 +125,10 @@ public class WokBlock extends BaseEntityBlock implements LiquidBlockContainer {
 		return level.getBlockEntity(pos) instanceof WokBlockEntity wok && wok.pour(Wok.Liquid.WATER);
 	}
 
-	/** Only an empty pan waits on a drip. */
+	/** An empty pan waits on a drip, and so does water, which may have boiled down. */
 	@Override
 	protected boolean isRandomlyTicking(BlockState state) {
-		return state.getValue(CONTENTS) == Wok.Contents.EMPTY;
+		return state.getValue(CONTENTS) == Wok.Contents.EMPTY || state.getValue(CONTENTS) == Wok.Contents.WATER;
 	}
 
 	/** A stalactite dripping water over the pan fills it, as it fills a cauldron. */
@@ -155,9 +156,10 @@ public class WokBlock extends BaseEntityBlock implements LiquidBlockContainer {
 			return InteractionResult.SUCCESS;
 		}
 		if (held.is(Items.BUCKET)) {
-			Wok.Liquid taken = wok.drain();
-			if (taken == Wok.Liquid.NONE || taken.bucket == null) return InteractionResult.TRY_WITH_EMPTY_HAND;
-			player.setItemInHand(hand, ItemUtils.createFilledResult(held, player, new ItemStack(taken.bucket)));
+			Item taken = wok.drain();
+			if (taken == null) return InteractionResult.TRY_WITH_EMPTY_HAND;
+			// Water boiled down is tipped out rather than taken, or a bucket would fill the pan forever.
+			if (taken != Items.BUCKET) player.setItemInHand(hand, ItemUtils.createFilledResult(held, player, new ItemStack(taken)));
 			level.playSound(null, pos, SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
 			return InteractionResult.SUCCESS;
 		}

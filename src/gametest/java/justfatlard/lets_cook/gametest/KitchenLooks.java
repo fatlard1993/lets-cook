@@ -79,6 +79,7 @@ public final class KitchenLooks implements FabricClientGameTest {
 						set(wok, "servings", 3);
 					} else {
 						set(wok, "liquid", contents == Wok.Contents.MILK ? Wok.Liquid.MILK : Wok.Liquid.WATER);
+						if (contents == Wok.Contents.WATER) set(wok, "water", Wok.BOILS);
 					}
 				}
 				level.setBlockAndUpdate(row.offset(3, 0, 0), Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, 3));
