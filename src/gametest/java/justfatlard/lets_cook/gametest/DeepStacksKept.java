@@ -45,7 +45,7 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class DeepStacksKept implements FabricClientGameTest {
 	private static final boolean STACKZ = FabricLoader.getInstance().isModLoaded("stackz");
-	private static final int DEEP = STACKZ ? 500 : 90;
+	static final int DEEP = STACKZ ? 500 : 90;
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
@@ -85,20 +85,20 @@ public final class DeepStacksKept implements FabricClientGameTest {
 					});
 				}
 
-				// The book lays bread's wheat out of a deep stack, as much as fits, and closing hands it back.
+				// The book lays a hay bale's wheat out of a deep stack, as much as fits, and closing hands it back.
 				reset(player, box);
 				((IceBoxBlockEntity) level.getBlockEntity(box)).setItem(0, STACKZ ? new ItemStack(Items.WHEAT, DEEP) : deep(new ItemStack(Items.WHEAT)));
 				use(player, box.east());
 				ScreenRegistry screens = (ScreenRegistry) PandoricalApi.screens();
-				server.getRecipeManager().listDisplaysForRecipe(ResourceKey.create(Registries.RECIPE, Identifier.withDefaultNamespace("bread")), display ->
+				server.getRecipeManager().listDisplaysForRecipe(ResourceKey.create(Registries.RECIPE, Identifier.withDefaultNamespace("hay_block")), display ->
 					screens.handleAction(player, new ScreenActionC2S(PandoricalApi.getOpenScreenId(player.getUUID()), ScreenApi.PLACE_RECIPE_COMPONENT, "place",
 						Map.of(ScreenApi.PLACE_RECIPE_DATA_RECIPE, String.valueOf(display.id().index()), ScreenApi.PLACE_RECIPE_DATA_ALL, "true"))));
 				int laid = 0;
 				for (int slot = 1; slot <= 9; slot++) laid += player.containerMenu.getSlot(slot).getItem().getCount();
-				if (laid == 0) wrong.add("the book laid nothing for bread");
+				if (laid == 0) wrong.add("the book laid nothing for a hay bale");
 				player.closeContainer();
 				int wheat = player.getInventory().countItem(Items.WHEAT) + count(level, box, Items.WHEAT);
-				if (wheat != DEEP) wrong.add("laying bread out from the book left " + wheat + " of " + DEEP + " wheat");
+				if (wheat != DEEP) wrong.add("laying a hay bale out from the book left " + wheat + " of " + DEEP + " wheat");
 
 				// Two deep stacks in the box and one in the pack, for the buttons.
 				reset(player, box);
@@ -140,20 +140,22 @@ public final class DeepStacksKept implements FabricClientGameTest {
 		int total = menu.getCarried().is(Items.BEEF) ? menu.getCarried().getCount() : 0;
 		for (Slot slot : menu.slots) if (slot.getItem().is(Items.BEEF)) total += slot.getItem().getCount();
 		if (total != DEEP) wrong.add(what + ", " + total + " of " + DEEP + " are left");
-		int landed = out ? player.getInventory().countItem(Items.BEEF) : box.getItem(0).getCount();
+		// A shift click feeds the station before the shelf, as it does a vanilla one.
+		int pack = player.getInventory().countItem(Items.BEEF);
+		int landed = out ? pack : whole ? box.getItem(0).getCount() : DEEP - pack;
 		if (landed == 0) wrong.add(what + ", none of it moved");
 		if (whole && landed != DEEP) wrong.add(what + ", " + landed + " of " + DEEP + " landed together");
 		menu.setCarried(ItemStack.EMPTY);
 		for (int slot = 0; slot < shelf; slot++) menu.getSlot(slot).set(ItemStack.EMPTY);
 	}
 
-	private static void reset(ServerPlayer player, BlockPos at) {
+	static void reset(ServerPlayer player, BlockPos at) {
 		player.closeContainer();
 		player.getInventory().clearContent();
 		((IceBoxBlockEntity) player.level().getBlockEntity(at)).clearContent();
 	}
 
-	private static ItemStack beef() {
+	static ItemStack beef() {
 		return STACKZ ? new ItemStack(Items.BEEF, DEEP) : deep(new ItemStack(Items.BEEF));
 	}
 
@@ -170,7 +172,7 @@ public final class DeepStacksKept implements FabricClientGameTest {
 		return count;
 	}
 
-	private static void use(ServerPlayer player, BlockPos pos) {
+	static void use(ServerPlayer player, BlockPos pos) {
 		player.gameMode.useItemOn(player, player.level(), ItemStack.EMPTY, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(pos).add(0, 0.5, 0), Direction.UP, pos, false));
 	}
 }

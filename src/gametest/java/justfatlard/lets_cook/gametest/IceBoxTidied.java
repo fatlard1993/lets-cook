@@ -1,5 +1,6 @@
 package justfatlard.lets_cook.gametest;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.authlib.GameProfile;
 import java.util.List;
 import java.util.UUID;
@@ -189,7 +190,7 @@ public final class IceBoxTidied implements FabricClientGameTest {
 		if (at == null) throw new AssertionError("no button named " + name);
 		context.getInput().setCursorPos(at[0], at[1]);
 		context.waitTick();
-		context.getInput().pressMouse(0);
+		context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
 		context.waitTicks(10);
 	}
 
