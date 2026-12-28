@@ -1,5 +1,6 @@
 package justfatlard.lets_cook.gametest;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import java.util.ArrayList;
 import java.util.List;
 import justfatlard.lets_cook.Main;
@@ -53,10 +54,10 @@ public final class KitchenDrags implements FabricClientGameTest {
 				level.setBlockAndUpdate(wok.offset(3, 0, 1), Blocks.SMOKER.defaultBlockState());
 			});
 			int[] lanes = {0, 1, 2, 3};
-			wrong.addAll(drag(context, session, at[0], "the wok", 0, lanes, 2));
-			wrong.addAll(drag(context, session, at[0].offset(2, 0, 0), "the wok beside an ice box", 0, lanes, 2));
-			wrong.addAll(drag(context, session, at[0], "the wok, right-dragged,", 1, lanes, 1));
-			wrong.addAll(drag(context, session, at[0].offset(4, 0, 0), "the bench beside an ice box", 0, new int[] {1, 2, 3, 6}, 2));
+			wrong.addAll(drag(context, session, at[0], "the wok", InputConstants.MOUSE_BUTTON_LEFT, lanes, 2));
+			wrong.addAll(drag(context, session, at[0].offset(2, 0, 0), "the wok beside an ice box", InputConstants.MOUSE_BUTTON_LEFT, lanes, 2));
+			wrong.addAll(drag(context, session, at[0], "the wok, right-dragged,", InputConstants.MOUSE_BUTTON_RIGHT, lanes, 1));
+			wrong.addAll(drag(context, session, at[0].offset(4, 0, 0), "the bench beside an ice box", InputConstants.MOUSE_BUTTON_LEFT, new int[] {1, 2, 3, 6}, 2));
 
 			// Ninety to a slot, by the item's own say so, as Stackz would have it.
 			session.onServer(server -> {
@@ -114,12 +115,14 @@ public final class KitchenDrags implements FabricClientGameTest {
 		context.waitForScreen(PandoricalContainerScreen.class);
 		int hotbar = context.computeOnClient(c -> c.player.containerMenu.slots.size() - 9);
 		hover(context, hotbar);
-		context.getInput().pressMouse(0);
+		context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
 		context.waitTicks(8);
 		int held = context.computeOnClient(c -> c.player.containerMenu.getCarried().getCount());
 		if (held != 8) wrong.add("on " + what + " a click on the pack picked up " + held + " of 8");
 		hover(context, slots[0]);
 		context.getInput().holdMouse(button);
+		// A slot is taken as the mouse moves over it, so the one it was pressed on needs a move of its own.
+		hover(context, slots[0], 3);
 		for (int slot : slots) hover(context, slot);
 		context.getInput().releaseMouse(button);
 		context.waitTicks(10);
@@ -134,12 +137,16 @@ public final class KitchenDrags implements FabricClientGameTest {
 		return wrong;
 	}
 
-	private static void hover(ClientGameTestContext context, int slot) {
+	static void hover(ClientGameTestContext context, int slot) {
+		hover(context, slot, 0);
+	}
+
+	private static void hover(ClientGameTestContext context, int slot, int off) {
 		double[] to = context.computeOnClient(c -> {
 			PandoricalContainerScreen screen = (PandoricalContainerScreen) c.gui.screen();
 			Slot over = c.player.containerMenu.getSlot(slot);
 			double scale = c.getWindow().getGuiScale();
-			return new double[] {(screen.getPanelX() + over.x + 8) * scale, (screen.getPanelY() + over.y + 8) * scale};
+			return new double[] {(screen.getPanelX() + over.x + 8 + off) * scale, (screen.getPanelY() + over.y + 8) * scale};
 		});
 		context.getInput().setCursorPos(to[0], to[1]);
 		context.waitTicks(2);

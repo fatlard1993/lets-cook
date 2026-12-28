@@ -1,5 +1,6 @@
 package justfatlard.lets_cook.gametest;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.smartrecipe.recipe.RecipeCache;
 import com.smartrecipe.recipe.RecipeTreeCalculator;
 import com.smartrecipe.screen.RecipeMode;
@@ -202,9 +203,20 @@ public final class BenchBesideBox implements FabricClientGameTest {
 		context.takeScreenshot(TestScreenshotOptions.of(picture).disableCounterPrefix());
 		context.getInput().setCursorPos(at.get()[0], at.get()[1]);
 		context.waitTick();
-		context.getInput().pressMouse(0);
-		context.waitForScreen(SmartRecipeBookScreen.class);
-		return context.computeOnClient(c -> (SmartRecipeBookScreen) c.gui.screen());
+		String under = context.computeOnClient(c -> {
+			double x = c.mouseHandler.getScaledXPos(c.getWindow()), y = c.mouseHandler.getScaledYPos(c.getWindow());
+			return "at " + x + ", " + y + " on " + c.gui.screen().getChildAt(x, y).map(child -> child.getClass().getSimpleName()).orElse("nothing");
+		});
+		context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+		List<String> shown = new ArrayList<>();
+		for (int tick = 0; tick < 100; tick++) {
+			var screen = context.computeOnClient(c -> c.gui.screen());
+			if (screen instanceof SmartRecipeBookScreen book && tick >= 10) return book;
+			String name = screen == null ? "none" : screen.getClass().getSimpleName();
+			if (shown.isEmpty() || !shown.getLast().equals(name)) shown.add(name);
+			context.waitTick();
+		}
+		throw new AssertionError("the book did not stay open from " + picture + ": pressed " + under + ", then the screens were " + shown);
 	}
 
 	private static RecipeMode mode(SmartRecipeBookScreen book) {

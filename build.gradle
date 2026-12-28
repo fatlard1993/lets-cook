@@ -130,6 +130,13 @@ fabricApi {
 // Pandorical's test kit, Pictures included.
 apply from: file("../pandorical/testsupport.gradle")
 
+// The screens the kitchen tests put a mouse on are Pandorical's client half's.
+evaluationDependsOn(':pandorical')
+def pandoricalClientClasses = project(':pandorical').sourceSets.client.output
+dependencies {
+	gametestCompileOnly(pandoricalClientClasses)
+}
+
 // The smokehouse test puts the smokehouse up through Village Builder itself, so the game tests load
 // it; the mod still only suggests it. Resolved by the version village-builder declares: build/libs
 // keeps old jars, and a test compiled against a stale one tests the wrong API.
