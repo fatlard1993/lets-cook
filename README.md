@@ -47,7 +47,7 @@ PvP Dimensions' **Guess who** game can draw a cheese wheel or a chocolate cake f
 
 [Pandorical](https://github.com/fatlard1993/pandorical) is required on the server, as is [Fabric API](https://modrinth.com/mod/fabric-api); the mod will not load without them. Let's Cook registers every item and block through Pandorical's content sync, with its model and its stack size, so Pandorical clients draw the food and agree with the server about how deep it stacks. The cheese wheels, pies, ice box and wok are registered as interactive, so a client does not predict a block placement when a right-click is really a bite or an open.
 
-**The Pandorical mod must be installed client-side** to see any of this. Without it the server still cooks, ages and pours everything, but a connecting client has no models for the new food and draws it as the missing-texture placeholder.
+Players need Pandorical on their own game as well: a server running it turns away a Java game without it. The new food's models come through it.
 
 ### Development
 
