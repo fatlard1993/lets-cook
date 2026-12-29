@@ -102,7 +102,11 @@ public final class IceBoxTidied implements FabricClientGameTest {
 				BlockPos far = origin.get().east(), beyond = far.east();
 				ChestLocks locks = ChestLocks.get(level);
 				if (locks.lockAt(far) == null) throw new AssertionError("the box joined to a locked one is not locked");
+				if (!ChestLocks.outlastsBlasts(level, far)) throw new AssertionError("a blast takes the box joined to a locked one");
+				if (!ChestLocks.shutToCarts(level, far)) throw new AssertionError("a hopper minecart takes from the box joined to a locked one");
 				FakePlayer stranger = FakePlayer.get(level, new GameProfile(UUID.randomUUID(), "Stranger"));
+				if (locks.keepsOut(stranger, level, far.below(), Blocks.HOPPER.defaultBlockState()) == null) throw new AssertionError("a stranger may set a hopper under a locked cabinet");
+				if (locks.keepsOut(player, level, far.below(), Blocks.HOPPER.defaultBlockState()) != null) throw new AssertionError("the owner may not set a hopper under their own cabinet");
 				stranger.setPos(Vec3.atCenterOf(beyond.south(2)));
 				place(stranger, beyond);
 				if (!level.getBlockState(beyond).isAir()) throw new AssertionError("a stranger joined a box to a locked cabinet");
@@ -119,6 +123,7 @@ public final class IceBoxTidied implements FabricClientGameTest {
 				level.removeBlock(beyond, false);
 				locks.forget(beyond);
 				locks.unlock(level.getBlockState(origin.get()), origin.get());
+				if (ChestLocks.outlastsBlasts(level, origin.get())) throw new AssertionError("an unlocked ice box outlasts a blast, so the lock shows nothing");
 
 				// Somebody else's, to a player who is no op.
 				ServerPlayer owner = FakePlayer.get(level, new GameProfile(UUID.randomUUID(), "Owner"));
