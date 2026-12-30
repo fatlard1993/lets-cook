@@ -80,6 +80,7 @@ public final class KitchenDrags implements FabricClientGameTest {
 					box.setItem(0, deep());
 					menu.clicked(shelf, 0, ContainerInput.PICKUP, player);
 					int into = level.getBlockState(station).is(Blocks.CRAFTING_TABLE) ? 1 : 0;
+					menu.getSlot(into).set(ItemStack.EMPTY); // the wok keeps what was dragged over it before
 					menu.clicked(into, 0, ContainerInput.PICKUP, player);
 					int laid = menu.getSlot(into).getItem().getCount(), held = menu.getCarried().getCount();
 					if (laid + held != DEEP) wrong.add("the " + what + " lost " + (DEEP - laid - held) + " of " + DEEP);

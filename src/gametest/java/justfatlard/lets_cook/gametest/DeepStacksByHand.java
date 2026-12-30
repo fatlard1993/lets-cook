@@ -27,7 +27,7 @@ import net.minecraft.world.level.block.Blocks;
 /**
  * With a real mouse on the bench beside an ice box: a stack deeper than 64 is clicked onto the
  * shelf whole, and shift clicked there when the grid is full, shift clicked out again with none lost, and shift clicking the
- * bench's result makes all the loaves there is wheat for.
+ * bench's result makes all the paper there is sugar cane for.
  */
 public final class DeepStacksByHand implements FabricClientGameTest {
 	private static final int DEEP = DeepStacksKept.DEEP;
@@ -71,13 +71,14 @@ public final class DeepStacksByHand implements FabricClientGameTest {
 			session.onServer(server -> {
 				ServerPlayer player = session.player();
 				player.getInventory().clearContent();
-				for (int slot = 1; slot <= 3; slot++) player.containerMenu.getSlot(slot).set(new ItemStack(Items.WHEAT, 6));
+				for (int slot = 1; slot <= 3; slot++) player.containerMenu.getSlot(slot).set(new ItemStack(Items.SUGAR_CANE, 6));
 			});
 			context.waitTicks(5);
+			click(context, hotbar, false); // the bench works its result out after a click, and slots filled from here are none
 			click(context, 0, true);
 			session.onServer(server -> {
-				int bread = session.player().getInventory().countItem(Items.BREAD);
-				if (bread != 6) wrong.add("shift clicking the bench's result made " + bread + " bread of 6");
+				int paper = session.player().getInventory().countItem(Items.PAPER);
+				if (paper != 18) wrong.add("shift clicking the bench's result made " + paper + " paper of 18");
 				session.player().closeContainer();
 			});
 			context.waitTicks(5);
