@@ -24,100 +24,13 @@ public final class SmokeWoods implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
-		context.runOnClient(client -> {
-			int oak = ticks("oak_log");
-			int darkOak = ticks("dark_oak_log");
-			int paleOak = ticks("pale_oak_log");
-			int spruce = ticks("spruce_log");
-			int cherry = ticks("cherry_log");
-			int mangrove = ticks("mangrove_log");
-			int birch = ticks("birch_log");
-			int bamboo = ticks("bamboo_block");
-
-			// The trap: both of these contain "oak".
-			if (darkOak == oak) throw new AssertionError("dark oak was read as oak (" + oak + ")");
-			if (paleOak == oak) throw new AssertionError("pale oak was read as oak (" + oak + ")");
-
-            // Every wood beats vanilla, or "logs last longer" is not true of the one you happen to have.
-			// Spruce is not in this list because it is not fuel at all any more; it has its own
-			// check below.
-			for (String wood : new String[] {"oak_log", "dark_oak_log", "pale_oak_log",
-					"cherry_log", "mangrove_log", "birch_log", "jungle_log", "acacia_log",
-					"poplar_log", "bamboo_block", "crimson_stem", "warped_stem"}) {
-				int t = ticks(wood);
-				if (t <= VANILLA) {
-					throw new AssertionError(wood + " burns " + t + " ticks, no better than vanilla's " + VANILLA);
-				}
-			}
-
-			// The shape of the scale: the resinous conifer is the worst wood, the dense hardwood
-			// the best, and the fruitwood beats the plain hardwood because that is the whole point.
-			if (spruce != 0) throw new AssertionError("spruce still burns for " + spruce + " ticks");
-			if (ticks("poplar_log") >= birch) throw new AssertionError("poplar is not the poorest wood that burns");
-			if (mangrove <= oak) throw new AssertionError("mangrove does not outlast oak");
-			if (cherry <= birch) throw new AssertionError("cherry does not beat birch");
-			if (bamboo >= oak) throw new AssertionError("bamboo, a grass, matches a hardwood");
-
-			// A stripped log, and the six-sided wood block, are the same tree.
-			for (String same : new String[] {"stripped_oak_log", "oak_wood", "stripped_oak_wood"}) {
-				if (ticks(same) != oak) {
-					throw new AssertionError(same + " burns differently from oak_log");
-				}
-			}
-
-			// Spruce is refused outright, in every form it comes in. Resinous smoke is the one
-			// thing here a cook would call a rule, so the box will not hold it at all.
-			for (String resin : new String[] {"spruce_log", "stripped_spruce_log", "spruce_wood",
-					"spruce_planks", "spruce_stairs", "spruce_slab", "spruce_fence", "spruce_door",
-					"spruce_sign", "spruce_boat", "spruce_button"}) {
-				if (burns(resin)) {
-					throw new AssertionError(resin + " was accepted; spruce is refused in every form");
-				}
-			}
-
-			// Offcuts burn, and are worth what they cost in wood.
-			int planks = ticks("oak_planks");
-			int stairs = ticks("oak_stairs");
-			int slab = ticks("oak_slab");
-			int sign = ticks("oak_sign");
-			if (planks <= 0 || stairs <= 0 || slab <= 0 || sign <= 0) {
-				throw new AssertionError("an offcut was refused: planks=" + planks + " stairs="
-					+ stairs + " slab=" + slab + " sign=" + sign);
-			}
-			if (planks >= oak) throw new AssertionError("a plank is worth as much as the log it came from");
-			if (slab >= planks) throw new AssertionError("a slab is worth as much as a whole plank");
-
-			// A plank of the better wood still beats a plank of the worse, or the species scale
-			// stops meaning anything the moment somebody burns offcuts.
-			if (ticks("mangrove_planks") <= ticks("birch_planks")) {
-				throw new AssertionError("species stopped mattering once the wood was cut up");
-			}
-
-			// Wooden blocks the vanilla tags do not cover. These stand in for the suite's own -
-			// a floor from Wood Floor, a post from Fence Posts, a door from Moredoor - which are
-			// wood, cut from a log, and in none of #planks, #wooden_slabs or the rest. A smoker
-			// that takes a plank and refuses a floorboard is answering the tag, not the wood.
-			for (String wooden : new String[] {"crafting_table", "bookshelf", "barrel", "ladder",
-					"chest", "note_block", "beehive", "bamboo_mosaic"}) {
-				if (!burns(wooden)) {
-					throw new AssertionError(wooden + " is wood and was refused");
-				}
-			}
-
-			// And the smoker still refuses what is not wood at all.
-			for (String not : new String[] {"coal", "charcoal", "lava_bucket", "blaze_rod", "stick",
-					"stone", "iron_block", "wool", "dirt"}) {
-				if (burns(not)) throw new AssertionError(not + " was accepted as smoker fuel");
-			}
-
-		});
-
-		// And the screen's own slot, which is the door a player pushes on. It agreed with none of
-		// the above for a while: it took a log and refused every offcut. A menu is built from a
-		// player's inventory, so this part needs a world with a player in it.
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {
 			world.getConnection().waitForChunksRender();
+			context.runOnClient(client -> scale());
 			context.runOnClient(client -> {
+				// And the screen's own slot, which is the door a player pushes on. It agreed with none of
+				// the above for a while: it took a log and refused every offcut. A menu is built from a
+				// player's inventory.
 				for (String offcut : new String[] {"oak_planks", "oak_stairs", "oak_slab", "oak_fence_gate",
 						"oak_sign", "oak_log", "mangrove_planks"}) {
 					slotAgrees(client, offcut, true);
@@ -126,6 +39,94 @@ public final class SmokeWoods implements FabricClientGameTest {
 					slotAgrees(client, no, false);
 				}
 			});
+		}
+	}
+
+	/** Asked with a world open: before one is, an item has no components to make a stack of. */
+	private static void scale() {
+		int oak = ticks("oak_log");
+		int darkOak = ticks("dark_oak_log");
+		int paleOak = ticks("pale_oak_log");
+		int spruce = ticks("spruce_log");
+		int cherry = ticks("cherry_log");
+		int mangrove = ticks("mangrove_log");
+		int birch = ticks("birch_log");
+		int bamboo = ticks("bamboo_block");
+
+		// The trap: both of these contain "oak".
+		if (darkOak == oak) throw new AssertionError("dark oak was read as oak (" + oak + ")");
+		if (paleOak == oak) throw new AssertionError("pale oak was read as oak (" + oak + ")");
+
+            // Every wood beats vanilla, or "logs last longer" is not true of the one you happen to have.
+		// Spruce is not in this list because it is not fuel at all any more; it has its own
+		// check below.
+		for (String wood : new String[] {"oak_log", "dark_oak_log", "pale_oak_log",
+				"cherry_log", "mangrove_log", "birch_log", "jungle_log", "acacia_log",
+				"poplar_log", "bamboo_block", "crimson_stem", "warped_stem"}) {
+			int t = ticks(wood);
+			if (t <= VANILLA) {
+				throw new AssertionError(wood + " burns " + t + " ticks, no better than vanilla's " + VANILLA);
+			}
+		}
+
+		// The shape of the scale: the resinous conifer is the worst wood, the dense hardwood
+		// the best, and the fruitwood beats the plain hardwood because that is the whole point.
+		if (spruce != 0) throw new AssertionError("spruce still burns for " + spruce + " ticks");
+		if (ticks("poplar_log") >= birch) throw new AssertionError("poplar is not the poorest wood that burns");
+		if (mangrove <= oak) throw new AssertionError("mangrove does not outlast oak");
+		if (cherry <= birch) throw new AssertionError("cherry does not beat birch");
+		if (bamboo >= oak) throw new AssertionError("bamboo, a grass, matches a hardwood");
+
+		// A stripped log, and the six-sided wood block, are the same tree.
+		for (String same : new String[] {"stripped_oak_log", "oak_wood", "stripped_oak_wood"}) {
+			if (ticks(same) != oak) {
+				throw new AssertionError(same + " burns differently from oak_log");
+			}
+		}
+
+		// Spruce is refused outright, in every form it comes in. Resinous smoke is the one
+		// thing here a cook would call a rule, so the box will not hold it at all.
+		for (String resin : new String[] {"spruce_log", "stripped_spruce_log", "spruce_wood",
+				"spruce_planks", "spruce_stairs", "spruce_slab", "spruce_fence", "spruce_door",
+				"spruce_sign", "spruce_boat", "spruce_button"}) {
+			if (burns(resin)) {
+				throw new AssertionError(resin + " was accepted; spruce is refused in every form");
+			}
+		}
+
+		// Offcuts burn, and are worth what they cost in wood.
+		int planks = ticks("oak_planks");
+		int stairs = ticks("oak_stairs");
+		int slab = ticks("oak_slab");
+		int sign = ticks("oak_sign");
+		if (planks <= 0 || stairs <= 0 || slab <= 0 || sign <= 0) {
+			throw new AssertionError("an offcut was refused: planks=" + planks + " stairs="
+				+ stairs + " slab=" + slab + " sign=" + sign);
+		}
+		if (planks >= oak) throw new AssertionError("a plank is worth as much as the log it came from");
+		if (slab >= planks) throw new AssertionError("a slab is worth as much as a whole plank");
+
+		// A plank of the better wood still beats a plank of the worse, or the species scale
+		// stops meaning anything the moment somebody burns offcuts.
+		if (ticks("mangrove_planks") <= ticks("birch_planks")) {
+			throw new AssertionError("species stopped mattering once the wood was cut up");
+		}
+
+		// Wooden blocks the vanilla tags do not cover. These stand in for the suite's own -
+		// a floor from Wood Floor, a post from Fence Posts, a door from Moredoor - which are
+		// wood, cut from a log, and in none of #planks, #wooden_slabs or the rest. A smoker
+		// that takes a plank and refuses a floorboard is answering the tag, not the wood.
+		for (String wooden : new String[] {"crafting_table", "bookshelf", "barrel", "ladder",
+				"chest", "note_block", "beehive", "bamboo_mosaic"}) {
+			if (!burns(wooden)) {
+				throw new AssertionError(wooden + " is wood and was refused");
+			}
+		}
+
+		// And the smoker still refuses what is not wood at all.
+		for (String not : new String[] {"coal", "charcoal", "lava_bucket", "blaze_rod", "stick",
+				"stone", "iron_block", "wool", "dirt"}) {
+			if (burns(not)) throw new AssertionError(not + " was accepted as smoker fuel");
 		}
 	}
 
