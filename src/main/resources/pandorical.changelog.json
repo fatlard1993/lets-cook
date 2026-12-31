@@ -5,6 +5,17 @@
   ],
   "group": "Food and farming",
   "versions": {
+    "1.8.7": [
+      "In kitchen rush, the chef no longer opens a dialog on you as you arrive: click them for help, any time.",
+      "A crafting table against an ice box opens with the box beside it like a furnace does, and with Smart Recipe Book installed the table, furnace and smoker keep their book, which counts and crafts from every page of the box.",
+      "Kitchen rush no longer sends cooks in with a sword, a bow and leather armour.",
+      "Beside a furnace, wok or crafting table, the ice box takes back stacks deeper than 64 whole when Stackz is installed.",
+      "Water in a wok looks like water, the same as in a cauldron, and milk and soup ripple the same way instead of showing a grid of dots.",
+      "The ice box's snowflake lines up with its outline from the moment you open it, and so do the furnace's and wok's flames.",
+      "With Chest Utils installed, ice boxes get its sort, dump, top up, empty and search buttons, working on the whole cabinet, and its lock.",
+      "Water in a wok boils away: a bucket does a dozen eggs, going down in the pan as it goes, and can be topped up at any time.",
+      "Baked potatoes, bread, apples and every other food in the game go down a bite at a time as this mod's dishes do."
+    ],
     "1.8.6": [
       "The butcher's cooking lessons say exactly what to make and how, in plain words."
     ],
